@@ -1,4 +1,112 @@
 {
+  "assets/fonts/dm-sans/DMSans-Black.woff2": {
+    "file": "assets/woff2/DMSans-Black.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Black.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-Bold.woff2": {
+    "file": "assets/woff2/DMSans-Bold.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Bold.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-ExtraBold.woff2": {
+    "file": "assets/woff2/DMSans-ExtraBold.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-ExtraBold.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-ExtraLight.woff2": {
+    "file": "assets/woff2/DMSans-ExtraLight.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-ExtraLight.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-Light.woff2": {
+    "file": "assets/woff2/DMSans-Light.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Light.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-Medium.woff2": {
+    "file": "assets/woff2/DMSans-Medium.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Medium.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-Regular.woff2": {
+    "file": "assets/woff2/DMSans-Regular.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Regular.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-SemiBold.woff2": {
+    "file": "assets/woff2/DMSans-SemiBold.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-SemiBold.woff2"
+  },
+  "assets/fonts/dm-sans/DMSans-Thin.woff2": {
+    "file": "assets/woff2/DMSans-Thin.woff2",
+    "src": "assets/fonts/dm-sans/DMSans-Thin.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Black.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Black.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Black.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Bold.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Bold.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Bold.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-DemiBold.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-DemiBold.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-DemiBold.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-ExtraBold.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-ExtraBold.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-ExtraBold.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Light.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Light.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Light.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Medium.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Medium.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Medium.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Regular.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Regular.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Regular.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Thin.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-Thin.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-Thin.woff2"
+  },
+  "assets/fonts/iran-yekan-x/IRANYekanXFaNum-UltraLight.woff2": {
+    "file": "assets/woff2/IRANYekanXFaNum-UltraLight.woff2",
+    "src": "assets/fonts/iran-yekan-x/IRANYekanXFaNum-UltraLight.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Black.woff2": {
+    "file": "assets/woff2/Poppins-Black.woff2",
+    "src": "assets/fonts/poppins/Poppins-Black.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Bold.woff2": {
+    "file": "assets/woff2/Poppins-Bold.woff2",
+    "src": "assets/fonts/poppins/Poppins-Bold.woff2"
+  },
+  "assets/fonts/poppins/Poppins-ExtraBold.woff2": {
+    "file": "assets/woff2/Poppins-ExtraBold.woff2",
+    "src": "assets/fonts/poppins/Poppins-ExtraBold.woff2"
+  },
+  "assets/fonts/poppins/Poppins-ExtraLight.woff2": {
+    "file": "assets/woff2/Poppins-ExtraLight.woff2",
+    "src": "assets/fonts/poppins/Poppins-ExtraLight.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Light.woff2": {
+    "file": "assets/woff2/Poppins-Light.woff2",
+    "src": "assets/fonts/poppins/Poppins-Light.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Medium.woff2": {
+    "file": "assets/woff2/Poppins-Medium.woff2",
+    "src": "assets/fonts/poppins/Poppins-Medium.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Regular.woff2": {
+    "file": "assets/woff2/Poppins-Regular.woff2",
+    "src": "assets/fonts/poppins/Poppins-Regular.woff2"
+  },
+  "assets/fonts/poppins/Poppins-SemiBold.woff2": {
+    "file": "assets/woff2/Poppins-SemiBold.woff2",
+    "src": "assets/fonts/poppins/Poppins-SemiBold.woff2"
+  },
+  "assets/fonts/poppins/Poppins-Thin.woff2": {
+    "file": "assets/woff2/Poppins-Thin.woff2",
+    "src": "assets/fonts/poppins/Poppins-Thin.woff2"
+  },
   "assets/src/js/main.js": {
     "file": "assets/js/main.js",
     "name": "main",
@@ -6,6 +114,35 @@
     "isEntry": true,
     "css": [
       "assets/css/main.css"
+    ],
+    "assets": [
+      "assets/woff2/IRANYekanXFaNum-Thin.woff2",
+      "assets/woff2/IRANYekanXFaNum-UltraLight.woff2",
+      "assets/woff2/IRANYekanXFaNum-Light.woff2",
+      "assets/woff2/IRANYekanXFaNum-Regular.woff2",
+      "assets/woff2/IRANYekanXFaNum-Medium.woff2",
+      "assets/woff2/IRANYekanXFaNum-DemiBold.woff2",
+      "assets/woff2/IRANYekanXFaNum-Bold.woff2",
+      "assets/woff2/IRANYekanXFaNum-ExtraBold.woff2",
+      "assets/woff2/IRANYekanXFaNum-Black.woff2",
+      "assets/woff2/Poppins-Thin.woff2",
+      "assets/woff2/Poppins-ExtraLight.woff2",
+      "assets/woff2/Poppins-Light.woff2",
+      "assets/woff2/Poppins-Regular.woff2",
+      "assets/woff2/Poppins-Medium.woff2",
+      "assets/woff2/Poppins-SemiBold.woff2",
+      "assets/woff2/Poppins-Bold.woff2",
+      "assets/woff2/Poppins-ExtraBold.woff2",
+      "assets/woff2/Poppins-Black.woff2",
+      "assets/woff2/DMSans-Thin.woff2",
+      "assets/woff2/DMSans-ExtraLight.woff2",
+      "assets/woff2/DMSans-Light.woff2",
+      "assets/woff2/DMSans-Regular.woff2",
+      "assets/woff2/DMSans-Medium.woff2",
+      "assets/woff2/DMSans-SemiBold.woff2",
+      "assets/woff2/DMSans-Bold.woff2",
+      "assets/woff2/DMSans-ExtraBold.woff2",
+      "assets/woff2/DMSans-Black.woff2"
     ]
   }
 }

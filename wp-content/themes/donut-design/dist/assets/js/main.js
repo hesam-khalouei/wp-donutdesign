@@ -1,0 +1,156 @@
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+function applyTheme(theme) {
+  const resolved = theme === 'system'
+    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : theme;
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = resolved;
+  const toggle = $('[data-theme-toggle]');
+  if (toggle) toggle.setAttribute('aria-label', resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+}
+
+function initTheme() {
+  const root = document.documentElement;
+  const cookie = document.cookie.split('; ').find((item) => item.startsWith('donut_theme='));
+  const saved = cookie ? decodeURIComponent(cookie.split('=').slice(1).join('=')) : null;
+  const initial = ['light', 'dark'].includes(saved) ? saved : 'system';
+  applyTheme(initial);
+  $('[data-theme-toggle]')?.addEventListener('click', () => {
+    const currentlyDark = root.dataset.theme === 'dark'
+      || (root.dataset.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = currentlyDark ? 'light' : 'dark';
+    document.cookie = `donut_theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    applyTheme(next);
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    if (!document.cookie.split('; ').some((item) => item.startsWith('donut_theme='))) applyTheme('system');
+  });
+}
+
+function initNavigation() {
+  $$('.language-switcher a').forEach((link) => link.addEventListener('click', () => {
+    document.cookie = 'donut_lang_choice=manual; path=/; max-age=31536000; SameSite=Lax';
+  }));
+  const toggle = $('[data-menu-toggle]');
+  const nav = $('[data-navigation]');
+  if (!toggle || !nav) return;
+  const close = () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  });
+  $$('a', nav).forEach((link) => link.addEventListener('click', close));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) close();
+  });
+}
+
+function initProjectFilters() {
+  const filters = $('[data-project-filters]');
+  if (!filters) return;
+  const cards = $$('[data-project-card]');
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    const filter = button.dataset.filter;
+    $$('[data-filter]', filters).forEach((item) => item.classList.toggle('is-active', item === button));
+    cards.forEach((card) => {
+      const categories = (card.dataset.categories || '').split(' ').filter(Boolean);
+      const visible = filter === 'all' || categories.includes(filter);
+      card.hidden = !visible;
+    });
+  });
+}
+
+function initProjectWizard() {
+  const form = $('[data-project-wizard]');
+  if (!form) return;
+  const steps = $$('[data-wizard-step]', form);
+  const indicators = $$('[data-step-indicators] span');
+  let current = 0;
+  const showStep = (index) => {
+    current = Math.max(0, Math.min(index, steps.length - 1));
+    steps.forEach((step, i) => step.classList.toggle('is-active', i === current));
+    indicators.forEach((item, i) => item.classList.toggle('is-current', i === current));
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  form.addEventListener('click', (event) => {
+    if (event.target.closest('[data-wizard-next]')) {
+      if (current === 0 && !form.querySelector('input[name="project_type"]:checked')) {
+        form.querySelector('input[name="project_type"]')?.focus();
+        return;
+      }
+      showStep(current + 1);
+    }
+    if (event.target.closest('[data-wizard-prev]')) showStep(current - 1);
+  });
+  form.addEventListener('submit', (event) => {
+    const required = $$('[required]', steps[current]);
+    const invalid = required.find((field) => !field.checkValidity());
+    if (invalid) {
+      event.preventDefault();
+      invalid.reportValidity();
+    }
+  });
+}
+
+function initLightbox() {
+  const triggers = $$('[data-lightbox-src]');
+  if (!triggers.length) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'lightbox';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Image preview');
+  overlay.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close image preview">×</button><img alt="Project gallery image">';
+  document.body.append(overlay);
+  const image = $('img', overlay);
+  const close = () => {
+    overlay.classList.remove('is-open');
+    image.removeAttribute('src');
+    document.body.style.overflow = '';
+  };
+  triggers.forEach((trigger) => trigger.addEventListener('click', () => {
+    image.src = trigger.dataset.lightboxSrc;
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    $('.lightbox-close', overlay).focus();
+  }));
+  $('.lightbox-close', overlay).addEventListener('click', close);
+  overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && overlay.classList.contains('is-open')) close(); });
+}
+
+function initReveal() {
+  const items = $$('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  items.forEach((item) => observer.observe(item));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('js-ready');
+  initTheme();
+  initNavigation();
+  initProjectFilters();
+  initProjectWizard();
+  initLightbox();
+  initReveal();
+});

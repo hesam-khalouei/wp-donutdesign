@@ -1,10 +1,30 @@
+
+<?php
+/**
+ * Service card template.
+ */
+?>
+
 <article <?php post_class('service-card reveal'); ?>>
+
     <a class="service-card-link" href="<?php the_permalink(); ?>">
+
+        <?php if (has_post_thumbnail()) : ?>
+            <div class="service-card-image">
+                <?php
+                the_post_thumbnail('large', [
+                    'loading' => 'lazy',
+                    'alt'     => esc_attr(get_the_title()),
+                ]);
+                ?>
+            </div>
+        <?php endif; ?>
+
         <span class="service-index">
             <?php echo esc_html(str_pad((string) get_the_ID(), 2, '0', STR_PAD_LEFT)); ?>
         </span>
 
-        <span class="service-icon">✳</span>
+        <span class="service-icon" aria-hidden="true">✳</span>
 
         <h3><?php the_title(); ?></h3>
 
@@ -19,5 +39,7 @@
             echo esc_html($description);
             ?>
         </p>
+
     </a>
+
 </article>

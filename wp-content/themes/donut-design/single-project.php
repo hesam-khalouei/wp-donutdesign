@@ -7,6 +7,53 @@ $related=get_post_meta(get_the_ID(),'_project_related_services',true); if(!is_ar
 <?php $video_url = get_post_meta(get_the_ID(), '_project_video_url', true); if ($video_url) : $video_embed = wp_oembed_get($video_url); ?><section class="container project-video"><?php if ($video_embed) { echo $video_embed; } else { ?><a class="text-link" href="<?php echo esc_url($video_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده ویدئوی پروژه','Watch project video')); ?> ↗</a><?php } ?></section><?php endif; ?>
 <section class="section-pad"><div class="container case-content"><div class="case-sidebar"><span class="eyebrow"><?php echo esc_html(donut_design_text('درباره پروژه','THE PROJECT')); ?></span><?php $url=get_post_meta(get_the_ID(),'_project_live_url',true); if($url): ?><a class="text-link" href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده پروژه زنده','Visit live project')); ?> ↗</a><?php endif; ?></div><div class="case-main"><?php if(get_post_meta(get_the_ID(),'_project_challenge',true)): ?><h2><?php echo esc_html(donut_design_text('چالش','The challenge')); ?></h2><p><?php echo nl2br(esc_html(get_post_meta(get_the_ID(),'_project_challenge',true))); ?></p><?php endif; ?><?php if(get_post_meta(get_the_ID(),'_project_solution',true)): ?><h2><?php echo esc_html(donut_design_text('راهکار','The solution')); ?></h2><p><?php echo nl2br(esc_html(get_post_meta(get_the_ID(),'_project_solution',true))); ?></p><?php endif; ?><?php if(get_post_meta(get_the_ID(),'_project_result',true)): ?><h2><?php echo esc_html(donut_design_text('نتیجه','The outcome')); ?></h2><p><?php echo nl2br(esc_html(get_post_meta(get_the_ID(),'_project_result',true))); ?></p><?php endif; ?><div class="entry-content"><?php the_content(); ?></div></div></div></section>
 <?php if($gallery): ?><section class="section-pad gallery-section"><div class="container"><div class="section-heading"><div><span class="eyebrow"><?php echo esc_html(donut_design_text('جزئیات بیشتر','MORE DETAILS')); ?></span><h2><?php echo esc_html(donut_design_text('نگاهی نزدیک‌تر.','A closer look.')); ?></h2></div></div><div class="project-gallery"><?php foreach($gallery as $image_id): $full=wp_get_attachment_image_url($image_id,'full'); if(!$full) continue; ?><button class="gallery-item" type="button" data-lightbox-src="<?php echo esc_url($full); ?>" aria-label="<?php echo esc_attr(donut_design_text('نمایش تصویر بزرگ','View image')); ?>"><?php echo wp_get_attachment_image($image_id,'large',['loading'=>'lazy']); ?></button><?php endforeach; ?></div></div></section><?php endif; ?>
-<?php if($related): ?><section class="section-pad related-section"><div class="container"><span class="eyebrow"><?php echo esc_html(donut_design_text('خدمات مرتبط','RELATED SERVICES')); ?></span><div class="service-grid"><?php foreach($related as $service_id): if(get_post_status($service_id)!=='publish') continue; ?><a class="service-card" href="<?php echo esc_url(get_permalink($service_id)); ?>"><span class="service-icon">✳</span><h3><?php echo esc_html(get_the_title($service_id)); ?></h3><span class="card-arrow">↗</span></a><?php endforeach; ?></div></div></section><?php endif; ?>
+<?php if ($related) : ?>
+<section class="section-pad related-section">
+    <div class="container">
+
+        <span class="eyebrow">
+            <?php echo esc_html(donut_design_text('خدمات مرتبط', 'RELATED SERVICES')); ?>
+        </span>
+
+        <div class="service-grid">
+
+            <?php foreach ($related as $service_id) :
+                if (get_post_status($service_id) !== 'publish') {
+                    continue;
+                }
+            ?>
+
+                <a class="service-card related-service-card"
+                   href="<?php echo esc_url(get_permalink($service_id)); ?>">
+
+                    <?php if (has_post_thumbnail($service_id)) : ?>
+                        <span class="related-service-image">
+                            <?php
+                            echo get_the_post_thumbnail(
+                                $service_id,
+                                'medium_large',
+                                [
+                                    'loading' => 'lazy',
+                                    'alt' => esc_attr(get_the_title($service_id)),
+                                ]
+                            );
+                            ?>
+                        </span>
+                    <?php endif; ?>
+
+                    <span class="service-icon" aria-hidden="true">✳</span>
+
+                    <h3><?php echo esc_html(get_the_title($service_id)); ?></h3>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 <section class="section-pad cta-section"><div class="container cta-panel"><span class="eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد','YOUR PROJECT COULD BE NEXT')); ?></span><h2><?php echo esc_html(donut_design_text('با هم شروع کنیم؟','Shall we start?')); ?></h2><a class="button button-dark" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو','Start a conversation')); ?> ↗</a></div></section>
 </main><?php endwhile; get_footer(); ?>

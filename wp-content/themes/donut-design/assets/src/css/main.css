@@ -956,6 +956,11 @@ html[dir='rtl'] .single-hero h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 50px 28px;
 }
+
+.project-grid[data-project-grid] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px 24px;
+}
 .project-card {
   min-width: 0;
 }
@@ -1110,6 +1115,36 @@ html[dir='rtl'] .single-hero h1 {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.9;
+}
+/* Related service cards */
+.related-service-card {
+  min-height: 0;
+}
+
+.related-service-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.related-service-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.related-service-card:hover .related-service-image img {
+  transform: scale(1.04);
+}
+
+.related-service-card .service-icon {
+  flex-shrink: 0;
 }
 .card-arrow {
   position: absolute;
@@ -1967,6 +2002,9 @@ html[dir='rtl'] .about-statement h2 {
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .project-grid[data-project-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 720px) {
   .container {
@@ -2099,6 +2137,9 @@ html[dir='rtl'] .about-statement h2 {
   .project-grid {
     grid-template-columns: 1fr;
     gap: 34px;
+  }
+  .project-grid[data-project-grid] {
+    grid-template-columns: 1fr;
   }
   .project-image {
     aspect-ratio: 1.25;
@@ -2258,6 +2299,7 @@ html[dir='rtl'] .about-statement h2 {
   .process-grid {
     grid-template-columns: 1fr;
   }
+
   .hero-actions {
     align-items: flex-start;
     flex-direction: column;

@@ -1,1 +1,56 @@
-<article <?php post_class('project-card reveal'); ?>><a class="project-image" href="<?php the_permalink(); ?>"><?php if (has_post_thumbnail()) { the_post_thumbnail('large', ['loading'=>'lazy']); } else { ?><span class="image-placeholder"><b>d.</b></span><?php } ?><span class="image-arrow">↗</span></a><div class="project-card-meta"><div><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html(get_post_meta(get_the_ID(), '_project_client', true) ?: get_the_excerpt()); ?></p></div><span class="project-year"><?php echo esc_html(get_post_meta(get_the_ID(), '_project_year', true)); ?></span></div></article>
+
+<?php
+$project_categories = wp_get_post_terms(
+    get_the_ID(),
+    'project_category',
+    ['fields' => 'slugs']
+);
+
+if (is_wp_error($project_categories)) {
+    $project_categories = [];
+}
+?>
+
+<article
+    <?php post_class('project-card reveal'); ?>
+    data-project-card
+    data-categories="<?php echo esc_attr(implode(' ', $project_categories)); ?>"
+>
+    <a
+        class="project-image"
+        href="<?php the_permalink(); ?>"
+        aria-label="<?php echo esc_attr(get_the_title()); ?>"
+    >
+        <?php if (has_post_thumbnail()) : ?>
+            <?php the_post_thumbnail('large', ['loading' => 'lazy']); ?>
+        <?php else : ?>
+            <span class="image-placeholder"><b>d.</b></span>
+        <?php endif; ?>
+
+        <span class="image-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="project-card-meta">
+        <div class="project-card-info">
+            <h3>
+                <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+            </h3>
+
+            <?php
+            $client = get_post_meta(get_the_ID(), '_project_client', true);
+
+            if ($client) :
+            ?>
+                <p><?php echo esc_html($client); ?></p>
+            <?php endif; ?>
+        </div>
+
+        <?php
+        $year = get_post_meta(get_the_ID(), '_project_year', true);
+
+        if ($year) :
+        ?>
+            <span class="project-year"><?php echo esc_html($year); ?></span>
+        <?php endif; ?>
+    </div>
+</article>

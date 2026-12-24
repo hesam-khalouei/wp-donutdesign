@@ -156,3 +156,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initReveal();
 });
+
+import './pages/home.js';

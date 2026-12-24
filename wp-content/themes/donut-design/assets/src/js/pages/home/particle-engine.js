@@ -173,6 +173,37 @@ export function initHomeParticleEngine(root, getIsDark) {
         let H = 0;
         let DPR = 1;
 
+        /*
+         * Cached document geometry.
+         * Refreshed on resize and layout-size changes,
+         * never measured inside the animation frame.
+         */
+
+        const sectionGeometry = {
+            hero: null,
+            process: null,
+            team: null,
+            second: null
+        };
+
+        function measureSection(section) {
+            if (!section) return null;
+
+            const rect = section.getBoundingClientRect();
+
+            return {
+                top: rect.top + window.scrollY,
+                height: section.offsetHeight
+            };
+        }
+
+        function updateSectionGeometry() {
+            sectionGeometry.hero = measureSection(hero);
+            sectionGeometry.process = measureSection(processSection);
+            sectionGeometry.team = measureSection(teamSection);
+            sectionGeometry.second = measureSection(secondSection);
+        }
+
         function resizeCanvas() {
             DPR = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -189,6 +220,8 @@ export function initHomeParticleEngine(root, getIsDark) {
 
             ctxBack.setTransform(DPR, 0, 0, DPR, 0, 0);
             ctxFront.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            updateSectionGeometry();
         }
 
         resizeCanvas();
@@ -308,19 +341,44 @@ export function initHomeParticleEngine(root, getIsDark) {
             visibilityObserver.observe(teamSection);
         }
 
+        /*
+         * Refresh cached geometry when section dimensions or
+         * the overall homepage layout change.
+         */
+
+        if ('ResizeObserver' in window) {
+            const geometryObserver = new ResizeObserver(
+                updateSectionGeometry
+            );
+
+            [
+                root,
+                hero,
+                processSection,
+                secondSection,
+                teamSection
+            ].filter(Boolean).forEach(section => {
+                geometryObserver.observe(section);
+            });
+        }
+
         /* =====================================================
            SECTION SCROLL PROGRESS
         ===================================================== */
 
-        function getProgress(section) {
-            const rect = section.getBoundingClientRect();
+        function getProgress(geometry) {
+            if (!geometry) return 0;
 
             const distance = Math.max(
                 1,
-                section.offsetHeight - window.innerHeight
+                geometry.height - H
             );
 
-            return clamp(-rect.top / distance, 0, 1);
+            return clamp(
+                (window.scrollY - geometry.top) / distance,
+                0,
+                1
+            );
         }
 
         /* =====================================================
@@ -494,8 +552,8 @@ export function initHomeParticleEngine(root, getIsDark) {
             const delta = Math.min(40, now - lastFrame) / 1000;
             lastFrame = now;
 
-            const heroProgress = getProgress(hero);
-            const processProgress = getProgress(processSection);
+            const heroProgress = getProgress(sectionGeometry.hero);
+            const processProgress = getProgress(sectionGeometry.process);
 
             const mobile = W < 700;
             const time = (now - startTime) / 1000;
@@ -506,12 +564,13 @@ export function initHomeParticleEngine(root, getIsDark) {
 
             let teamFade = 0;
 
-            if (teamSection) {
+            if (sectionGeometry.team) {
 
-                const teamRect = teamSection.getBoundingClientRect();
+                const teamTop =
+                    sectionGeometry.team.top - window.scrollY;
 
                 teamFade = smooth(
-                    clamp((H - teamRect.top) / H, 0, 1)
+                    clamp((H - teamTop) / H, 0, 1)
                 );
 
             }
@@ -534,8 +593,8 @@ export function initHomeParticleEngine(root, getIsDark) {
              * bottom and completes when it reaches viewport center.
              */
 
-            const secondSectionTop = secondSection ?
-                secondSection.getBoundingClientRect().top :
+            const secondSectionTop = sectionGeometry.second ?
+                sectionGeometry.second.top - window.scrollY :
                 H;
 
             const secondSectionProgress = clamp(

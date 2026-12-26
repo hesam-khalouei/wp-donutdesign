@@ -121,21 +121,18 @@ body.is-light #v3 {
   border-radius: 4px;
 }
 
-#v3 h1,
-#v3 h2,
-#v3 h3 {
-  margin: 0;
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-}
-
-#v3 p {
-  margin: 0;
-  max-width: 56ch;
+/* Unclassed content receives safe defaults; shared type classes own their rhythm. */
+#v3 h1:not([class]),
+#v3 h2:not([class]),
+#v3 h3:not([class]) {
+  font-weight: 700;
+  line-height: var(--leading-heading, 1.25);
+  letter-spacing: 0;
 }
 
 #v3 p:not([class]) {
+  margin: 0;
+  max-width: 56ch;
   color: var(--dd-text-muted);
 }
 

@@ -458,7 +458,7 @@ $services = new WP_Query(array_merge([
                     ?>
 
                         <a
-                            class="v3-card"
+                            class="v3-card dd-card"
                             style="--i:<?php echo (int) $i; ?>"
                             href="<?php the_permalink(); ?>"
                             data-p
@@ -528,7 +528,7 @@ $services = new WP_Query(array_merge([
             <div class="v3-head">
 
                 <div>
-                    <p class="v3-k"><?php echo esc_html($s['svc_k']); ?></p>
+                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['svc_k']); ?></p>
                     <h2 class="v3-h2"><?php echo esc_html($s['svc_h']); ?></h2>
                 </div>
 
@@ -559,7 +559,7 @@ $services = new WP_Query(array_merge([
                         );
                         ?>
 
-                        <a class="v3-sc" data-p data-tilt href="<?php the_permalink(); ?>">
+                        <a class="v3-sc dd-card" data-p data-tilt href="<?php the_permalink(); ?>">
 
                             <span class="ico" aria-hidden="true"></span>
 
@@ -584,7 +584,7 @@ $services = new WP_Query(array_merge([
 
                     <?php foreach ($s['svc'] as $sv) : ?>
 
-                        <article class="v3-sc" data-p data-tilt>
+                        <article class="v3-sc dd-card" data-p data-tilt>
 
                             <span class="ico" aria-hidden="true"></span>
 
@@ -621,7 +621,7 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-copy">
 
-                    <p class="v3-k"><?php echo esc_html($s['proc_k']); ?></p>
+                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
 
                     <h2>
                         <span><?php echo esc_html($s['proc_h1']); ?></span>
@@ -709,12 +709,12 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-w">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['team_k']); ?></p>
+            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['team_k']); ?></p>
 
             <h2 class="v3-h2" data-r><?php echo esc_html($s['team_h']); ?></h2>
 
             <div class="v3-team" data-r>
-                <div class="v3-team-copy">
+                <div class="v3-team-copy dd-surface">
                     <p><?php echo esc_html($s['team_copy']); ?></p>
                 </div>
             </div>
@@ -731,7 +731,7 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-w">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['price_k']); ?></p>
+            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['price_k']); ?></p>
 
             <h2 class="v3-h2 v3-plans-heading" data-r>
                 <?php echo esc_html($s['price_h']); ?>
@@ -741,7 +741,7 @@ $services = new WP_Query(array_merge([
 
                 <?php foreach ($s['plans'] as $p) : ?>
 
-                    <article class="v3-plan" data-r>
+                    <article class="v3-plan dd-card" data-r>
 
                         <h3><?php echo esc_html($p[0]); ?></h3>
 
@@ -779,13 +779,13 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-w">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['faq_k']); ?></p>
+            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['faq_k']); ?></p>
 
             <div class="v3-faq" data-r>
 
                 <?php foreach ($s['faq'] as $f) : ?>
 
-                    <details>
+                    <details class="dd-accordion">
                         <summary><?php echo esc_html($f[0]); ?></summary>
                         <p><?php echo esc_html($f[1]); ?></p>
                     </details>

@@ -22,7 +22,7 @@
     <section class="py-section-y ">
         <div class="dd-container">
 
-            <div class="filter-bar" data-project-filters>
+            <div class="mb-10 flex flex-wrap gap-2.5" data-project-filters>
                 <button class="dd-filter" data-filter="all" type="button" aria-pressed="true">
                     <?php echo esc_html(donut_design_text('همه', 'All')); ?>
                 </button>

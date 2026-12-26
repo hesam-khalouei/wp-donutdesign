@@ -18,7 +18,7 @@ while (have_posts()) :
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero section-pad service-single-hero">
+    <section class="page-hero py-section-y service-single-hero">
         <div class="dd-container">
 
             <a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
@@ -50,7 +50,7 @@ while (have_posts()) :
     </section>
 
     <?php if (has_post_thumbnail()) : ?>
-        <section class="section-pad service-featured-media">
+        <section class="py-section-y service-featured-media">
             <div class="dd-container">
                 <div class="service-featured-image">
                     <?php
@@ -64,8 +64,8 @@ while (have_posts()) :
         </section>
     <?php endif; ?>
 
-    <section class="section-pad">
-        <div class="container service-detail-layout">
+    <section class="py-section-y">
+        <div class="dd-container service-detail-layout">
 
             <div class="service-detail-main dd-prose">
 
@@ -120,8 +120,8 @@ while (have_posts()) :
             array_map('trim', preg_split('/\r\n|\r|\n/', $faq))
         );
     ?>
-        <section class="section-pad faq-section">
-            <div class="container faq-layout">
+        <section class="py-section-y faq-section">
+            <div class="dd-container faq-layout">
 
                 <div>
                     <span class="eyebrow">
@@ -151,7 +151,7 @@ while (have_posts()) :
     <?php endif; ?>
 
     <?php if ($related) : ?>
-        <section class="section-pad">
+        <section class="py-section-y">
             <div class="dd-container">
 
                 <div class="section-heading">

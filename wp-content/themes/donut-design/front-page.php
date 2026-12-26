@@ -368,12 +368,12 @@ $services = new WP_Query(array_merge([
             </div>
             <div class="v3-hero-actions">
 
-                <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
+                <a class="v3-btn dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                     <?php echo esc_html($s['cta']); ?>
                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '→'; ?></span>
                 </a>
 
-                <a class="v3-ghost" href="<?php echo esc_url($projects_url); ?>">
+                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['cta2']); ?>
                 </a>
 
@@ -397,14 +397,14 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-w">
 
-            <div class="v3-head">
+            <div class="v3-head dd-section-heading">
 
                 <div>
-                    <p class="v3-k"><?php echo esc_html($s['work_k']); ?></p>
+                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['work_k']); ?></p>
                     <h2 class="v3-h2"><?php echo esc_html($s['work_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost" href="<?php echo esc_url($projects_url); ?>">
+                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['work_all']); ?>
                 </a>
 
@@ -414,13 +414,14 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-filters" role="group" aria-label="<?php echo esc_attr($s['work_k']); ?>">
 
-                    <button type="button" aria-pressed="true" data-f="*">
+                    <button class="dd-filter" type="button" aria-pressed="true" data-f="*">
                         <?php echo esc_html($s['all']); ?>
                     </button>
 
                     <?php foreach ($categories as $cat) : ?>
 
                         <button
+                            class="dd-filter"
                             type="button"
                             aria-pressed="false"
                             data-f="<?php echo esc_attr($cat->slug); ?>">
@@ -491,7 +492,7 @@ $services = new WP_Query(array_merge([
 
                                 </div>
 
-                                <span class="v3-ghost v3-card-link">
+                                <span class="v3-ghost v3-card-link dd-button dd-button--secondary">
                                     <?php echo esc_html($s['open']); ?>
                                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '↗'; ?></span>
                                 </span>
@@ -531,7 +532,7 @@ $services = new WP_Query(array_merge([
                     <h2 class="v3-h2"><?php echo esc_html($s['svc_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost" href="<?php echo esc_url($services_url); ?>">
+                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($services_url); ?>">
                     <?php echo esc_html($s['svc_all']); ?>
                 </a>
 
@@ -756,7 +757,7 @@ $services = new WP_Query(array_merge([
 
                         </ul>
 
-                        <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
+                        <a class="v3-btn dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                             <?php echo esc_html($s['end_cta']); ?>
                         </a>
 

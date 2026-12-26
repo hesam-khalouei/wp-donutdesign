@@ -480,14 +480,14 @@ $services = new WP_Query(array_merge([
 
                                 <div>
 
-                                    <span class="no dd-meta">
+                                    <span class="dd-meta">
                                         <?php echo esc_html(sprintf('%02d', $i)); ?>
                                     </span>
 
                                     <h3 class="dd-heading-2"><?php the_title(); ?></h3>
 
                                     <?php if ($label) : ?>
-                                        <span class="lbl dd-badge"><?php echo esc_html($label); ?></span>
+                                        <span class="dd-badge"><?php echo esc_html($label); ?></span>
                                     <?php endif; ?>
 
                                 </div>

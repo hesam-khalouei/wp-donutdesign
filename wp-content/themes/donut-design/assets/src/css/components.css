@@ -1,0 +1,79 @@
+/* Donut Design — shared Tailwind component primitives.
+ * Keep visual tokens semantic; page CSS should own only unique composition and motion.
+ */
+
+.dd-button {
+  @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4;
+}
+
+.dd-button--primary {
+  @apply shadow-lg;
+  background: var(--dd-accent, var(--acc, #f16224));
+  color: var(--dd-on-accent, var(--on-acc, #fff));
+  box-shadow: 0 14px 40px -12px var(--dd-accent, var(--acc, #f16224));
+}
+
+.dd-button--primary:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 22px 50px -12px var(--dd-accent, var(--acc, #f16224));
+}
+
+.dd-button--secondary {
+  @apply border bg-transparent;
+  border-color: var(--dd-border, var(--line, currentColor));
+  color: inherit;
+}
+
+.dd-button--secondary:hover {
+  border-color: var(--dd-accent, var(--acc, #f16224));
+  color: var(--dd-accent, var(--acc, #f16224));
+}
+
+.dd-filter {
+  @apply inline-flex min-h-10 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  border-color: var(--dd-border, var(--line, currentColor));
+  background: transparent;
+  color: var(--dd-text, var(--ink, currentColor));
+}
+
+#v3 .dd-filter[aria-pressed='true'] {
+  background: var(--dd-selected-bg, var(--ink, #15120e));
+  color: var(--dd-selected-text, var(--bg, #f6f2ea));
+  border-color: var(--dd-selected-bg, var(--ink, #15120e));
+}
+
+.dd-surface {
+  @apply rounded-3xl border;
+  background: var(--dd-surface, var(--card, transparent));
+  border-color: var(--dd-border, var(--line, currentColor));
+}
+
+.dd-card {
+  @apply relative rounded-3xl border transition-shadow duration-300;
+  background: var(--dd-surface, var(--card, transparent));
+  border-color: var(--dd-border, var(--line, currentColor));
+}
+
+.dd-section-heading {
+  @apply mb-12 flex flex-wrap items-end justify-between gap-6;
+}
+
+.dd-section-eyebrow {
+  @apply mb-4 inline-flex items-center gap-2.5 text-sm font-medium;
+  color: var(--dd-muted, var(--mute, currentColor));
+}
+
+.dd-section-eyebrow::before {
+  content: '';
+  @apply h-2 w-2 rounded-full;
+  background: var(--dd-accent, var(--acc, #f16224));
+}
+
+.dd-accordion {
+  @apply border-b py-6;
+  border-color: var(--dd-border, var(--line, currentColor));
+}
+
+.dd-accordion summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold;
+}

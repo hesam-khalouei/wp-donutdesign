@@ -20,7 +20,6 @@
 }
 
 .dd-button--primary,
-#v3 .dd-button--primary {
   background: var(--dd-accent);
   color: var(--dd-on-accent);
   border-color: var(--dd-accent);
@@ -28,7 +27,6 @@
 }
 
 .dd-button--primary:hover,
-#v3 .dd-button--primary:hover {
   background: var(--dd-accent-hover);
   border-color: var(--dd-accent-hover);
   color: var(--dd-on-accent);
@@ -36,28 +34,24 @@
 }
 
 .dd-button--secondary,
-#v3 .dd-button--secondary {
   background: transparent;
   color: var(--dd-text);
   border-color: var(--dd-border);
 }
 
 .dd-button--secondary:hover,
-#v3 .dd-button--secondary:hover {
   background: var(--dd-surface-raised);
   border-color: var(--dd-accent);
   color: var(--dd-accent);
 }
 
 .dd-button--tertiary,
-#v3 .dd-button--tertiary {
   background: transparent;
   color: var(--dd-text);
   border-color: transparent;
 }
 
 .dd-button--tertiary:hover,
-#v3 .dd-button--tertiary:hover {
   background: var(--dd-surface-raised);
   color: var(--dd-accent);
 }

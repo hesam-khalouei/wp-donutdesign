@@ -23,7 +23,7 @@
         <div class="dd-container">
 
             <div class="mb-10 flex flex-wrap gap-2.5" data-project-filters>
-                <button type="button" class="dd-filter" data-filter="all" type="button" aria-pressed="true">
+                <button type="button" class="dd-filter" data-filter="all" aria-pressed="true">
                     <?php echo esc_html(donut_design_text('همه', 'All')); ?>
                 </button>
 

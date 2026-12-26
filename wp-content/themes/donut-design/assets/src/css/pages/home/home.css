@@ -1165,3 +1165,76 @@ body.is-light #v3 .v3-process-card {
     transform: none;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE LAYOUT REFINEMENT — FULL-WIDTH STUDIO CARD +
+   LANGUAGE-INDEPENDENT DOUBLE DIAMOND
+========================================================= */
+
+/* The studio introduction is a single full-width content card. */
+#v3 .v3-team {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#v3 .v3-team-copy {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Keep the process heading and diagram in a stable vertical stack.
+   Logical text direction must not move the visual to either side. */
+#v3 .v3-process-copy {
+  top: clamp(44px, 7vh, 82px);
+  inset-inline: 0;
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+#v3 .v3-process-copy > p {
+  max-width: min(620px, 92%);
+  margin-inline: auto;
+}
+
+#v3 .v3-process-visual {
+  top: 27%;
+  inset-inline: 0;
+  width: 100%;
+  height: 42%;
+}
+
+@media (max-width: 900px) {
+  #v3 .v3-team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #v3 .v3-process-copy {
+    top: 6%;
+  }
+
+  #v3 .v3-process-visual {
+    top: 25%;
+    height: 44%;
+  }
+}
+
+@media (max-width: 600px) {
+  #v3 .v3-team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #v3 .v3-process-copy {
+    top: 5%;
+  }
+
+  #v3 .v3-process-copy > p {
+    max-width: 42ch;
+  }
+
+  #v3 .v3-process-visual {
+    top: 25%;
+    height: 39%;
+  }
+}

@@ -481,7 +481,7 @@ $footer_project  = donut_design_page_url('start-a-project');
 
     <!-- Main footer -->
     <div class="footer-main">
-        <div class="container">
+        <div class="dd-container">
 
             <div class="footer-top">
 

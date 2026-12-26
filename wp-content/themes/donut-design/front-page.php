@@ -368,12 +368,12 @@ $services = new WP_Query(array_merge([
             </div>
             <div class="v3-hero-actions flex flex-wrap items-center justify-center gap-2.5 px-4 md:gap-3.5 md:px-5">
 
-                <a class="v3-btn dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
+                <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                     <?php echo esc_html($s['cta']); ?>
                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '→'; ?></span>
                 </a>
 
-                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['cta2']); ?>
                 </a>
 
@@ -395,16 +395,16 @@ $services = new WP_Query(array_merge([
 
     <section class="v3-sec dd-section">
 
-        <div class="v3-w dd-container">
+        <div class="dd-container">
 
-            <div class="v3-head dd-section-heading">
+            <div class="dd-section-heading">
 
                 <div>
-                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['work_k']); ?></p>
-                    <h2 class="v3-h2 dd-heading-2"><?php echo esc_html($s['work_h']); ?></h2>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['work_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['work_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['work_all']); ?>
                 </a>
 
@@ -412,7 +412,7 @@ $services = new WP_Query(array_merge([
 
             <?php if ($categories) : ?>
 
-                <div class="v3-filters mb-10 flex flex-wrap gap-2.5" role="group" aria-label="<?php echo esc_attr($s['work_k']); ?>">
+                <div class="mb-10 flex flex-wrap gap-2.5" role="group" aria-label="<?php echo esc_attr($s['work_k']); ?>">
 
                     <button class="dd-filter" type="button" aria-pressed="true" data-f="*">
                         <?php echo esc_html($s['all']); ?>
@@ -434,7 +434,7 @@ $services = new WP_Query(array_merge([
 
             <?php endif; ?>
 
-            <div class="v3-stack">
+            <div >
 
                 <?php if ($projects->have_posts()) : ?>
 
@@ -492,7 +492,7 @@ $services = new WP_Query(array_merge([
 
                                 </div>
 
-                                <span class="v3-ghost v3-card-link dd-button dd-button--secondary self-start">
+                                <span class="dd-button dd-button--secondary self-start">
                                     <?php echo esc_html($s['open']); ?>
                                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '↗'; ?></span>
                                 </span>
@@ -523,16 +523,16 @@ $services = new WP_Query(array_merge([
 
     <section class="v3-sec dd-section">
 
-        <div class="v3-w dd-container">
+        <div class="dd-container">
 
-            <div class="v3-head dd-section-heading">
+            <div class="dd-section-heading">
 
                 <div>
-                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['svc_k']); ?></p>
-                    <h2 class="v3-h2 dd-heading-2"><?php echo esc_html($s['svc_h']); ?></h2>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['svc_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['svc_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost dd-button dd-button--secondary" href="<?php echo esc_url($services_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($services_url); ?>">
                     <?php echo esc_html($s['svc_all']); ?>
                 </a>
 
@@ -565,7 +565,7 @@ $services = new WP_Query(array_merge([
 
                             <div>
                                 <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($service_title); ?></h3>
-                                <p class="v3-sc-description mt-3">
+                                <p class="mt-3">
                                     <?php echo esc_html($service_description); ?>
                                 </p>
                             </div>
@@ -590,7 +590,7 @@ $services = new WP_Query(array_merge([
 
                             <div>
                                 <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($sv[0]); ?></h3>
-                                <p class="v3-sc-description mt-3"><?php echo esc_html($sv[1]); ?></p>
+                                <p class="mt-3"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
                             <span class="arr" aria-hidden="true">
@@ -621,7 +621,7 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-copy">
 
-                    <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
 
                     <h2 class="dd-heading-1 mb-3 md:mb-5">
                         <span class="block"><?php echo esc_html($s['proc_h1']); ?></span>
@@ -661,7 +661,7 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-bottom">
 
-                    <div class="v3-process-progress dd-meta tracking-widest flex w-full items-center gap-2.5 mb-3 md:gap-4.5 md:mb-4.5">
+                    <div class="dd-meta tracking-widest flex w-full items-center gap-2.5 mb-3 md:gap-4.5 md:mb-4.5">
 
                         <span class="current text-brand font-extrabold" id="v3-process-current">01</span>
 
@@ -707,13 +707,16 @@ $services = new WP_Query(array_merge([
 
     <section class="v3-sec dd-section">
 
-        <div class="v3-w dd-container">
+        <div class="dd-container">
 
-            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['team_k']); ?></p>
+            <div class="dd-section-heading" data-r>
+                <div>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['team_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['team_h']); ?></h2>
+                </div>
+            </div>
 
-            <h2 class="v3-h2 dd-heading-2" data-r><?php echo esc_html($s['team_h']); ?></h2>
-
-            <div class="v3-team my-10 grid grid-cols-1 gap-4" data-r>
+            <div class="v3-team mt-0 mb-10 grid grid-cols-1 gap-4" data-r>
                 <div class="v3-team-copy dd-surface p-6 md:p-10">
                     <p class="text-lg leading-relaxed md:text-xl"><?php echo esc_html($s['team_copy']); ?></p>
                 </div>
@@ -729,15 +732,16 @@ $services = new WP_Query(array_merge([
 
     <section class="v3-sec dd-section">
 
-        <div class="v3-w dd-container">
+        <div class="dd-container">
 
-            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['price_k']); ?></p>
+            <div class="dd-section-heading" data-r>
+                <div>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['price_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['price_h']); ?></h2>
+                </div>
+            </div>
 
-            <h2 class="v3-h2 dd-heading-2 v3-plans-heading mb-12" data-r>
-                <?php echo esc_html($s['price_h']); ?>
-            </h2>
-
-            <div class="v3-plans grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
                 <?php foreach ($s['plans'] as $p) : ?>
 
@@ -745,9 +749,9 @@ $services = new WP_Query(array_merge([
 
                         <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($p[0]); ?></h3>
 
-                        <p class="v3-plan-description mt-2.5"><?php echo esc_html($p[1]); ?></p>
+                        <p class="mt-2.5"><?php echo esc_html($p[1]); ?></p>
 
-                        <p class="v3-plan-scope dd-badge dd-badge--brand"><?php echo esc_html($p[2]); ?></p>
+                        <p class="dd-badge dd-badge--brand"><?php echo esc_html($p[2]); ?></p>
 
                         <ul class="mb-7 grid list-none gap-2.5 p-0 text-content">
 
@@ -757,7 +761,7 @@ $services = new WP_Query(array_merge([
 
                         </ul>
 
-                        <a class="v3-btn dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
+                        <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                             <?php echo esc_html($s['end_cta']); ?>
                         </a>
 
@@ -777,9 +781,9 @@ $services = new WP_Query(array_merge([
 
     <section class="v3-sec dd-section">
 
-        <div class="v3-w dd-container">
+        <div class="dd-container">
 
-            <p class="v3-k dd-section-eyebrow" data-r><?php echo esc_html($s['faq_k']); ?></p>
+            <p class="dd-section-eyebrow" data-r><?php echo esc_html($s['faq_k']); ?></p>
 
             <div class="v3-faq" data-r>
 

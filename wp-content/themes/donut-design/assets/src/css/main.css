@@ -310,7 +310,6 @@
   --surface-2: #efede7;
   --line: rgba(29, 27, 25, 0.13);
   --muted: #827d75;
-  --header-bg: rgba(247, 245, 240, 0.88);
   --shadow: 0 24px 70px rgba(37, 29, 20, 0.09);
   /* Donut Design semantic tokens — light theme */
   --dd-canvas: var(--paper);
@@ -352,8 +351,6 @@
   /* Letter Spacing */
   --tracking-tight: -0.06em;
   --tracking-normal: 0;
-  --container: 1240px;
-  --radius: 22px;
 }
 
 :root[data-theme='system'] {

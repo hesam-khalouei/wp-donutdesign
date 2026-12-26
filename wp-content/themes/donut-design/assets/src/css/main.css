@@ -620,6 +620,7 @@ html[dir='rtl'] .cta-panel h2 em {
 }
 .cta-panel h2 em {
   color: var(--dd-on-accent);
+}
 .project-facts {
   display: flex;
   gap: 65px;

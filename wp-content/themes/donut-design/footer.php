@@ -475,7 +475,7 @@ $footer_project  = donut_design_page_url('start-a-project');
 
                 <!-- Contact -->
                 <div class="footer-contact">
-                    <h3><?php echo esc_html(donut_design_text('ارتباط', 'Get in touch')); ?></h3>
+                    <h3 class="dd-meta"><?php echo esc_html(donut_design_text('ارتباط', 'Get in touch')); ?></h3>
 
                     <a class="dd-footer-link" href="<?php echo esc_url($footer_contact); ?>">
                         <?php echo esc_html(donut_design_text('فرم تماس', 'Contact form')); ?>
@@ -485,7 +485,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                         <?php echo esc_html(donut_design_text('تعریف یک پروژه جدید', 'Start a project')); ?>
                     </a>
 
-                    <a class="dd-footer-link dd-footer-link--accent" href="<?php echo esc_url($footer_project); ?>">
+                    <a class="dd-footer-link dd-footer-link--accent mt-2.5" href="<?php echo esc_url($footer_project); ?>">
                         <?php echo esc_html(donut_design_text('بیایید صحبت کنیم', 'Let’s talk')); ?>
                         <span aria-hidden="true">↗</span>
                     </a>

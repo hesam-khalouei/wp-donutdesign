@@ -1,994 +1,285 @@
-# Donut Design — Website Design System
-
+# Donut Design — UI System & Design Language
 **Version:** 1.0  
-**Design Reference:** Approved Homepage V4  
-**Status:** Master Design System  
-**Scope:** Entire Donut Design Website
-
----
-
-# 1. Purpose & Vision
-
-This document defines the visual identity, design principles, interaction patterns, component standards, and implementation rules for the entire Donut Design website.
-
-The approved Homepage V4 is the primary visual reference.
-
-Every existing and future page must follow this design system.
-
-The goal is not to make every page look identical. The goal is to create a consistent visual language across the entire website while allowing each page to have its own layout, storytelling, and purpose.
-
-Pages covered by this system:
-
-- Homepage
-- Projects Archive
-- Single Project / Case Study
-- Services Archive
-- Single Service
-- About
-- Insights Archive
-- Single Article
-- Contact
-- Start a Project
-- Shared Header
-- Navigation
-- Footer
-- Forms and Interactive Components
-
-## Core Design Vision
-
-Donut Design should feel:
-
-- Premium and contemporary.
-- Creative and technically sophisticated.
-- Minimal but visually memorable.
-- Experimental without sacrificing usability.
-- Confident and internationally oriented.
-- Expressive through motion, geometry, and typography.
-- Professional without looking like a generic corporate agency.
-
-The website should communicate that Donut Design combines strategy, design, technology, and execution.
-
----
-
-# 2. Core Visual Identity
-
-## 2.1 Design Language
-
-Homepage V4 establishes the following visual language:
-
-- Atmospheric dark environments.
-- Particle-based galaxy visuals.
-- Three-dimensional donut geometry.
-- Double Diamond-inspired visual storytelling.
-- Layered compositions and spatial depth.
-- Glassmorphism used selectively.
-- Large editorial typography.
-- Generous negative space.
-- Orange as the primary brand accent.
-- Smooth scroll-driven animations.
-- Subtle parallax and depth transitions.
-
-These elements define the visual identity of the website.
-
-New pages must use the same visual language rather than introducing unrelated styles.
-
-## 2.2 Visual Consistency
-
-All pages must share:
-
-- Color system.
-- Typography system.
-- Container widths.
-- Spacing scale.
-- Border-radius system.
-- Button styles.
-- Card styles.
-- Interaction behavior.
-- Animation principles.
-- Theme behavior.
-- RTL/LTR behavior.
-
-Page-specific visual effects are allowed only when they support the content and remain consistent with the brand.
-
----
-
-# 3. Color System
-
-The original Donut Design orange must remain the primary brand color.
-
-Do not replace the orange identity with another dominant color.
-
-## 3.1 Brand Colors
-
-| Token        | Value   | Usage                       |
-| ------------ | ------- | --------------------------- |
-| Brand Orange | #f16224 | Primary brand accent        |
-| Dark Orange  | #d84c14 | Hover and active states     |
-| Light Orange | #ff9f74 | Highlight and gradient      |
-| Paper        | #f7f5f0 | Original brand background   |
-| Dark         | #111210 | Original dark brand surface |
-
-Orange is used for:
-
-- Primary buttons.
-- Important links.
-- Active states.
-- Progress indicators.
-- Small visual markers.
-- Important highlights.
-- Selected interactive elements.
-
-Avoid excessive orange usage.
-
-Orange should remain visually meaningful.
-
-## 3.2 Dark Theme
-
-The dark theme is the primary visual direction of Homepage V4.
-
-| Token                | Value                  | Usage                |
-| -------------------- | ---------------------- | -------------------- |
-| Background           | #07070a                | Main background      |
-| Secondary Background | #100e0b                | Secondary surfaces   |
-| Primary Text         | #f3efe8                | Main text            |
-| Secondary Text       | #9b968c                | Supporting text      |
-| Accent               | #ff5a2a                | Interactive emphasis |
-| Accent Highlight     | #ffb089                | Gradient highlight   |
-| Border               | rgba(243,239,232,0.13) | Dividers             |
-| Card Surface         | #14120f                | Card backgrounds     |
-
-## 3.3 Light Theme
-
-| Token                | Value               | Usage                |
-| -------------------- | ------------------- | -------------------- |
-| Background           | #f6f2ea             | Main background      |
-| Secondary Background | #ece6da             | Secondary surfaces   |
-| Primary Text         | #15120e             | Main text            |
-| Secondary Text       | #6b6459             | Supporting text      |
-| Accent               | #e0401a             | Interactive emphasis |
-| Accent Highlight     | #ff9f74             | Gradient highlight   |
-| Border               | rgba(21,18,14,0.13) | Dividers             |
-| Card Surface         | #fffdf8             | Card backgrounds     |
-
-## 3.4 Color Rules
-
-- Use CSS variables for all theme-dependent colors.
-- Never hard-code dark colors into components that must support light mode.
-- Never hard-code light colors into components that must support dark mode.
-- Use semantic tokens instead of defining new colors for every page.
-- Maintain sufficient contrast.
-- Avoid introducing additional dominant accent colors.
-- Use gradients sparingly.
-- Every component must work in both themes.
-
-The global theme controller in the shared header is the source of truth.
-
-Individual pages must not introduce independent theme switches.
-
----
-
-# 4. Typography System
-
-Typography must be consistent across all pages and languages.
-
-## 4.1 Font Families
-
-Use the existing project font configuration.
-
-Current established font setup:
-
-- Persian: IRANYekanXFaNum
-- English body: DM Sans
-- English display/headings: Poppins
-
-Homepage V4 currently uses Vazirmatn in its local typography declarations. During system integration, preserve the approved homepage appearance while consolidating font declarations into the existing global font system.
-
-Do not introduce unrelated font families on individual pages.
-
-## 4.2 Typography Rules
-
-- Avoid Georgia and decorative serif substitutions.
-- Avoid unnecessary italic text.
-- Use strong, clean display typography.
-- Use consistent heading weights.
-- Keep body text readable.
-- Use comfortable line heights.
-- Avoid excessive letter spacing in Persian.
-- Use fluid typography with `clamp()`.
-- Maintain proper typography hierarchy.
-
-## 4.3 Suggested Typography Scale
-
-| Element         | Suggested Size            |
-| --------------- | ------------------------- |
-| Hero Heading    | clamp(42px, 7.4vw, 118px) |
-| Section Heading | clamp(40px, 6vw, 92px)    |
-| Page Heading    | clamp(42px, 6vw, 88px)    |
-| Card Heading    | clamp(24px, 2.6vw, 34px)  |
-| Body Text       | 16px–18px                 |
-| Supporting Text | 14px–16px                 |
-| Eyebrow / Label | 11px–14px                 |
-
-These values are references, not rigid requirements.
-
----
-
-# 5. Layout System
-
-## 5.1 Main Container
-
-Reference maximum width:
-
-`1280px`
-
-Suggested implementation:
-
-```css
-.container {
-  width: min(1280px, calc(100% - 48px));
-  margin-inline: auto;
-}
-```
-
-Use a shared container system across all templates.
-
-Do not define unrelated content widths for every page.
-
-## 5.2 Spacing
-
-Use consistent spacing between:
-
-- Sections.
-- Headings.
-- Paragraphs.
-- Cards.
-- Buttons.
-- Metadata.
-- Images.
-
-Suggested section spacing:
-
-```css
-padding-block: clamp(90px, 11vw, 160px);
-```
-
-Avoid cramped layouts.
-
-Avoid excessive empty space that disconnects related content.
-
-## 5.3 Grid System
-
-Use CSS Grid for:
-
-- Project collections.
-- Service collections.
-- Article collections.
-- Feature sections.
-
-Use Flexbox for:
-
-- Navigation.
-- Buttons.
-- Metadata.
-- Small aligned groups.
-
-Responsive layouts must be deliberately designed.
-
----
-
-# 6. Shape & Surface System
-
-The design language uses soft, rounded geometry.
-
-## 6.1 Border Radius
-
-| Component      | Radius    |
-| -------------- | --------- |
-| Project Cards  | 32px      |
-| Service Cards  | 26px      |
-| Glass Cards    | 20px      |
-| Standard Cards | 22px      |
-| Buttons        | 999px     |
-| Inputs         | 14px–18px |
-
-Use the same radius family across all pages.
-
-Avoid mixing unrelated sharp and rounded styles.
-
-## 6.2 Card Surfaces
-
-Cards may use:
-
-- Theme-aware solid backgrounds.
-- Subtle translucent surfaces.
-- Glassmorphism.
-- Soft borders.
-- Restrained shadows.
-- Subtle hover transformations.
-
-Glassmorphism should be selective.
-
-Do not apply blur to every component.
-
-## 6.3 Shadows
-
-- Use soft shadows.
-- Avoid excessive contrast.
-- Use orange glow only for important interactive elements.
-- Ensure shadows work in both themes.
-- Avoid multiple heavy shadow layers.
-
----
-
-# 7. Button & Interaction System
-
-All buttons must use a consistent visual language.
-
-## 7.1 Primary Button
-
-Characteristics:
-
-- Pill-shaped.
-- Orange background.
-- High-contrast text.
-- Clear action label.
-- Optional directional icon.
-- Subtle orange shadow.
-- Smooth hover transition.
-
-## 7.2 Secondary Button
-
-Characteristics:
-
-- Transparent or theme-aware background.
-- Subtle border.
-- Primary text color.
-- Orange hover state.
-- Pill-shaped.
-
-## 7.3 Button Behavior
-
-All interactive elements must have:
-
-- Default state.
-- Hover state.
-- Focus-visible state.
-- Active state.
-- Disabled state where applicable.
-
-Buttons must not overlap adjacent sections.
-
-Hero CTAs must remain inside the hero composition.
-
-Avoid fixed positioning for ordinary buttons.
-
----
-
-# 8. Motion & Animation System
-
-Motion is an important part of the Donut Design identity.
-
-However, animation must always support the user experience.
-
-## 8.1 Approved Motion Types
-
-- Particle animations.
-- Scroll-driven transitions.
-- Sticky storytelling.
-- Fade and reveal animations.
-- Subtle parallax.
-- Controlled 3D transformations.
-- Card tilt.
-- Image scale transitions.
-- Progress animations.
-- Organic geometric movement.
-
-## 8.2 Animation Principles
-
-- Smooth and controlled.
-- Purposeful rather than decorative.
-- Consistent easing.
-- Consistent duration.
-- No unnecessary movement.
-- No excessive simultaneous animations.
-- No scroll hijacking.
-- No interference with navigation or content.
-
-## 8.3 Interaction Rules
-
-- Decorative layers must never block buttons or links.
-- Decorative canvases should use `pointer-events: none`.
-- Scroll effects must have static fallbacks.
-- Animations must respect `prefers-reduced-motion`.
-- Mobile animations should be simplified when necessary.
-- Do not animate content in a way that makes it difficult to read.
-
-## 8.4 Shared Motion Utilities
-
-Create reusable animation patterns for:
-
-- Section reveal.
-- Card reveal.
-- Hover lift.
-- Image zoom.
-- Button interaction.
-- Scroll progress.
-
-Do not implement unrelated animation systems on every page.
-
----
-
-# 9. Homepage Signature Visuals
-
-The following elements define the current homepage identity.
-
-They may be reused on other pages, but should not all be repeated everywhere.
-
-## 9.1 Galaxy / Particle System
-
-The particle system creates depth and atmosphere.
+**Created:** 2026-12-26  
+**Status:** Working source of truth — validate against the current approved Home page before changing tokens.
+
+> This document captures the design direction and project constraints established during the Donut Design work. It is not a claim that every pixel-level token has already been measured from the latest production build. When a value is not explicitly confirmed here, inspect the current Home page, source CSS, assets, and rendered site; do not invent a replacement.
+
+## 1. Purpose
+
+All pages of Donut Design must feel like parts of one coherent, premium design system. The Home page is the visual and interaction reference. Inner pages should inherit its design language rather than become unrelated templates.
+
+This system governs:
+- visual identity, layout, typography, spacing, colour, surfaces and borders;
+- reusable components and section patterns;
+- responsive behaviour, RTL/LTR parity and theme behaviour;
+- motion, accessibility and performance;
+- semantic HTML, technical SEO and structured data;
+- WordPress/PHP implementation and the Vite/Tailwind build workflow.
+
+## 2. Brand and positioning
+
+Donut Design is an independent design and technology studio. It connects strategy, design and development, and can bring in collaborators when a project requires them. Do not present it as a large in-house agency or imply a fixed large team.
+
+The brand should communicate:
+- thoughtful problem-solving before visual polish;
+- strategic clarity and joined-up execution;
+- confidence, craft, precision and approachability;
+- the ability to work with Iranian and international clients.
+
+Core service areas include brand strategy and identity, art direction, brand books, typography, logo design, graphic design, product strategy and management, UX research, UI/UX, design systems, frontend/backend development, SEO, motion design, marketing and digital campaigns.
+
+## 3. Home page as the canonical reference
+
+Before editing any other page:
+1. Inspect the current rendered Home page in both Persian and English, light and dark themes, desktop and mobile.
+2. Inspect `front-page.php`, the CSS source files, relevant JavaScript, shared header/footer, design assets and the compiled build output.
+3. Identify which Home page elements are intentional system patterns and which are unique hero/section art direction.
+4. Record measured values and existing component names. Do not assume a remembered prototype is still the active implementation.
+
+### Known approved direction (verify against current source)
+- Home hero direction: **immersive**.
+- Colour direction: **hybrid** — a deliberate light/dark palette rather than forcing every section into one uniform surface.
+- A dark, high-impact hero has been explored, with a warm orange accent, restrained depth/orbit/ring motifs and a clear typographic hierarchy.
+- Brand accent previously used: `#f16224`; a darker orange `#d84c14`; a later hero prototype used `#ff7448`. These are historical project values, not permission to mix all three arbitrarily. Inspect the current approved Home page and nominate one canonical accent token plus approved interaction shades.
+- Previously established neutral/background reference: paper `#f7f5f0`; dark surfaces have used near-black such as `#111210`. Confirm current values in source before changing.
+- Container reference previously used: `1240px`; radius reference: `22px`. Confirm current values and whether they are global or component-specific.
+- Typography previously established: IRANYekanXFaNum for Persian (weights 100–900), DM Sans for English body text, Poppins for display/headings. Verify loaded font files, weights and current CSS declarations. Do not introduce Georgia, decorative italics or unrelated font families.
+- Home page should feel expressive and distinctive, while inner pages should be more focused and content-led without losing the same visual DNA.
+
+## 4. Design principles
+
+1. **Consistency without monotony:** reuse the same design grammar, not identical layouts on every page.
+2. **Purpose before decoration:** every section must answer a user need and have a clear role.
+3. **One section, one job:** remove repeated content/sections when they communicate the same thing without adding a distinct user benefit.
+4. **Hierarchy before density:** clear page title, concise introduction, scannable content and intentional CTA placement.
+5. **Responsive by design:** no desktop-only compositions, overflow, clipped text or hover-only functionality.
+6. **Accessible motion:** animation must respect `prefers-reduced-motion` and must never block content or navigation.
+7. **Semantic implementation:** HTML elements must reflect meaning, not merely visual styling.
+8. **Performance is part of design:** avoid unnecessary animation loops, oversized assets, layout shifts and duplicated scripts.
+9. **Bilingual parity:** Persian and English must have equivalent meaning, quality, functionality and completeness—not necessarily literal line-by-line layout symmetry.
+10. **Evidence-based changes:** inspect before editing; verify after editing.
+
+## 5. Tokens — derive and maintain from Home
+
+Create or maintain central tokens for:
+- colour: page backgrounds, elevated surfaces, text levels, muted text, borders, accent, accent hover/active, focus ring, success/warning/error;
+- typography: family, weight, size, line-height, letter spacing and text measure for display, H1–H6, body, labels, captions and buttons;
+- layout: container widths, page gutters, section spacing, grid gaps and content widths;
+- shape: border widths, radii, pills and dividers;
+- elevation: shadows, overlays and blur only where the Home page establishes them;
+- motion: duration, easing, reveal distance, hover transition and reduced-motion behaviour;
+- breakpoints: use the project's actual Tailwind configuration/version and existing responsive conventions.
 
 Rules:
+- First discover the actual source of truth in CSS/Tailwind configuration. Do not create a second conflicting token system.
+- Prefer named tokens and shared component classes over scattered arbitrary values.
+- Avoid one-off magic numbers. If an exception is genuinely necessary, document why and scope it to that component.
+- Do not use arbitrary Tailwind values as a substitute for defining a missing design token.
+- Do not replace working project-specific CSS with Tailwind utilities just to increase the apparent Tailwind class count.
 
-- Background and foreground layers must remain separated.
-- Canvas layers must not block interaction.
-- Particle density must be optimized for mobile.
-- Effects must fade out when their relevant section is no longer active.
-- Canvas rendering must not obscure content.
+## 6. Layout and page composition
 
-## 9.2 Donut Geometry
+Every page should use the shared site shell:
+- shared header/navigation and language/theme controls;
+- consistent content container and page gutters;
+- consistent section rhythm;
+- shared footer and global CTA patterns where appropriate;
+- consistent button, link, card, badge, form and breadcrumb treatments.
 
-The donut is a central brand metaphor.
+A page may have a unique hero composition, but it must use the same typography, colour logic, spacing scale, surfaces, buttons and motion language as Home.
+
+Use a clear content sequence:
+1. page-specific hero (one H1);
+2. essential context/value proposition;
+3. primary content sections in user-priority order;
+4. proof, examples, process or supporting information only where useful;
+5. one clear next step / CTA;
+6. related content only when it adds real navigation value.
+
+Do not force every page into the same number of sections. Do not add filler sections to make pages look equally long.
+
+## 7. Section deduplication rules
+
+Audit sections by **purpose and information**, not by appearance alone.
+
+For each section, record:
+- purpose / user question answered;
+- unique information it contributes;
+- overlap with other sections;
+- whether it is required for conversion, trust, comprehension, navigation or SEO.
+
+Merge or remove a section when:
+- it repeats the same message, proof, service list, process step or CTA;
+- it does not add a distinct user benefit;
+- its information is already presented more clearly elsewhere.
+
+Keep both when:
+- the visual similarity hides a genuinely different purpose;
+- one is a summary and the other provides necessary detail;
+- the content supports different user intents or different stages of the journey.
+
+Never delete content solely because two sections look similar. Preserve useful facts, internal links, project/service relationships, translations and SEO value when consolidating.
+
+## 8. Component inventory and standards
+
+Audit every instance and the shared implementation of:
+- header, desktop navigation, mobile navigation, language switcher, theme switcher;
+- page hero, section heading/eyebrow, breadcrumbs;
+- primary/secondary/text buttons and icon links;
+- project cards, service cards, article cards and related-content cards;
+- grids, lists, statistics, process steps, testimonials/proof, FAQ/accordion;
+- forms, labels, inputs, validation, success/error states;
+- tags, badges, chips, dividers, decorative elements;
+- CTA bands, pagination, empty states, footer;
+- image/video/media wrappers and any canvas/WebGL/particle elements.
+
+For every component check:
+- consistent anatomy, spacing, typography, colour, border, radius and states;
+- semantic markup and accessible name/keyboard/focus behaviour;
+- hover, focus-visible, active, disabled, loading and error states where relevant;
+- responsive behaviour and long Persian/English text;
+- no duplicated CSS/JS implementations when a shared component is appropriate;
+- no dead controls, fake links, inaccessible click targets or decorative elements exposed to assistive technology.
+
+## 9. Tailwind and front-end implementation
+
+Project context recorded: WordPress custom theme `donut-design`, Vite build, Tailwind CSS 4.x / `@tailwindcss/vite` have been used. Confirm the current `package.json`, lockfile, Vite config and CSS entry point before implementation.
 
 Rules:
-
-- Preserve its visual identity.
-- Use three-dimensional depth.
-- Avoid generic loading-spinner behavior.
-- Use motion intentionally.
-- Keep mobile compositions readable.
-
-## 9.3 Double Diamond
-
-The Double Diamond represents the design process.
-
-Rules:
-
-- Connect its appearance to the particle and donut language.
-- Use the brand accent.
-- Keep stage indicators understandable without animation.
-- Maintain visual clarity on mobile.
-
-## 9.4 Glass Process Cards
-
-Use:
-
-- Translucent backgrounds.
-- Subtle borders.
-- Controlled blur.
-- Soft shadows.
-- Layered depth.
-
-Active cards may become more prominent.
-
-Inactive cards must remain readable.
-
----
-
-# 10. Shared Components
-
-The following component families should be reusable throughout the website.
-
-## 10.1 Section Heading
-
-Standard structure:
-
-- Eyebrow.
-- Main heading.
-- Supporting paragraph.
-- Optional CTA.
-
-Maintain consistent spacing and typography.
-
-## 10.2 Project Card
-
-Must support:
-
-- Featured image.
-- Project title.
-- Category.
-- Optional description.
-- Link to project detail.
-
-Rules:
-
-- Consistent image ratio.
-- Consistent radius.
-- Shared hover behavior.
-- Responsive layout.
-- Content must come from WordPress.
-
-## 10.3 Service Card
-
-Must support:
-
-- Service title.
-- Short description.
-- Optional icon or visual.
-- Link to service detail.
-
-Reuse the same service-card visual language across homepage and service pages.
-
-## 10.4 Metadata
-
-Use compact metadata for:
-
-- Project categories.
-- Services.
-- Client.
-- Role.
-- Year.
-- Reading time.
-- Article categories.
-
-Metadata should remain secondary to the main heading.
-
-## 10.5 FAQ
-
-- Clear question hierarchy.
-- Consistent accordion behavior.
-- Accessible keyboard interaction.
-- Smooth expansion.
-- Theme-aware surfaces.
-
-## 10.6 Forms
-
-All forms must share:
-
-- Input styling.
-- Label styling.
-- Focus states.
-- Validation states.
-- Error messages.
-- Success messages.
-- Consistent spacing.
-- Mobile-friendly touch targets.
-
-## 10.7 Footer
-
-The footer must use:
-
-- Shared typography.
-- Shared theme tokens.
-- Consistent spacing.
-- Consistent navigation hierarchy.
-- Clear contact information.
-- Proper language support.
-
----
-
-# 11. Page Design Guidelines
-
-Each page has its own purpose but must use the same design system.
-
-## 11.1 Projects Archive
-
-Design direction:
-
-- Strong editorial introduction.
-- Large page heading.
-- Clear category filters.
-- Image-led project cards.
-- Consistent card dimensions.
-- Smooth reveal animations.
-- Clean responsive grid.
-
-Avoid excessive decorative elements.
-
-The projects themselves should remain the focus.
-
-## 11.2 Single Project
-
-Design direction:
-
-- Strong project title.
-- Large hero media.
-- Clear project metadata.
-- Editorial storytelling.
-- Large visual sections.
-- Consistent spacing.
-- Related projects and services.
-
-Suggested content structure:
-
-1. Introduction.
-2. Project Overview.
-3. Challenge.
-4. Strategy.
-5. Process.
-6. Solution.
-7. Results.
-8. Related Work.
-
-Only use information that actually exists in project content.
-
-Do not invent metrics or client claims.
-
-## 11.3 Services Archive
-
-Design direction:
-
-- Strong introductory section.
-- Clear service positioning.
-- Shared service cards.
-- Consistent category treatment.
-- Clear CTA.
-
-The page should communicate the studio's capabilities without looking like a generic service catalog.
-
-## 11.4 Single Service
-
-Design direction:
-
-- Strong service heading.
-- Outcome-oriented introduction.
-- Clear explanation of the offering.
-- Process and deliverables.
-- Relevant project connections.
-- FAQ where useful.
-- Strong closing CTA.
-
-## 11.5 About
-
-Design direction:
-
-- Brand story.
-- Studio philosophy.
-- Approach to design and technology.
-- Capabilities.
-- Working model.
-- Selected work.
-- CTA.
-
-Important business positioning:
-
-Donut Design is an independent design and technology studio, not a large permanent in-house agency team.
-
-The studio lead manages client relationships and projects and brings in collaborators according to project requirements.
-
-Do not represent the studio as a large permanent staff.
-
-## 11.6 Insights Archive
-
-Design direction:
-
-- Editorial typography.
-- Strong article titles.
-- Consistent article cards.
-- Category labels.
-- Publication metadata.
-- Comfortable reading layout.
-
-## 11.7 Single Article
-
-Design direction:
-
-- Prioritize reading experience.
-- Use readable line lengths.
-- Clear heading hierarchy.
-- Consistent typography.
-- Subtle content transitions.
-- Related articles where useful.
-
-Avoid excessive animation inside long-form content.
-
-## 11.8 Contact
-
-Design direction:
-
-- Clear contact message.
-- Simple form.
-- Strong CTA.
-- Trust-building information.
-- Consistent form components.
-
-## 11.9 Start a Project
-
-Design direction:
-
-- Clear project inquiry process.
-- Easy-to-understand form fields.
-- Logical progression.
-- Helpful explanations.
-- Clear submission feedback.
-
-Avoid unnecessary complexity.
-
----
-
-# 12. Dark & Light Theme
-
-The global header theme controller is the source of truth.
-
-Rules:
-
-- Do not create independent page-level theme toggles.
-- Every page must respond to the global theme.
-- All cards must support both themes.
-- All inputs must support both themes.
-- All overlays must support both themes.
-- Borders and shadows must adapt.
-- Images and visual effects must remain appropriate.
-
-Use shared CSS variables.
-
-Do not build separate duplicated stylesheets for each theme unless technically necessary.
-
-The global theme state must be standardized and consistently detected across the entire theme.
-
----
-
-# 13. Persian RTL & English LTR
-
-The website uses Polylang.
-
-Persian and English must be treated as equally important layouts.
-
-## 13.1 Direction
-
-- Persian: RTL.
-- English: LTR.
-- Arabic: RTL where enabled.
-
-Use the active Polylang language when available.
-
-## 13.2 CSS Rules
-
-Prefer logical CSS properties:
-
-```css
-margin-inline-start
-margin-inline-end
-padding-inline
-inset-inline-start
-inset-inline-end
-border-inline-start
-text-align: start
-```
-
-Avoid unnecessary hard-coded `left` and `right`.
-
-## 13.3 RTL/LTR Checklist
-
-Verify:
-
-- Header.
-- Navigation.
-- Hero.
-- Buttons.
-- Cards.
-- Filters.
-- Forms.
-- Breadcrumbs.
-- Metadata.
-- Footer.
-- Icons.
-- Mixed-language text.
-- Numbers and dates.
-
-Directional icons should be mirrored only when their meaning requires it.
-
-Do not mirror decorative elements automatically.
-
----
-
-# 14. Responsive Design
-
-## Desktop
-
-- Large typography.
-- Generous spacing.
-- Rich compositions.
-- Controlled 3D effects.
-- Multi-column layouts.
-- Sticky storytelling where appropriate.
-
-## Tablet
-
-- Reduce grid columns.
-- Simplify complex compositions.
-- Reduce particle density.
-- Adjust typography.
-- Avoid cramped cards.
-
-## Mobile
-
-- Prioritize content and CTA visibility.
-- Use deliberate single-column layouts.
-- Keep touch targets comfortable.
-- Simplify particle and 3D effects.
-- Recompose the Double Diamond.
-- Avoid horizontal overflow.
-- Keep hero CTA inside the hero.
-- Avoid unnecessary sticky elements.
-- Preserve readability in both RTL and LTR.
-
-Mobile is a separate composition, not a scaled-down desktop design.
-
----
-
-# 15. Accessibility & Performance
-
-Every page must:
-
-- Maintain readable contrast.
-- Provide visible keyboard focus.
-- Use semantic HTML.
-- Use logical heading order.
-- Use descriptive links and buttons.
-- Include useful image alt text.
-- Mark decorative imagery appropriately.
-- Respect reduced-motion preferences.
-- Avoid layout shifts.
-- Optimize image loading.
-- Avoid unnecessary animation libraries.
-- Keep JavaScript efficient.
-
-Animations must never prevent access to important content.
-
----
-
-# 16. WordPress Architecture Rules
-
-The design system must respect the existing WordPress architecture.
-
-Important existing structures:
-
-- `project` Custom Post Type.
-- `service` Custom Post Type.
-- Existing project categories.
-- Existing service categories.
-- Polylang translations.
-- Project-to-service relationships.
-
-Rules:
-
-1. Existing real service posts must be preserved.
-2. Existing service categories must be preserved.
-3. Old test projects must not be treated as final portfolio content.
-4. Project and service cards must use WordPress data.
-5. Do not hard-code content that should be dynamically queried.
-6. Preserve existing relationships.
-7. Preserve language-aware URLs.
-8. Use existing theme helpers where appropriate.
-9. Escape output correctly.
-10. Do not modify the content model during a visual-only redesign without explicit approval.
-
-Use appropriate WordPress escaping functions:
-
-- `esc_html()`
-- `esc_attr()`
-- `esc_url()`
-- `wp_kses_post()`
-
----
-
-# 17. CSS & JavaScript Architecture
-
-The homepage currently contains substantial page-specific CSS and JavaScript.
-
-As the rest of the website is redesigned, shared foundations should be extracted into reusable theme assets.
-
-Recommended architecture:
-
-## Global
-
-- Design tokens.
-- Typography.
-- Container system.
-- Buttons.
-- Cards.
-- Forms.
-- Navigation.
-- Footer.
-- Shared motion utilities.
-
-## Page Specific
-
-- Unique page layouts.
-- Unique storytelling interactions.
-- Page-specific visual effects.
-- Page-specific scripts.
-
-Rules:
-
-- Never copy the entire homepage stylesheet into every page.
-- Avoid duplicate component definitions.
-- Use consistent class naming.
-- Scope page-specific CSS.
-- Avoid broad selectors that affect unrelated templates.
-- Initialize scripts only when their relevant elements exist.
-- Keep decorative layers inside their intended stacking contexts.
-
----
-
-# 18. Design Implementation Workflow
-
-Every page must follow this process:
-
-1. Understand the page's purpose.
-2. Identify its WordPress content source.
-3. Identify relevant shared components.
-4. Define the page-specific layout.
-5. Apply shared design tokens.
-6. Implement the page.
-7. Verify dark theme.
-8. Verify light theme.
-9. Verify Persian RTL.
-10. Verify English LTR.
-11. Verify desktop.
-12. Verify tablet.
-13. Verify mobile.
-14. Test interactions.
-15. Test accessibility.
-16. Test WordPress queries and relationships.
-17. Compare the result against Homepage V4.
-18. Update this document only when a system-wide design decision changes.
-
----
-
-# 19. Definition of Done
-
-A page is complete only when:
-
-- It belongs visually to the Homepage V4 design language.
-- It uses shared design tokens.
-- It uses consistent typography.
-- It uses consistent buttons and cards.
-- It supports dark and light themes.
-- It supports Persian RTL and English LTR.
-- It works on desktop, tablet, and mobile.
-- It has no horizontal overflow.
-- Animations are smooth and purposeful.
-- Content remains readable.
-- Buttons and links remain accessible.
-- WordPress content is dynamically loaded where appropriate.
-- Polylang translations work correctly.
-- Existing content relationships remain intact.
-- No unrelated visual system has been introduced.
-
----
-
-# 20. Homepage V4 Reference
-
-The approved Homepage V4 is the primary visual reference.
-
-Its main visual and interaction characteristics:
-
-- Atmospheric dark hero.
-- Particle galaxy.
-- Three-dimensional donut transformation.
-- Double Diamond process visualization.
-- Scroll-driven storytelling.
-- Layered project presentation.
-- 3D service cards.
-- Glass process cards.
-- Smooth section transitions.
-- Dark/light theme support.
-- Persian RTL and English LTR.
-
-These effects are not mandatory on every page.
-
-The visual language is mandatory; the exact effects are selected according to each page's purpose.
-
----
-
-# MASTER RULE
-
-Every page must feel unmistakably like Donut Design.
-
-Consistency comes from shared design foundations, not from repeating the same layout everywhere.
-
-Homepage V4 defines the visual identity.
-
-All other pages must extend that identity with clarity, restraint, quality, and purpose.
+- Use the installed Tailwind version's syntax and conventions; do not copy v3 configuration patterns into v4 without checking.
+- Keep source files as the source of truth; never hand-edit generated/minified `dist` assets.
+- Reuse shared utilities/components and central tokens.
+- Avoid conflicting utility classes, duplicated declarations, unnecessary `!important`, inline style sprawl and unbounded arbitrary values.
+- Keep PHP templates readable, escaped and aligned with existing theme helpers.
+- Preserve WordPress template hierarchy, hooks, enqueue strategy, Polylang integration and existing post-type/taxonomy relationships.
+- Do not add a new CSS framework or component library without a clear need.
+- Build after changes and inspect build output for warnings/errors.
+
+## 10. Bilingual, RTL/LTR and theme requirements
+
+Persian:
+- correct `dir="rtl"` and language attributes;
+- right-to-left reading order, alignment, icon direction and layout flow;
+- Persian font and numerals according to the existing system;
+- punctuation, mixed Persian/Latin strings, dates and phone/email display checked.
+
+English:
+- correct `dir="ltr"` and language attributes;
+- natural English copy and left-to-right layout;
+- no accidental Persian font fallback or reversed directional icons.
+
+Both languages:
+- same content intent, CTA availability, section coverage and SEO quality;
+- language switcher points to the true translation when available;
+- `hreflang` alternates are reciprocal and correct;
+- no hard-coded direction assumptions in CSS/JS.
+
+Light/dark:
+- all surfaces, text, borders, icons, forms, cards, overlays and focus states remain legible;
+- no local component theme override that conflicts with the global theme controller;
+- avoid hard-coded colours that break one theme.
+
+## 11. Motion, interaction and accessibility
+
+- Use motion to clarify hierarchy, feedback or spatial relationships—not as decoration everywhere.
+- Prefer transform/opacity animations; avoid animating layout properties when possible.
+- Keep durations and easing consistent with Home.
+- Respect `prefers-reduced-motion`; provide a genuinely reduced experience.
+- Pause or reduce expensive animation when offscreen or when the tab is hidden.
+- Avoid multiple independent `requestAnimationFrame` loops for the same visual system.
+- Ensure all functionality works with keyboard and touch, not hover alone.
+- Maintain visible focus, sufficient contrast, sensible heading order, form labels and accessible error messaging.
+- Use appropriate alt text for meaningful images; empty alt for purely decorative images.
+- Follow WCAG 2.2 AA as the target baseline.
+
+## 12. SEO and semantic HTML baseline
+
+SEO must be implemented at template/site level, not by adding keywords indiscriminately.
+
+### Document/head
+- unique, useful `<title>` for every indexable page;
+- unique meta description;
+- correct `<html lang>` and `dir`;
+- canonical URL;
+- correct index/follow policy (no accidental `noindex` on intended public pages);
+- Open Graph title/description/type/url/image and locale where appropriate;
+- Twitter/X card metadata where supported;
+- favicon/site icons and theme colour where appropriate;
+- valid reciprocal `hreflang` for Persian/English translations, including `x-default` only when justified;
+- avoid duplicate metadata from both the theme and SEO plugin.
+
+### Semantic structure
+- one clear, descriptive H1 per page (unless a documented special case);
+- logical H2/H3 hierarchy without choosing heading tags for visual size;
+- `<main>`, `<header>`, `<nav>`, `<footer>`, `<section>`, `<article>`, `<aside>` used according to meaning;
+- skip link and landmark labels where needed;
+- descriptive internal link text;
+- meaningful image alt text, dimensions, responsive images and suitable loading priority;
+- lazy-load below-the-fold media; do not lazy-load the main LCP/hero image;
+- no empty headings, repeated IDs, invalid nesting or clickable non-interactive elements.
+
+### Structured data
+Audit and add only schema types that accurately match visible content, such as:
+- `Organization` or `ProfessionalService` (choose the most accurate representation; do not claim a physical location or team size that is not true);
+- `WebSite`;
+- `WebPage`;
+- `BreadcrumbList` when breadcrumbs are visible and useful;
+- `Service` on genuine service pages;
+- `CreativeWork` / `Project`-appropriate markup only when properties are valid;
+- `Article` / `BlogPosting` for editorial content.
+
+Use JSON-LD, valid absolute URLs and stable identifiers. Do not invent ratings, reviews, prices, addresses, awards, authors or business claims. Avoid duplicate/conflicting schema from plugins. Validate output.
+
+### Technical SEO
+- XML sitemap available and correct;
+- robots.txt does not block important assets/pages and does not expose staging;
+- correct HTTP status, redirects, trailing-slash consistency and canonicalisation;
+- no broken internal links, orphan pages or accidental duplicate indexable URLs;
+- pagination/archive handling is intentional;
+- image filenames and alt text are descriptive without keyword stuffing;
+- Open Graph images have suitable dimensions and absolute URLs;
+- Core Web Vitals: LCP, INP and CLS; avoid layout shifts and excessive JS;
+- verify with rendered HTML and Search Console/SEO plugin data when available.
+
+### Content SEO
+- unique search intent and useful content per page;
+- natural primary topic and related language in title, H1, introduction and body;
+- no keyword stuffing or boilerplate descriptions reused across pages;
+- useful internal links among services, projects and relevant pages;
+- Persian and English keyword research/content should be handled independently, not translated mechanically.
+
+## 13. WordPress-specific constraints
+
+- Keep existing CPTs (`project`, `service`) and their real content/categories/relationships intact.
+- Existing project test content must not be reintroduced as final portfolio content.
+- Do not delete, rename or detach real service posts or service categories without explicit approval.
+- Preserve Polylang translation links and language-specific URLs.
+- Use WordPress escaping (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`) according to output context.
+- Use `wp_head()`, `wp_footer()`, `body_class()`, `language_attributes()` and theme hooks correctly.
+- Avoid hard-coded URLs when WordPress APIs/helpers exist.
+- Do not modify database content or perform destructive migrations during a visual audit without approval.
+
+## 14. Definition of done
+
+A page is ready only when:
+- it clearly belongs to the same design system as Home;
+- all sections have distinct purpose and redundant sections are consolidated;
+- all component instances pass visual, responsive, accessibility and state checks;
+- Persian/English, RTL/LTR and light/dark modes have been checked;
+- SEO metadata, semantics, links, schema and indexability have been checked;
+- no console errors, PHP warnings/notices, broken assets or build errors remain;
+- no unintended visual regressions appear on Home or other pages;
+- screenshots or a concise before/after audit record the result;
+- all changed files and any remaining known issues are listed.
+
+## 15. Change governance
+
+When Home design changes, update this document first or in the same change. Record:
+- token changed;
+- old/new value;
+- reason;
+- affected components/pages;
+- responsive, theme and language impact.
+
+When a page requires a legitimate exception, document the reason rather than silently forking the system.

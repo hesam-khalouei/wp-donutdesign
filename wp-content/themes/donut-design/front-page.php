@@ -590,7 +590,7 @@ $services = new WP_Query(array_merge([
 
                             <div>
                                 <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($sv[0]); ?></h3>
-                                <p class="mt-3"><?php echo esc_html($sv[1]); ?></p>
+                                <p class="dd-copy mt-3"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
                             <span class="arr" aria-hidden="true">

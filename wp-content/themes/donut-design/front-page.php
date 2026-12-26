@@ -71,33 +71,31 @@ $S = [
             ['رشد و بهبود', 'نتیجه را می‌سنجیم و برای بهتر شدن ادامه می‌دهیم.'],
         ],
 
-        'team_k' => 'تیم',
-        'team_h' => 'تیم کوچک، کار بزرگ.',
-        'team_roles' => ['طراح محصول', 'مهندس هوش مصنوعی', 'طراح گرافیک', 'طراح موشن'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'هر پروژه یک طراح ارشد و یک مدیر پروژه دارد؛ بقیه‌ی متخصصان بسته به نیاز اضافه می‌شوند.',
+        'team_k' => 'مدل همکاری',
+        'team_h' => 'تخصص‌های متنوع، یک همکاری منسجم.',
+        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.'
 
         'price_k' => 'قیمت‌گذاری',
         'price_h' => 'یک پروژه‌ی مشخص، یا همکاری ماهانه.',
 
         'plans' => [
             [
-                'پروژه',
-                'وب‌سایت، برند یا تجربه‌ی محصول از ایده تا تحویل.',
-                'از ۶٬۰۰۰ دلار',
-                ['مدیر پروژه و طراح ارشد', 'کاوش، طراحی و اصلاح', 'بازبینی‌های زمان‌بندی‌شده', 'توسعه بر اساس نیاز'],
+                'پروژه‌محور',
+                'همکاری متمرکز برای یک هدف مشخص، با دامنه و خروجی‌های روشن.',
+                'تعریف‌شده بر اساس دامنه‌ی پروژه',
+                ['دامنه و خروجی‌های توافق‌شده', 'انتخاب متخصصان متناسب با نیاز', 'مراحل و بازبینی‌های مشخص', 'طراحی و توسعه بر اساس نیاز'],
             ],
             [
-                'همکار طراحی',
-                'تیم طراحی شما برای محصول، برند و هر چیزی اطراف آن.',
-                'از ۱۲٬۰۰۰ دلار در ماه',
-                ['۸۰ ساعت کار تیمی در ماه', 'مدیر پروژه و طراح ارشد', 'محصول، وب‌سایت و برند', 'دک، موشن و دارایی‌های لانچ'],
+                'همکاری مستمر',
+                'همراهی در مسیر رشد محصول، برند یا تجربه‌ی دیجیتال شما.',
+                'همکاری منعطف و ادامه‌دار',
+                ['تعیین مشترک اولویت‌ها', 'ترکیب منعطف تخصص‌ها', 'پیگیری و بازبینی منظم', 'پشتیبانی در طراحی و فناوری'],
             ],
         ],
 
         'faq_k' => 'پرسش‌های متداول',
         'faq' => [
-            ['قیمت‌ها چگونه تعیین می‌شود؟', 'پروژه‌ها با هزینه‌ی ثابت بر اساس دامنه‌ی توافق‌شده انجام می‌شوند. همکاری ماهانه بر اساس ساعت‌های تیم است.'],
+            ['هزینه‌ی همکاری چگونه مشخص می‌شود؟', 'ابتدا هدف‌ها، دامنه و محدودیت‌های پروژه را بررسی می‌کنیم؛ سپس بر اساس خروجی‌های موردنیاز، پیشنهاد همکاری و برآورد هزینه ارائه می‌دهیم.'],
             ['آیا می‌توانیم با یک پروژه شروع کنیم؟', 'بله. لازم نیست حتماً وارد همکاری ماهانه شوید.'],
             ['آیا با توسعه‌دهندگان ما کار می‌کنید؟', 'بله. فایل‌های مرتب، دارایی‌ها و نمونه‌های تعاملی را تحویل می‌دهیم و در توسعه کنار تیم شما هستیم.'],
             ['برای شروع به بریف کامل نیاز است؟', 'نه. فقط بگویید چه می‌سازید، برای چه کسی و کجا کمک می‌خواهید.'],
@@ -148,33 +146,31 @@ $S = [
             ['النمو والتحسين', 'نقيس النتائج ونواصل التحسين.'],
         ],
 
-        'team_k' => 'الفريق',
-        'team_h' => 'فريق صغير، عمل كبير.',
-        'team_roles' => ['مصمم منتجات', 'مهندس ذكاء اصطناعي', 'مصمم جرافيك', 'مصمم حركة'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'لكل مشروع مصمم أول ومدير مشروع، ويُضاف المتخصصون حسب الحاجة.',
+        'team_k' => 'طريقة تعاوننا',
+        'team_h' => 'خبرات متنوعة، وتعاون متكامل.',
+        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.'
 
         'price_k' => 'الأسعار',
         'price_h' => 'مشروع محدد، أو تعاون شهري.',
 
         'plans' => [
             [
-                'مشروع',
-                'موقع أو علامة أو تجربة منتج من الفكرة حتى التسليم.',
-                'من 6٬000 دولار',
-                ['مدير مشروع ومصمم أول', 'استكشاف وتصميم وتحسين', 'مراجعات مجدولة', 'تطوير حسب الحاجة'],
+                'مشروع محدد',
+                'تعاون مركز لهدف واضح ونطاق ومخرجات متفق عليها.',
+                'وفق نطاق المشروع',
+                ['نطاق ومخرجات واضحة', 'اختيار المتخصصين حسب الحاجة', 'مراحل ومراجعات محددة', 'تصميم وتطوير وفق المتطلبات'],
             ],
             [
-                'شريك تصميم',
-                'فريق التصميم الخاص بك للمنتج والعلامة وكل ما حولهما.',
-                'من 12٬000 دولار شهرياً',
-                ['80 ساعة عمل فريق شهرياً', 'مدير مشروع ومصمم أول', 'منتج وموقع وعلامة', 'عروض وحركة وأصول الإطلاق'],
+                'تعاون مستمر',
+                'دعم متواصل مع تطور منتجك أو علامتك أو تجربتك الرقمية.',
+                'تعاون مرن ومستمر',
+                ['تحديد الأولويات معاً', 'مزيج مرن من التخصصات', 'متابعة ومراجعات منتظمة', 'دعم في التصميم والتقنية'],
             ],
         ],
 
         'faq_k' => 'أسئلة شائعة',
         'faq' => [
-            ['كيف تُحدد الأسعار؟', 'تُنفذ المشاريع بسعر ثابت حسب النطاق المتفق عليه، والتعاون الشهري حسب ساعات الفريق.'],
+            ['كيف تُحدد تكلفة التعاون؟', 'نفهم أولاً الأهداف والنطاق والقيود، ثم نقدم مقترحاً للتعاون وتقديراً للتكلفة وفق المخرجات المطلوبة.'],
             ['هل يمكن البدء بمشروع واحد؟', 'نعم، ولا يلزمك الدخول في تعاون شهري.'],
             ['هل تعملون مع مطوريننا؟', 'نعم. نسلم ملفات منظمة وأصولاً ونماذج تفاعلية، ونبقى إلى جانب فريقكم أثناء التطوير.'],
             ['هل أحتاج إلى موجز كامل؟', 'لا. أخبرنا فقط بما تبنيه ولمن ومكان حاجتك للمساعدة.'],
@@ -225,33 +221,31 @@ $S = [
             ['Deliver', 'We measure outcomes and keep improving.'],
         ],
 
-        'team_k' => 'Team',
-        'team_h' => 'Small team. Big work.',
-        'team_roles' => ['Product designers', 'AI engineers', 'Graphic designers', 'Motion designer'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'Every project gets a design lead and a project manager, with specialists brought in as the work needs.',
+        'team_k' => 'Our model',
+        'team_h' => 'A focused studio, built around your project.',
+        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.'
 
         'price_k' => 'Pricing',
         'price_h' => 'A focused project, or an ongoing partnership.',
 
         'plans' => [
             [
-                'Project',
-                'A website, brand or product experience, from direction to delivery.',
-                'From $6,000',
-                ['Design lead & project manager', 'Exploration, design & refinement', 'Scheduled reviews & handoff', 'Development scoped to your needs'],
+                'Project-based',
+                'A focused engagement with clear goals, scope and deliverables agreed together.',
+                'Scoped to the project',
+                ['Clear scope and deliverables', 'Specialists selected for the work', 'Defined milestones and reviews', 'Design and development as needed'],
             ],
             [
-                'Design partner',
-                'Your design team for the product, brand and everything around it.',
-                'From $12,000 / month',
-                ['80 team hours per month', 'Design lead & project manager', 'Product, websites & brand', 'Decks, motion & launch assets'],
+                'Ongoing collaboration',
+                'Continued support as your product, brand or digital experience evolves.',
+                'A flexible ongoing engagement',
+                ['Priorities agreed together', 'A flexible mix of disciplines', 'Regular progress and reviews', 'Support across design and technology'],
             ],
         ],
 
         'faq_k' => 'FAQ',
         'faq' => [
-            ['How does pricing work?', 'Projects are fixed-fee based on the agreed scope. Partnerships are based on team hours each month.'],
+            ['How is an engagement scoped?', 'We first understand the goals, scope and constraints, then propose an approach and estimate based on the work required.'],
             ['Can we start with one project?', 'Yes. There is no requirement to move into an ongoing partnership.'],
             ['Do you work with our developers?', 'Yes. We hand over organized files, assets and prototypes, and stay close to your team during the build.'],
             ['Do we need a full brief?', 'No. Just tell us what you are building, for whom, and where you need help.'],
@@ -314,23 +308,24 @@ $projects = new WP_Query(array_merge([
 ], $language_args));
 
 /* =========================================================
-   PROJECT CATEGORIES
+   PROJECT CATEGORIES — ONLY CATEGORIES PRESENT IN SELECTED WORK
 ========================================================= */
 
-$category_args = [
-    'taxonomy'   => 'project_category',
-    'hide_empty' => true,
-];
+$categories = [];
 
-if (function_exists('pll_current_language')) {
-    $category_args['lang'] = $lang;
+foreach ($projects->posts as $project_post) {
+    $project_terms = get_the_terms($project_post->ID, 'project_category');
+
+    if (!$project_terms || is_wp_error($project_terms)) {
+        continue;
+    }
+
+    foreach ($project_terms as $project_term) {
+        $categories[$project_term->term_id] = $project_term;
+    }
 }
 
-$categories = get_terms($category_args);
-
-if (is_wp_error($categories) || !is_array($categories)) {
-    $categories = [];
-}
+$categories = array_values($categories);
 
 /* =========================================================
    SERVICES
@@ -348,9 +343,6 @@ $services = new WP_Query(array_merge([
 ], $language_args));
 
 ?>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <main
     id="v3"
@@ -569,7 +561,7 @@ $services = new WP_Query(array_merge([
                         );
                         ?>
 
-                        <article class="v3-sc" data-p data-tilt>
+                        <a class="v3-sc" data-p data-tilt href="<?php the_permalink(); ?>">
 
                             <span class="ico" aria-hidden="true"></span>
 
@@ -584,7 +576,7 @@ $services = new WP_Query(array_merge([
                                 <?php echo $is_rtl ? '←' : '→'; ?>
                             </span>
 
-                        </article>
+                        </a>
 
                     <?php endwhile; ?>
 
@@ -724,19 +716,10 @@ $services = new WP_Query(array_merge([
             <h2 class="v3-h2" data-r><?php echo esc_html($s['team_h']); ?></h2>
 
             <div class="v3-team" data-r>
-
-                <?php foreach ($s['team_roles'] as $k => $role) : ?>
-
-                    <div>
-                        <b><?php echo esc_html($s['team_nums'][$k]); ?></b>
-                        <span><?php echo esc_html($role); ?></span>
-                    </div>
-
-                <?php endforeach; ?>
-
+                <div class="v3-team-copy">
+                    <p><?php echo esc_html($s['team_copy']); ?></p>
+                </div>
             </div>
-
-            <p data-r><?php echo esc_html($s['team_copy']); ?></p>
 
         </div>
 
@@ -810,40 +793,6 @@ $services = new WP_Query(array_merge([
                     </details>
 
                 <?php endforeach; ?>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =====================================================
-     CLOSING
-===================================================== -->
-
-    <section class="v3-sec v3-end">
-
-        <div class="v3-w">
-
-            <h2 data-r><?php echo esc_html($s['end_1']); ?></h2>
-
-            <p style="margin:0 auto" data-r>
-                <?php echo esc_html($s['end_2']); ?>
-            </p>
-
-            <div style="margin-top:36px" data-r>
-
-                <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
-                    <?php echo esc_html($s['end_cta']); ?>
-                </a>
-
-            </div>
-
-            <div class="v3-foot">
-
-                <span>Donut Design © <?php echo esc_html(date('Y')); ?></span>
-
-                <span><?php echo esc_html($s['footer']); ?></span>
 
             </div>
 

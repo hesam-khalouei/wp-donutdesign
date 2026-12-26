@@ -314,7 +314,7 @@
   --shadow: 0 24px 70px rgba(37, 29, 20, 0.09);
   /* Donut Design semantic tokens — light theme */
   --dd-canvas: var(--paper);
-  --dd-surface: var(--dd-surface);
+  --dd-surface: var(--surface);
   --dd-surface-raised: var(--surface-2);
   --dd-text: var(--ink);
   --dd-text-muted: var(--ink-soft);
@@ -1226,8 +1226,8 @@ html[lang^='fa'] h3 {
   position: relative;
   padding: 0;
   overflow: hidden;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--dd-canvas);
+  color: var(--dd-text);
 }
 
 .footer-cta {
@@ -1248,7 +1248,7 @@ html[lang^='fa'] h3 {
       color-mix(in srgb, var(--dd-accent) 13%, transparent),
       transparent 35%
     ),
-    var(--surface);
+    var(--dd-surface);
 }
 
 .footer-cta-content {
@@ -1270,7 +1270,7 @@ html[lang^='fa'] h3 {
   height: 8px;
   flex: 0 0 8px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--dd-accent);
 }
 
 .footer-status-dot::after {
@@ -1299,7 +1299,7 @@ html[lang^='fa'] h3 {
 
 .footer-cta h2 span {
   display: block;
-  color: var(--orange);
+  color: var(--dd-accent);
 }
 
 /* Footer artwork geometry */
@@ -1472,7 +1472,7 @@ html[lang^='fa'] h3 {
 }
 
 .footer-signature span {
-  color: var(--orange);
+  color: var(--dd-accent);
   font-size: 17px;
 }
 

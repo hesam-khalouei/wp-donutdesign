@@ -705,22 +705,6 @@ html[dir='rtl'] .about-statement h2 em {
   flex-wrap: wrap;
   margin-top: 32px;
 }
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 5px;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-.text-link:hover {
-  color: var(--orange);
-  border-color: var(--orange);
-}
 .hero-proof {
   display: flex;
   align-items: center;
@@ -1249,9 +1233,6 @@ html[dir='rtl'] .about-statement h2 em {
 .related-section {
   background: var(--surface-2);
 }
-.service-single-hero .button {
-  margin-top: 22px;
-}
 .service-detail-layout {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
@@ -1261,16 +1242,6 @@ html[dir='rtl'] .about-statement h2 em {
   align-self: start;
   position: sticky;
   top: 120px;
-  padding: 28px;
-  background: var(--surface-2);
-}
-.service-detail-aside p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 2;
-}
-.service-detail-aside .text-link {
-  margin-top: 20px;
 }
 .faq-section {
   background: var(--surface-2);

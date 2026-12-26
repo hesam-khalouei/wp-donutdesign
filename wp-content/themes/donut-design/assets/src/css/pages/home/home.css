@@ -352,40 +352,13 @@ body.is-light #v3 {
   background: var(--card);
 }
 
-.v3-card .no {
-  font-size: 13px;
-  color: var(--mute);
-  letter-spacing: 0.08em;
-}
-
 .v3-card h3 {
   font-size: clamp(28px, 3.6vw, 52px);
   margin: 14px 0;
 }
 
-.v3-card .lbl {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--mute);
-}
-
 .v3-card-link {
   align-self: flex-start;
-}
-
-#v3 .v3-sc-description {
-  margin-top: 12px;
-}
-
-.v3-plans-heading {
-  margin-bottom: 48px;
-}
-
-#v3 .v3-plan-description {
-  margin-top: 10px;
 }
 
 .v3-card[hidden] {
@@ -445,11 +418,6 @@ body.is-light #v3 {
   }
 }
 
-.v3-sc h3 {
-  font-size: clamp(24px, 2.6vw, 34px);
-  transform: translateZ(30px);
-}
-
 .v3-sc .arr {
   color: var(--acc);
   font-size: 22px;
@@ -490,10 +458,6 @@ body.is-light #v3 {
   top: clamp(65px, 10vh, 120px);
   inset-inline-start: 0;
   width: min(43%, 510px);
-}
-
-.v3-process-copy .v3-k {
-  margin-bottom: 18px;
 }
 
 .v3-process-copy h2 {
@@ -707,26 +671,9 @@ body.is-light #v3 .v3-process-card {
   margin: 40px 0;
 }
 
-.v3-plan .v3-plan-scope {
-  margin: 22px 0 20px;
-  color: var(--acc);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.5;
-}
-
-.v3-plan ul {
-  margin: 0 0 26px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  color: var(--ink);
-}
-
 .v3-plan li::before {
   content: '✳  ';
-  color: var(--acc);
+  color: var(--dd-accent);
 }
 
 .v3-end {

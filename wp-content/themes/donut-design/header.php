@@ -117,7 +117,7 @@
             <div class="header-actions">
 
                 <?php if (function_exists('pll_the_languages')) : ?>
-                    <div class="dd-language-switcher" aria-label="Language">
+                    <div class="dd-language-switcher" role="group" aria-label="<?php echo esc_attr(donut_design_text('زبان', 'Language')); ?>">
                         <?php
                         pll_the_languages([
                             'show_flags'       => 0,

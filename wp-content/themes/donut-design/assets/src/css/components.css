@@ -6,7 +6,8 @@
   @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4;
 }
 
-.dd-button--primary {
+.dd-button--primary,
+#v3 .dd-button--primary {
   @apply shadow-lg;
   background: var(--dd-accent, var(--acc, #f16224));
   color: var(--dd-on-accent, var(--on-acc, #fff));
@@ -24,7 +25,8 @@
   color: inherit;
 }
 
-.dd-button--secondary:hover {
+.dd-button--secondary:hover,
+#v3 .dd-button--secondary:hover {
   border-color: var(--dd-accent, var(--acc, #f16224));
   color: var(--dd-accent, var(--acc, #f16224));
 }
@@ -43,19 +45,19 @@
 }
 
 .dd-surface {
-  @apply rounded-3xl border;
+  @apply border;
   background: var(--dd-surface, var(--card, transparent));
   border-color: var(--dd-border, var(--line, currentColor));
 }
 
 .dd-card {
-  @apply relative rounded-3xl border transition-shadow duration-300;
+  @apply relative border transition-shadow duration-300;
   background: var(--dd-surface, var(--card, transparent));
   border-color: var(--dd-border, var(--line, currentColor));
 }
 
 .dd-section-heading {
-  @apply mb-12 flex flex-wrap items-end justify-between gap-6;
+  @apply mb-14 flex flex-wrap items-end justify-between gap-6;
 }
 
 .dd-section-eyebrow {

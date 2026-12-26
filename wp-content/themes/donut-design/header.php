@@ -7,7 +7,7 @@
     <?php wp_head(); ?>
 </head>
 
-<body id="top" data-lightbox-close-label="<?php echo esc_attr(donut_design_text('بستن تصویر', 'Close image preview')); ?>" data-image-preview-label="<?php echo esc_attr(donut_design_text('پیش‌نمایش تصویر', 'Image preview')); ?>" <?php body_class(); ?>>
+<body id="top" data-lightbox-close-label="<?php echo esc_attr(donut_design_text('بستن تصویر', 'Close image preview')); ?>" data-theme-switch-light-label="<?php echo esc_attr(donut_design_text('تغییر به پوسته روشن', 'Switch to light theme')); ?>" data-theme-switch-dark-label="<?php echo esc_attr(donut_design_text('تغییر به پوسته تیره', 'Switch to dark theme')); ?>" data-image-preview-label="<?php echo esc_attr(donut_design_text('پیش‌نمایش تصویر', 'Image preview')); ?>" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
 <a class="skip-link" href="<?php echo esc_attr((is_front_page()) ? '#v3' : '#main-content'); ?>">

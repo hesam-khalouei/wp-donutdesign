@@ -781,12 +781,6 @@ html[dir='rtl'] .about-statement h2 em {
   gap: 35px;
   margin-bottom: 48px;
 }
-.section-heading h2 {
-  margin: 15px 0 0;
-  font-size: clamp(32px, 4.2vw, 54px);
-  line-height: 1.18;
-  letter-spacing: -0.06em;
-}
 .heading-description {
   max-width: 390px;
   margin: 0;
@@ -1140,10 +1134,6 @@ html[dir='rtl'] .about-statement h2 em {
   grid-template-columns: 0.7fr 1.3fr;
   gap: 8vw;
 }
-.faq-layout h2 {
-  font-size: 38px;
-  letter-spacing: -0.06em;
-}
 .faq-item {
   border-bottom: 1px solid var(--line);
 }
@@ -1290,9 +1280,6 @@ html[dir='rtl'] .about-statement h2 em {
   font-size: 13px;
   border-radius: 4px;
 }
-.brief-section {
-  padding-top: 30px;
-}
 .brief-layout {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -1300,9 +1287,6 @@ html[dir='rtl'] .about-statement h2 em {
 }
 .brief-aside h2 {
   margin: 20px 0 12px;
-  font-size: 32px;
-  line-height: 1.25;
-  letter-spacing: -0.05em;
 }
 .brief-steps {
   display: grid;
@@ -1626,10 +1610,6 @@ html[dir='rtl'] .about-statement h2 {
     justify-content: space-between;
     align-items: center;
   }
-  .case-main h2,
-  .service-detail-main h2 {
-    font-size: 23px;
-  }
   .project-gallery {
     grid-template-columns: 1fr;
   }
@@ -1641,9 +1621,6 @@ html[dir='rtl'] .about-statement h2 {
   }
   .service-detail-aside {
     position: static;
-  }
-  .faq-layout h2 {
-    font-size: 32px;
   }
   .values-grid {
     grid-template-columns: 1fr 1fr;

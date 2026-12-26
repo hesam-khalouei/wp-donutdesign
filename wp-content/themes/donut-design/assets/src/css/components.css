@@ -20,39 +20,45 @@
   @apply translate-y-0;
 }
 
-.dd-button--primary {
+.dd-button--primary,
+#v3 .dd-button--primary {
   background: var(--dd-accent);
   color: var(--dd-on-accent);
   border-color: var(--dd-accent);
   box-shadow: 0 10px 28px -14px var(--dd-accent);
 }
 
-.dd-button--primary:hover {
+.dd-button--primary:hover,
+#v3 .dd-button--primary:hover {
   background: var(--dd-accent-hover);
   border-color: var(--dd-accent-hover);
   color: var(--dd-on-accent);
   box-shadow: 0 14px 34px -12px var(--dd-accent);
 }
 
-.dd-button--secondary {
+.dd-button--secondary,
+#v3 .dd-button--secondary {
   background: transparent;
   color: var(--dd-text);
   border-color: var(--dd-border);
 }
 
-.dd-button--secondary:hover {
+.dd-button--secondary:hover,
+#v3 .dd-button--secondary:hover {
   background: var(--dd-surface-raised);
   border-color: var(--dd-accent);
   color: var(--dd-accent);
 }
 
-.dd-button--tertiary {
+.dd-button--tertiary,
+#v3 .dd-button--tertiary {
   background: transparent;
   color: var(--dd-text);
   border-color: transparent;
 }
 
-.dd-button--tertiary:hover {
+.dd-button--tertiary:hover,
+#v3 .dd-button--tertiary:hover {
   background: var(--dd-surface-raised);
   color: var(--dd-accent);
 }
@@ -149,7 +155,7 @@
 }
 
 .dd-section {
-  @apply border-t py-section;
+  @apply border-t py-section-y;
   border-color: var(--dd-border);
 }
 

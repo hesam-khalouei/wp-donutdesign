@@ -3409,7 +3409,7 @@ html[lang^='fa'] h3 {
     max-width: 100%;
   }
 
-  .footer-brand-block > p {
+  .footer-brand-block > .dd-copy {
     max-width: 450px;
   }
 

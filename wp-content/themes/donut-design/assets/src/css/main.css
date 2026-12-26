@@ -483,13 +483,6 @@ button {
 [hidden] {
   display: none !important;
 }
-.container {
-  width: min(calc(100% - 48px), var(--container));
-  margin-inline: auto;
-}
-.section-pad {
-  padding-block: 112px;
-}
 .screen-reader-text {
   position: absolute;
   width: 1px;
@@ -1285,7 +1278,7 @@ html[dir='rtl'] .single-hero h1 {
   padding-top: 115px;
   padding-bottom: 70px;
 }
-.page-hero .container {
+.page-hero .dd-container {
   max-width: var(--container);
 }
 .page-hero h1 {
@@ -1744,47 +1737,6 @@ html[dir='rtl'] .single-hero h1 {
   left: -9999px !important;
   opacity: 0 !important;
 }
-.article-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 42px 24px;
-}
-.article-image {
-  display: block;
-  aspect-ratio: 1.35;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-.article-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s;
-}
-.article-card:hover .article-image img {
-  transform: scale(1.04);
-}
-.article-meta {
-  display: flex;
-  gap: 14px;
-  margin: 16px 0 9px;
-  color: var(--muted);
-  font: 10px var(--font-en);
-}
-.article-card h2 {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.4;
-  letter-spacing: -0.04em;
-}
-.article-card > p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-}
-.article-card .text-link {
-  font-size: 11px;
-}
 .article-cover img {
   width: 100%;
   max-height: 620px;
@@ -1910,12 +1862,6 @@ html[dir='rtl'] .about-statement h2 {
   }
 }
 @media (max-width: 720px) {
-  .container {
-    width: min(calc(100% - 36px), var(--container));
-  }
-  .section-pad {
-    padding-block: 68px;
-  }
   .header-inner {
     height: 70px;
     justify-content: space-between;

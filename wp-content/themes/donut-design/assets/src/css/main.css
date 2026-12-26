@@ -1718,18 +1718,8 @@ html[dir='rtl'] .about-statement h2 {
   .project-image {
     aspect-ratio: 1.25;
   }
-  .project-card-meta h3,
-  .project-card-meta h2 {
-    font-size: 17px;
-  }
   .service-grid {
     grid-template-columns: 1fr;
-  }
-  .service-card {
-    min-height: 225px;
-  }
-  .service-card-link {
-    min-height: 170px;
   }
   .services-foot {
     align-items: flex-start;

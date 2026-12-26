@@ -62,7 +62,7 @@ while (have_posts()): the_post();
                                 href="<?php echo esc_url(get_permalink($service_id)); ?>">
 
                                 <?php if (has_post_thumbnail($service_id)) : ?>
-                                    <span class="related-service-image dd-card-media aspect-video">
+                                    <span class="related-service-image dd-card-media aspect-video rounded-control">
                                         <?php
                                         echo get_the_post_thumbnail(
                                             $service_id,

@@ -93,34 +93,6 @@ body.is-light #v3 {
   font-family: var(--font-en), Arial, sans-serif;
 }
 
-#v3.is-ltr h1,
-#v3.is-ltr h2,
-#v3.is-ltr h3 {
-  font-family: var(--font-display), var(--font-en), sans-serif;
-}
-
-#v3.is-rtl h1,
-#v3.is-rtl h2,
-#v3.is-rtl h3 {
-  letter-spacing: 0;
-  line-height: 1.35;
-}
-
-#v3.is-rtl .v3-hero-copy h1 {
-  line-height: 1.4;
-}
-
-#v3 button {
-  font: inherit;
-  color: inherit;
-}
-
-#v3 :focus-visible {
-  outline: 2px solid var(--dd-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
 /* Unclassed content receives safe defaults; shared type classes own their rhythm. */
 #v3 h1:not([class]),
 #v3 h2:not([class]),

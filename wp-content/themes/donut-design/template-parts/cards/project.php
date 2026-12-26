@@ -12,12 +12,12 @@ if (is_wp_error($project_categories)) {
 ?>
 
 <article
-    <?php post_class('project-card dd-card overflow-hidden reveal'); ?>
+    <?php post_class('project-card dd-card reveal'); ?>
     data-project-card
     data-categories="<?php echo esc_attr(implode(' ', $project_categories)); ?>"
 >
     <a
-        class="project-image dd-card-media dd-card-link aspect-[1.42]"
+        class="project-image dd-card-media dd-card-link aspect-[1.42] rounded-t-card"
         href="<?php the_permalink(); ?>"
         aria-label="<?php echo esc_attr(get_the_title()); ?>"
     >

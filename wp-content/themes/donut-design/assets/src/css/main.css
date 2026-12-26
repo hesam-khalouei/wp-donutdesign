@@ -1137,6 +1137,9 @@ html[lang^='fa'] h3 {
     inset-inline: 0;
     z-index: 4;
     display: none;
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     margin: 0;
     padding: 14px 19px 22px;
     border: 1px solid var(--dd-border);

@@ -384,3 +384,59 @@
   line-height: 1.45;
   letter-spacing: 0;
 }
+
+
+/* Shared editorial and rich-content typography. */
+.dd-prose {
+  @apply max-w-prose text-body leading-relaxed;
+  color: var(--dd-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.dd-prose > * + * {
+  margin-block-start: 1.25em;
+}
+
+.dd-prose :where(h2, h3, h4) {
+  color: var(--dd-text);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dd-prose :where(h2) {
+  font-size: var(--text-heading-2);
+}
+
+.dd-prose :where(h3) {
+  font-size: var(--text-heading-3);
+}
+
+.dd-prose :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.dd-prose :where(li + li) {
+  margin-block-start: 0.5em;
+}
+
+.dd-prose :where(a) {
+  color: var(--dd-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dd-prose :where(blockquote) {
+  margin-inline: 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 3px solid var(--dd-accent);
+  color: var(--dd-text);
+}
+
+.dd-prose :where(img, figure) {
+  max-width: 100%;
+  border-radius: var(--radius-card);
+}
+
+[dir='rtl'] .dd-prose :where(h2, h3, h4) {
+  line-height: 1.4;
+}

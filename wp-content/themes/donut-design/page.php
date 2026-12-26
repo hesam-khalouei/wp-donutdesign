@@ -46,7 +46,7 @@ while (have_posts()) :
     the_post();
 ?>
 <main id="main-content" class="inner-page">
-    <header class="page-hero section-pad">
+    <header class="page-hero py-section-y">
         <div class="dd-container">
             <span class="eyebrow">DONUT DESIGN</span>
             <h1><?php the_title(); ?></h1>
@@ -58,7 +58,7 @@ while (have_posts()) :
     </header>
 
     <section class="py-section-y">
-        <div class="container article-body entry-content">
+        <div class="dd-container article-body dd-prose py-20">
             <?php the_content(); ?>
         </div>
     </section>

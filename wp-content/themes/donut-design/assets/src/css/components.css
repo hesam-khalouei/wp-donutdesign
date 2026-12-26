@@ -334,17 +334,20 @@
 
 /* Direction-aware line-height keeps the shared type hierarchy consistent in RTL. */
 [dir='rtl'] .dd-display {
+  font-family: var(--font-fa);
   line-height: 1.38;
   letter-spacing: 0;
 }
 
 [dir='rtl'] .dd-heading-1,
 [dir='rtl'] .dd-heading-2 {
+  font-family: var(--font-fa);
   line-height: 1.38;
   letter-spacing: 0;
 }
 
 [dir='rtl'] .dd-heading-3 {
+  font-family: var(--font-fa);
   line-height: 1.45;
   letter-spacing: 0;
 }

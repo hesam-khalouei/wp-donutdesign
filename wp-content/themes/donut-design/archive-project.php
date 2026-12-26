@@ -13,7 +13,7 @@
                 <?php echo wp_kses_post(donut_design_text('ایده‌هایی که<br>به تجربه تبدیل شدند.', 'Ideas turned<br>into experiences.')); ?>
             </h1>
 
-            <p>
+            <p class="dd-copy mt-7 max-w-2xl">
                 <?php echo esc_html(donut_design_text('منتخبی از پروژه‌هایی که با ترکیب استراتژی، خلاقیت و تکنولوژی شکل گرفته‌اند.', 'A selection of projects shaped by strategy, creativity and technology.')); ?>
             </p>
         </div>
@@ -63,14 +63,14 @@
 
                 <?php else : ?>
 
-                    <div class="empty-state">
+                    <div class="dd-card col-span-full p-10 text-center">
                         <span class="empty-icon">✳</span>
 
-                        <h2>
+                        <h2 class="dd-heading-3">
                             <?php echo esc_html(donut_design_text('هنوز پروژه‌ای منتشر نشده است.', 'No projects published yet.')); ?>
                         </h2>
 
-                        <p>
+                        <p class="dd-copy mt-3">
                             <?php echo esc_html(donut_design_text('به‌زودی نمونه‌کارهای دونات را در این بخش می‌بینید.', 'Our selected work will be featured here soon.')); ?>
                         </p>
                     </div>

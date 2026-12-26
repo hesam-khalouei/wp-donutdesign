@@ -506,3 +506,17 @@
   color: var(--dd-accent);
   background: color-mix(in srgb, var(--dd-accent) 10%, var(--dd-surface));
 }
+
+/* Semantic form feedback. */
+.dd-alert {
+  @apply mb-5 rounded-control border px-5 py-4 text-sm leading-relaxed;
+  color: var(--dd-text);
+}
+.dd-alert--error {
+  background: color-mix(in srgb, #c83737 8%, var(--dd-surface));
+  border-color: color-mix(in srgb, #c83737 34%, var(--dd-border));
+}
+.dd-alert--success {
+  background: color-mix(in srgb, #22965a 8%, var(--dd-surface));
+  border-color: color-mix(in srgb, #22965a 34%, var(--dd-border));
+}

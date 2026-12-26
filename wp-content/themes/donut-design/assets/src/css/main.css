@@ -1137,10 +1137,9 @@ html[dir='rtl'] .about-statement h2 em {
   font-size: 12px;
   line-height: 1.9;
 }
-.cta-section {
-  padding-top: 30px;
-}
 .cta-panel {
+  --dd-text: #ffffff;
+  --dd-text-muted: rgba(255, 255, 255, 0.83);
   position: relative;
   overflow: hidden;
   padding: 85px 9%;
@@ -1148,16 +1147,10 @@ html[dir='rtl'] .about-statement h2 em {
   color: #fff;
   border-radius: 5px;
 }
-.cta-panel .eyebrow {
-  color: rgba(255, 255, 255, 0.75);
-}
 .cta-panel h2 {
   position: relative;
   z-index: 1;
   margin: 24px 0 14px;
-  font-size: clamp(48px, 7vw, 88px);
-  line-height: 1.07;
-  letter-spacing: -0.07em;
 }
 .cta-panel h2 em {
   color: #2a211c;

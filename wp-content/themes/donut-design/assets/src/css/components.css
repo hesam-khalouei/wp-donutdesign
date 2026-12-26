@@ -183,9 +183,20 @@
   color: var(--dd-text);
 }
 
-.dd-heading-2 {
+.dd-heading-2,
+#v3 .dd-heading-2 {
   @apply text-heading-2 font-bold tracking-tight;
   color: var(--dd-text);
+}
+
+#v3 .dd-heading-2 {
+  line-height: var(--text-heading-2--line-height, 1.18);
+  letter-spacing: -0.025em;
+}
+
+#v3.is-rtl .dd-heading-2 {
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
 .dd-heading-3 {

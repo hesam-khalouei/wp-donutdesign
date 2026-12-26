@@ -149,6 +149,12 @@
   border-color: var(--dd-border);
 }
 
+.dd-badge--brand {
+  color: var(--dd-accent);
+  background: color-mix(in srgb, var(--dd-accent) 10%, var(--dd-surface));
+  border-color: color-mix(in srgb, var(--dd-accent) 28%, var(--dd-border));
+}
+
 /* Section and content primitives */
 .dd-container {
   @apply mx-auto w-full max-w-content px-page-x;
@@ -199,9 +205,20 @@
   letter-spacing: 0;
 }
 
-.dd-heading-3 {
+.dd-heading-3,
+#v3 .dd-heading-3 {
   @apply text-heading-3 font-semibold;
   color: var(--dd-text);
+}
+
+#v3 .dd-heading-3 {
+  line-height: var(--text-heading-3--line-height, 1.3);
+  letter-spacing: -0.015em;
+}
+
+#v3.is-rtl .dd-heading-3 {
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .dd-copy {

@@ -806,12 +806,12 @@ body.is-light #v3 .v3-process-card {
   border: 1px solid var(--line);
 }
 
-.v3-plan .pr {
-  font:
-    900 clamp(28px, 3vw, 40px) Vazirmatn,
-    sans-serif;
-  margin: 14px 0 20px;
-  color: var(--ink);
+.v3-plan .v3-plan-scope {
+  margin: 22px 0 20px;
+  color: var(--acc);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.5;
 }
 
 .v3-plan ul {

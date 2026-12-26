@@ -755,7 +755,7 @@ $services = new WP_Query(array_merge([
 
                         <p style="margin-top:10px"><?php echo esc_html($p[1]); ?></p>
 
-                        <p class="pr"><?php echo esc_html($p[2]); ?></p>
+                        <p class="v3-plan-scope"><?php echo esc_html($p[2]); ?></p>
 
                         <ul>
 

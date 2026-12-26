@@ -646,28 +646,6 @@ button {
 .menu-toggle {
   display: none;
 }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-family: var(--font-en);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--orange);
-  border-radius: 50%;
-}
-html[dir='rtl'] .eyebrow {
-  font-family: var(--font-fa);
-  letter-spacing: 0;
-  font-size: 11px;
-}
 .hero-section {
   padding-top: 96px;
   padding-bottom: 38px;
@@ -684,22 +662,12 @@ html[dir='rtl'] .eyebrow {
   position: relative;
   z-index: 2;
 }
-.hero-copy h1,
-.page-hero h1,
-.single-hero h1 {
+.hero-copy h1 {
   margin: 25px 0 22px;
   font-size: var(--hero-title-size-en);
   line-height: var(--hero-title-line-en);
   letter-spacing: var(--hero-title-spacing-en);
   font-weight: 750;
-}
-
-.page-hero h1 {
-  font-size: var(--page-title-size-en);
-}
-
-.single-hero h1 {
-  font-size: var(--single-title-size-en);
 }
 .hero-copy h1 em,
 .page-hero h1 em,
@@ -723,12 +691,6 @@ html[dir='rtl'] .about-statement h2 em {
   font-family: var(--font-fa);
   font-style: normal;
   letter-spacing: normal;
-}
-html[dir='rtl'] .hero-copy h1,
-html[dir='rtl'] .page-hero h1,
-html[dir='rtl'] .single-hero h1 {
-  letter-spacing: -0.055em;
-  line-height: 1.3;
 }
 .hero-lead {
   max-width: 560px;
@@ -1215,26 +1177,6 @@ html[dir='rtl'] .single-hero h1 {
   color: rgba(255, 255, 255, 0.12);
   transform: rotate(15deg);
 }
-.page-hero {
-  padding-top: 115px;
-  padding-bottom: 70px;
-}
-.page-hero .dd-container {
-  max-width: var(--container);
-}
-.page-hero h1 {
-  max-width: 920px;
-  font-size: clamp(52px, 7.3vw, 96px);
-}
-.page-hero p {
-  max-width: 620px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 2;
-}
-.listing-section {
-  padding-top: 35px;
-}
 .filter-bar {
   display: flex;
   gap: 8px;
@@ -1246,15 +1188,6 @@ html[dir='rtl'] .single-hero h1 {
   margin-bottom: 40px;
   color: var(--muted);
   font-size: 12px;
-}
-.single-hero h1 {
-  font-size: clamp(48px, 7vw, 90px);
-}
-.single-intro {
-  max-width: 700px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 2;
 }
 .project-facts {
   display: flex;
@@ -1757,7 +1690,6 @@ html[dir='rtl'] .single-hero h1 {
   }
 }
 html[dir='rtl'] .hero-copy h1,
-html[dir='rtl'] .page-hero h1,
 html[dir='rtl'] .manifesto-section h2,
 html[dir='rtl'] .cta-panel h2,
 html[dir='rtl'] .about-statement h2 {
@@ -1778,9 +1710,6 @@ html[dir='rtl'] .about-statement h2 {
   }
   .hero-art {
     min-height: 390px;
-  }
-  .section-pad {
-    padding-block: 85px;
   }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1989,16 +1918,6 @@ html[dir='rtl'] .about-statement h2 {
     gap: 8px;
     font-size: 9px;
   }
-  .page-hero {
-    padding-top: 75px;
-    padding-bottom: 40px;
-  }
-  .page-hero h1 {
-    font-size: clamp(47px, 12vw, 70px);
-  }
-  .page-hero p {
-    font-size: 13px;
-  }
   .project-facts {
     gap: 22px;
     flex-wrap: wrap;
@@ -2165,9 +2084,7 @@ html[dir='rtl'] .about-statement h2 {
   line-height: 1.13;
   letter-spacing: -0.065em;
 }
-html[lang^='fa'] .hero-copy h1,
-html[lang^='fa'] .page-hero h1,
-html[lang^='fa'] .single-hero h1 {
+html[lang^='fa'] .hero-copy h1 {
   font-size: var(--hero-title-size-fa);
   line-height: var(--hero-title-line-fa);
   letter-spacing: var(--hero-title-spacing-fa);

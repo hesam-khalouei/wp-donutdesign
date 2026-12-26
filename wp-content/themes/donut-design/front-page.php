@@ -480,14 +480,14 @@ $services = new WP_Query(array_merge([
 
                                 <div>
 
-                                    <span class="no">
+                                    <span class="no dd-meta">
                                         <?php echo esc_html(sprintf('%02d', $i)); ?>
                                     </span>
 
                                     <h3><?php the_title(); ?></h3>
 
                                     <?php if ($label) : ?>
-                                        <span class="lbl"><?php echo esc_html($label); ?></span>
+                                        <span class="lbl dd-badge"><?php echo esc_html($label); ?></span>
                                     <?php endif; ?>
 
                                 </div>
@@ -564,8 +564,8 @@ $services = new WP_Query(array_merge([
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3><?php echo esc_html($service_title); ?></h3>
-                                <p class="v3-sc-description">
+                                <h3 class="dd-heading-3"><?php echo esc_html($service_title); ?></h3>
+                                <p class="v3-sc-description mt-3">
                                     <?php echo esc_html($service_description); ?>
                                 </p>
                             </div>
@@ -589,8 +589,8 @@ $services = new WP_Query(array_merge([
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3><?php echo esc_html($sv[0]); ?></h3>
-                                <p class="v3-sc-description"><?php echo esc_html($sv[1]); ?></p>
+                                <h3 class="dd-heading-3"><?php echo esc_html($sv[0]); ?></h3>
+                                <p class="v3-sc-description mt-3"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
                             <span class="arr" aria-hidden="true">
@@ -683,7 +683,7 @@ $services = new WP_Query(array_merge([
                                     <?php echo esc_html($card['number']); ?>
                                 </span>
 
-                                <h3><?php echo esc_html($card['title']); ?></h3>
+                                <h3 class="dd-heading-3"><?php echo esc_html($card['title']); ?></h3>
 
                                 <p><?php echo esc_html($card['text']); ?></p>
 
@@ -743,13 +743,13 @@ $services = new WP_Query(array_merge([
 
                     <article class="v3-plan dd-card p-6 md:p-9" data-r>
 
-                        <h3><?php echo esc_html($p[0]); ?></h3>
+                        <h3 class="dd-heading-3"><?php echo esc_html($p[0]); ?></h3>
 
-                        <p class="v3-plan-description"><?php echo esc_html($p[1]); ?></p>
+                        <p class="v3-plan-description mt-2.5"><?php echo esc_html($p[1]); ?></p>
 
-                        <p class="v3-plan-scope"><?php echo esc_html($p[2]); ?></p>
+                        <p class="v3-plan-scope dd-badge dd-badge--brand"><?php echo esc_html($p[2]); ?></p>
 
-                        <ul>
+                        <ul class="mb-7 grid list-none gap-2.5 p-0 text-content">
 
                             <?php foreach ($p[3] as $li) : ?>
                                 <li><?php echo esc_html($li); ?></li>

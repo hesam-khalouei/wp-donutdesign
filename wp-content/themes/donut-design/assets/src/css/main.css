@@ -535,30 +535,6 @@ button {
 :root[data-theme='system'] .icon-moon {
   display: none;
 }
-.language-switcher ul {
-  display: flex;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.language-switcher li a,
-.language-switcher li span {
-  font-family: var(--font-en);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  padding: 5px;
-}
-.language-switcher .current-lang a,
-.language-switcher .current-lang span {
-  color: var(--orange);
-}
-.menu-toggle {
-  display: none;
-}
 .hero-section {
   padding-top: 96px;
   padding-bottom: 38px;
@@ -2403,6 +2379,10 @@ html[lang^='fa'] h3 {
   margin-inline: auto;
 }
 
+.mobile-nav-cta {
+  display: none;
+}
+
 .nav-list {
   display: flex;
   align-items: center;
@@ -2586,6 +2566,11 @@ html[lang^='fa'] h3 {
 
   .nav-list li:last-child a {
     border-bottom: 0;
+  }
+
+  .mobile-nav-cta {
+    display: block;
+    margin-top: 1rem;
   }
 
 }

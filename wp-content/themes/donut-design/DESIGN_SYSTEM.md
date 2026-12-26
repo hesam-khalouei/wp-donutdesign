@@ -94,3 +94,6 @@ The homepage consumes the same semantic color roles as the shared component libr
 Use Tailwind utilities in template markup for composition, spacing, responsive grids and alignment. Keep page CSS only for unique visual composition (hero/particle artwork, stacked project-card choreography, 3D service treatment and the scroll-driven Double Diamond animation). A page-specific selector must not redefine a shared component's typography, surface, dimensions, spacing or interaction states.
 
 The Home root maps its light and dark palette to `--dd-canvas`, `--dd-surface`, `--dd-surface-raised`, `--dd-text`, `--dd-text-muted`, `--dd-text-subtle`, `--dd-border`, `--dd-accent`, `--dd-accent-hover`, `--dd-on-accent`, `--dd-focus` and `--dd-elevation`. All selected controls must explicitly set foreground and background from these semantic roles.
+
+
+Remaining `v3-*` classes on Home are retained only where they are required by animation/scroll scripts, artwork layers or bespoke composition. They are implementation hooks, not a second component library. Do not add shared button, card, typography, spacing or control styling to these hooks.

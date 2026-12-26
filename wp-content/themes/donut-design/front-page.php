@@ -458,7 +458,7 @@ $services = new WP_Query(array_merge([
                     ?>
 
                         <a
-                            class="v3-card"
+                            class="v3-card dd-card"
                             style="--i:<?php echo (int) $i; ?>"
                             href="<?php the_permalink(); ?>"
                             data-p

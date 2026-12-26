@@ -2,6 +2,9 @@
    FOUNDATION
 ========================================================= */
 
+/* Shared component appearance, type scale and spacing live in components.css.
+   This file is reserved for homepage-specific composition and motion. */
+
 #v3 {
   --bg: #07070a;
   --bg2: #100e0b;

@@ -1,273 +1,189 @@
 <?php
-
 /**
  * Template Name: Donut About
- * Uses the homepage stylesheet (#v3 tokens, buttons, cards).
+ * Shared design-system composition for the About page.
  */
 get_header();
 
 $lang = function_exists('pll_current_language')
-  ? pll_current_language('slug')
-  : substr(determine_locale(), 0, 2);
+    ? pll_current_language('slug')
+    : substr(determine_locale(), 0, 2);
+
 if (!in_array($lang, ['fa', 'ar', 'en'], true)) {
-  $lang = 'en';
+    $lang = 'en';
 }
+
 $is_rtl = $lang !== 'en';
 
-$S = [
-  'en' => [
-    'k' => 'About us',
-    'h1' => 'One team around the whole product.',
-    'sub' => 'Donut Design brings strategy, design and engineering onto one path, so decisions don’t get lost between handoffs.',
-    'cta' => 'Book a call',
-    'work' => 'See our work',
-    'team_h' => 'Who is in the circle',
-    'people' => 'people',
-    'roles' => ['Product designers', 'AI engineers', 'Graphic designers', 'Motion designer'],
-    'val_h' => 'What you can expect',
-    'vals' => [
-      ['Clear ownership', 'Every project gets a design lead and a project manager. Specialists join as the work needs them.'],
-      ['An agreed scope', 'Projects are fixed-fee. Partnerships are based on team hours each month.'],
-      ['Work your developers can use', 'We hand over organized files, assets and prototypes, and stay close during the build.'],
+$copy = [
+    'en' => [
+        'eyebrow' => 'About Donut Design',
+        'title' => 'A focused studio for the whole product.',
+        'intro' => 'We bring strategy, design and technology together around the problem you need to solve — then shape the right team for the work.',
+        'primary' => 'Start a conversation',
+        'secondary' => 'Explore our work',
+        'approach_kicker' => 'How we collaborate',
+        'approach_title' => 'A close-knit core. The right specialists.',
+        'approach_copy' => 'Donut Design is an independent design and technology studio. We lead the relationship, guide the work and bring in trusted specialists from relevant disciplines when a project needs them.',
+        'specialties' => [
+            ['01', 'Strategy & direction', 'Product strategy, research, art direction and brand direction.'],
+            ['02', 'Design & experience', 'Product design, UX/UI, identity, typography and motion.'],
+            ['03', 'Technology & growth', 'Frontend and backend development, SEO and digital marketing.'],
+        ],
+        'principles_kicker' => 'What you can expect',
+        'principles_title' => 'Clear thinking. Thoughtful execution.',
+        'principles' => [
+            ['Clear ownership', 'You work directly with the studio lead. We keep communication focused and decisions connected from start to finish.'],
+            ['The right people for the work', 'Specialists join when their expertise is useful. The team is shaped around the project, not a fixed headcount.'],
+            ['A scope that makes sense', 'We agree on goals, deliverables and milestones before work begins. Estimates are based on the actual scope, with project-based and ongoing ways to collaborate.'],
+            ['Useful outcomes', 'Design and technology are considered together, so what we deliver is clear, practical and ready for the next step.'],
+        ],
+        'end_kicker' => 'Have something in mind?',
+        'end_title' => 'Let’s make the next step clear.',
+        'end_copy' => 'You do not need a complete brief. Tell us what you are building, who it is for and where you need support.',
+        'end_cta' => 'Tell us about your project',
     ],
-    'end' => 'Tell us what you are building.',
-    'end_p' => 'No full brief needed. Say who it is for and where you need help.',
-  ],
-  'fa' => [
-    'k' => 'درباره‌ی ما',
-    'h1' => 'یک تیم، در کنار تمام محصول.',
-    'sub' => 'دونات دیزاین استراتژی، طراحی و توسعه را در یک مسیر کنار هم می‌آورد تا تصمیم‌ها بین تحویل‌ها گم نشوند.',
-    'cta' => 'رزرو تماس',
-    'work' => 'دیدن کارها',
-    'team_h' => 'چه کسانی در این حلقه‌اند',
-    'people' => 'نفر',
-    'roles' => ['طراح محصول', 'مهندس هوش مصنوعی', 'طراح گرافیک', 'طراح موشن'],
-    'val_h' => 'از ما چه انتظاری داشته باشید',
-    'vals' => [
-      ['مسئولیت روشن', 'هر پروژه یک طراح ارشد و یک مدیر پروژه دارد. متخصصان بسته به نیاز اضافه می‌شوند.'],
-      ['دامنه‌ی توافق‌شده', 'پروژه‌ها هزینه‌ی ثابت دارند و همکاری ماهانه بر اساس ساعت‌های تیم است.'],
-      ['خروجی آماده‌ی توسعه', 'فایل‌های مرتب، دارایی‌ها و نمونه‌های تعاملی را تحویل می‌دهیم و در توسعه کنارتان می‌مانیم.'],
+    'fa' => [
+        'eyebrow' => 'درباره دونات دیزاین',
+        'title' => 'استودیویی متمرکز برای ساختن تجربه‌ای کامل.',
+        'intro' => 'استراتژی، طراحی و فناوری را حول مسئله‌ای که باید حل شود کنار هم می‌آوریم و متناسب با نیاز پروژه، ترکیب مناسبی از تخصص‌ها را شکل می‌دهیم.',
+        'primary' => 'شروع گفتگو',
+        'secondary' => 'مشاهده پروژه‌ها',
+        'approach_kicker' => 'شیوه همکاری ما',
+        'approach_title' => 'هسته‌ای متمرکز، همراه با متخصصان مناسب.',
+        'approach_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. ارتباط با شما و هدایت مسیر پروژه را بر عهده می‌گیریم و هرجا نیاز باشد از متخصصان حوزه‌های مرتبط کمک می‌گیریم.',
+        'specialties' => [
+            ['۰۱', 'استراتژی و جهت‌دهی', 'استراتژی محصول، پژوهش، آرت‌دایرکشن و جهت‌دهی برند.'],
+            ['۰۲', 'طراحی و تجربه', 'طراحی محصول، تجربه و رابط کاربری، هویت بصری، تایپوگرافی و موشن.'],
+            ['۰۳', 'فناوری و رشد', 'توسعه فرانت‌اند و بک‌اند، سئو و بازاریابی دیجیتال.'],
+        ],
+        'principles_kicker' => 'انتظاری که می‌توانید داشته باشید',
+        'principles_title' => 'فکر روشن، اجرای سنجیده.',
+        'principles' => [
+            ['مسئولیت‌پذیری روشن', 'ارتباط شما مستقیماً با راهبر استودیوست. گفتگوها و تصمیم‌ها را از ابتدا تا انتهای مسیر منسجم نگه می‌داریم.'],
+            ['تخصص متناسب با پروژه', 'متخصصان زمانی به همکاری اضافه می‌شوند که تجربه آن‌ها برای پروژه مفید باشد؛ ترکیب تیم بر اساس نیاز کار شکل می‌گیرد، نه یک تعداد ثابت.'],
+            ['دامنه همکاری شفاف', 'پیش از شروع، هدف‌ها، خروجی‌ها و مراحل را مشخص می‌کنیم. برآورد هزینه بر اساس دامنه واقعی کار است و امکان همکاری پروژه‌ای یا مستمر وجود دارد.'],
+            ['خروجی قابل استفاده', 'طراحی و فناوری را در کنار هم می‌بینیم تا نتیجه نهایی روشن، کاربردی و آماده گام بعدی باشد.'],
+        ],
+        'end_kicker' => 'ایده‌ای در ذهن دارید؟',
+        'end_title' => 'بیایید قدم بعدی را روشن کنیم.',
+        'end_copy' => 'لازم نیست بریف کاملی داشته باشید. بگویید چه می‌سازید، برای چه کسانی و در کدام بخش به همراهی نیاز دارید.',
+        'end_cta' => 'درباره پروژه‌تان صحبت کنیم',
     ],
-    'end' => 'بگویید چه می‌سازید.',
-    'end_p' => 'به بریف کامل نیاز نیست. بگویید برای چه کسی است و کجا کمک می‌خواهید.',
-  ],
-  'ar' => [
-    'k' => 'من نحن',
-    'h1' => 'فريق واحد حول المنتج كله.',
-    'sub' => 'تجمع Donut Design الاستراتيجية والتصميم والتطوير في مسار واحد، حتى لا تضيع القرارات بين مراحل التسليم.',
-    'cta' => 'احجز مكالمة',
-    'work' => 'استكشف الأعمال',
-    'team_h' => 'من في الدائرة',
-    'people' => 'أشخاص',
-    'roles' => ['مصممو منتجات', 'مهندسا ذكاء اصطناعي', 'مصمما جرافيك', 'مصمم حركة'],
-    'val_h' => 'ما الذي تتوقعه منا',
-    'vals' => [
-      ['مسؤولية واضحة', 'لكل مشروع مصمم أول ومدير مشروع، وينضم المتخصصون حسب الحاجة.'],
-      ['نطاق متفق عليه', 'المشاريع بسعر ثابت، والتعاون الشهري حسب ساعات الفريق.'],
-      ['ملفات جاهزة للمطورين', 'نسلم ملفات منظمة وأصولاً ونماذج تفاعلية، ونبقى قريبين أثناء التطوير.'],
+    'ar' => [
+        'eyebrow' => 'عن Donut Design',
+        'title' => 'استوديو متخصص لبناء تجربة متكاملة.',
+        'intro' => 'نجمع الاستراتيجية والتصميم والتقنية حول المشكلة التي تحتاج إلى حل، ثم نختار الخبرات المناسبة لطبيعة العمل.',
+        'primary' => 'ابدأ محادثة',
+        'secondary' => 'استكشف أعمالنا',
+        'approach_kicker' => 'كيف نتعاون',
+        'approach_title' => 'فريق أساسي مركز، وخبراء حسب الحاجة.',
+        'approach_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نقود العلاقة ومسار العمل، ونستعين بمتخصصين موثوقين من المجالات المناسبة عندما يتطلب المشروع ذلك.',
+        'specialties' => [
+            ['٠١', 'الاستراتيجية والتوجيه', 'استراتيجية المنتجات والبحث والتوجيه الفني وتوجيه العلامة التجارية.'],
+            ['٠٢', 'التصميم والتجربة', 'تصميم المنتجات وتجربة المستخدم والهوية والطباعة والحركة.'],
+            ['٠٣', 'التقنية والنمو', 'تطوير الواجهات والخلفيات وتحسين محركات البحث والتسويق الرقمي.'],
+        ],
+        'principles_kicker' => 'ما الذي تتوقعه منا',
+        'principles_title' => 'تفكير واضح وتنفيذ مدروس.',
+        'principles' => [
+            ['مسؤولية واضحة', 'تتعامل مباشرة مع قائد الاستوديو، ونحافظ على وضوح التواصل وترابط القرارات طوال المشروع.'],
+            ['الخبرات المناسبة للعمل', 'ينضم المتخصصون عندما تكون خبراتهم مفيدة. يتشكل الفريق وفق احتياجات المشروع، وليس وفق عدد ثابت.'],
+            ['نطاق عمل متفق عليه', 'نتفق على الأهداف والمخرجات والمراحل قبل البدء. تُبنى التقديرات على نطاق العمل الفعلي، مع إمكانية التعاون لمشروع محدد أو بشكل مستمر.'],
+            ['نتائج قابلة للاستخدام', 'نربط التصميم بالتقنية حتى تكون المخرجات واضحة وعملية وجاهزة للخطوة التالية.'],
+        ],
+        'end_kicker' => 'هل لديك فكرة؟',
+        'end_title' => 'لنحدد الخطوة التالية معاً.',
+        'end_copy' => 'لا تحتاج إلى موجز كامل. أخبرنا بما تبنيه ولمن، وأين تحتاج إلى الدعم.',
+        'end_cta' => 'أخبرنا عن مشروعك',
     ],
-    'end' => 'أخبرنا بما تبنيه.',
-    'end_p' => 'لا حاجة إلى موجز كامل. أخبرنا لمن هو وأين تحتاج إلى المساعدة.',
-  ],
 ];
-$s = $S[$lang];
 
-$num = function ($n) use ($lang) {
-  $sets = ['fa' => '۰۱۲۳۴۵۶۷۸۹', 'ar' => '٠١٢٣٤٥٦٧٨٩'];
-  if (!isset($sets[$lang])) {
-    return (string) $n;
-  }
-  return strtr((string) $n, array_combine(
-    str_split('0123456789'),
-    preg_split('//u', $sets[$lang], -1, PREG_SPLIT_NO_EMPTY)
-  ));
-};
-
-$url = function ($slug, $fallback) {
-  $u = function_exists('donut_design_page_url') ? donut_design_page_url($slug) : '';
-  return $u ?: $fallback;
-};
-$contact = $url('contact', home_url('/contact/'));
-$projects = $url('projects', get_post_type_archive_link('project') ?: home_url('/'));
-$counts = [5, 2, 2, 1];
+$s = $copy[$lang];
+$contact_url = function_exists('donut_design_page_url')
+    ? donut_design_page_url('start-a-project')
+    : home_url('/start-a-project/');
+$projects_url = get_post_type_archive_link('project') ?: home_url('/');
 ?>
-<style>
-  #v3 .ab-hero {
-    width: min(1280px, 100% - 48px);
-    margin-inline: auto;
-    padding: clamp(140px, 18vh, 210px) 0 100px
-  }
 
-  #v3 .ab-hero h1 {
-    font-size: clamp(42px, 7vw, 108px);
-    max-width: 13ch;
-    margin-bottom: 28px
-  }
+<main id="main-content" class="dd-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
 
-  #v3 .ab-hero h1+p {
-    font-size: 18px;
-    margin-bottom: 36px
-  }
-
-  #v3 .ab-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px
-  }
-
-  #v3 .ab-btn {
-    color: #1a0a04
-  }
-
-  #v3 .ab-team {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 7vw, 110px);
-    align-items: center;
-    margin-top: 56px
-  }
-
-  #v3 .ab-ring {
-    width: min(100%, 420px);
-    aspect-ratio: 1;
-    margin: auto;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: conic-gradient(var(--bg) 0 1deg, var(--acc) 1deg 180deg, var(--bg) 180deg 181deg, var(--acc2) 181deg 252deg, var(--bg) 252deg 253deg, var(--ink) 253deg 324deg, var(--bg) 324deg 325deg, var(--mute) 325deg)
-  }
-
-  #v3 .ab-hole {
-    width: 58%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--bg);
-    display: grid;
-    place-content: center;
-    text-align: center
-  }
-
-  #v3 .ab-hole b {
-    font-size: 72px;
-    line-height: 1.1
-  }
-
-  #v3 .ab-list {
-    list-style: none;
-    margin: 0;
-    padding: 0
-  }
-
-  #v3 .ab-list li {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    font-weight: 700;
-    font-size: 20px
-  }
-
-  #v3 .ab-list i {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--c);
-    flex: none
-  }
-
-  #v3 .ab-list b {
-    margin-inline-start: auto;
-    font-size: 32px
-  }
-
-  #v3 .ab-vals {
-    margin-top: 48px
-  }
-
-  #v3 .ab-val {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 24px;
-    padding: 36px 0;
-    border-top: 1px solid var(--line)
-  }
-
-  #v3 .ab-val h3 {
-    font-size: clamp(22px, 2.6vw, 34px)
-  }
-
-  #v3.is-rtl h1,
-  #v3.is-rtl h2,
-  #v3.is-rtl h3 {
-    letter-spacing: 0;
-    line-height: 1.3
-  }
-
-  @media(max-width:800px) {
-
-    #v3 .ab-team,
-    #v3 .ab-val {
-      grid-template-columns: 1fr
-    }
-  }
-</style>
-
-<main id="v3" class="<?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
-
-  <header class="ab-hero">
-    <p class="v3-k"><?php echo esc_html($s['k']); ?></p>
-    <h1><?php echo esc_html($s['h1']); ?></h1>
-    <p><?php echo esc_html($s['sub']); ?></p>
-    <div class="ab-actions">
-      <a class="v3-btn ab-btn" href="<?php echo esc_url($contact); ?>"><?php echo esc_html($s['cta']); ?></a>
-      <a class="v3-ghost" href="<?php echo esc_url($projects); ?>"><?php echo esc_html($s['work']); ?></a>
-    </div>
-  </header>
-
-  <section class="v3-sec">
-    <div class="v3-w">
-      <h2 class="v3-h2"><?php echo esc_html($s['team_h']); ?></h2>
-      <div class="ab-team">
-        <div class="ab-ring" aria-hidden="true">
-          <div class="ab-hole">
-            <b><?php echo esc_html($num(array_sum($counts))); ?></b>
-            <span><?php echo esc_html($s['people']); ?></span>
-          </div>
+    <section class="dd-container pt-28 pb-20 md:pt-40 md:pb-28">
+        <div class="max-w-5xl">
+            <p class="dd-section-eyebrow"><?php echo esc_html($s['eyebrow']); ?></p>
+            <h1 class="dd-display max-w-[16ch]"><?php echo esc_html($s['title']); ?></h1>
+            <p class="dd-copy mt-7 max-w-3xl text-lg md:mt-9 md:text-xl"><?php echo esc_html($s['intro']); ?></p>
+            <div class="mt-9 flex flex-wrap items-center gap-3 md:mt-11">
+                <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html($s['primary']); ?><span aria-hidden="true">↗</span></a>
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>"><?php echo esc_html($s['secondary']); ?></a>
+            </div>
         </div>
-        <ul class="ab-list">
-          <?php foreach (['--acc', '--acc2', '--ink', '--mute'] as $i => $color) : ?>
-            <li>
-              <i style="--c:var(<?php echo esc_attr($color); ?>)" aria-hidden="true"></i>
-              <span><?php echo esc_html($s['roles'][$i]); ?></span>
-              <b><?php echo esc_html($num($counts[$i])); ?></b>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="v3-sec">
-    <div class="v3-w">
-      <h2 class="v3-h2"><?php echo esc_html($s['val_h']); ?></h2>
-      <div class="ab-vals">
-        <?php foreach ($s['vals'] as $v) : ?>
-          <div class="ab-val">
-            <h3><?php echo esc_html($v[0]); ?></h3>
-            <p><?php echo esc_html($v[1]); ?></p>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
+    <section class="dd-section">
+        <div class="dd-container">
+            <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                <div>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['approach_kicker']); ?></p>
+                    <h2 class="dd-heading-2 max-w-[16ch]"><?php echo esc_html($s['approach_title']); ?></h2>
+                    <p class="dd-copy mt-6 max-w-xl"><?php echo esc_html($s['approach_copy']); ?></p>
+                    <div class="mt-9 flex aspect-square max-w-72 items-center justify-center rounded-full border border-border bg-surface-raised p-5">
+                        <div class="flex size-full items-center justify-center rounded-full border border-brand/40 bg-canvas p-5">
+                            <div class="flex size-full flex-col items-center justify-center rounded-full bg-surface text-center">
+                                <span class="font-display text-5xl font-bold tracking-tight text-brand">D</span>
+                                <span class="dd-meta mt-2">DESIGN / THINK / MAKE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-  <section class="v3-sec v3-end">
-    <div class="v3-w">
-      <h2 class="v3-h2"><?php echo esc_html($s['end']); ?></h2>
-      <p style="margin:24px auto 36px"><?php echo esc_html($s['end_p']); ?></p>
-      <a class="v3-btn ab-btn" href="<?php echo esc_url($contact); ?>"><?php echo esc_html($s['cta']); ?></a>
-    </div>
-  </section>
+                <div class="grid gap-4">
+                    <?php foreach ($s['specialties'] as $item) : ?>
+                        <article class="dd-card grid gap-3 p-6 md:grid-cols-[4rem_1fr] md:gap-6 md:p-8">
+                            <span class="dd-meta text-brand"><?php echo esc_html($item[0]); ?></span>
+                            <div class="min-w-0">
+                                <h3 class="dd-heading-3"><?php echo esc_html($item[1]); ?></h3>
+                                <p class="dd-copy mt-3"><?php echo esc_html($item[2]); ?></p>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dd-section">
+        <div class="dd-container">
+            <div class="mb-10 max-w-3xl md:mb-14">
+                <p class="dd-section-eyebrow"><?php echo esc_html($s['principles_kicker']); ?></p>
+                <h2 class="dd-heading-2"><?php echo esc_html($s['principles_title']); ?></h2>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+                <?php foreach ($s['principles'] as $index => $principle) : ?>
+                    <article class="dd-card p-6 md:p-8">
+                        <span class="dd-meta text-brand"><?php echo esc_html(sprintf('%02d', $index + 1)); ?></span>
+                        <h3 class="dd-heading-3 mt-5"><?php echo esc_html($principle[0]); ?></h3>
+                        <p class="dd-copy mt-3"><?php echo esc_html($principle[1]); ?></p>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <section class="dd-container pb-20 pt-10 md:pb-28">
+        <div class="dd-card overflow-hidden bg-surface-raised p-7 md:p-12 lg:p-16">
+            <p class="dd-section-eyebrow"><?php echo esc_html($s['end_kicker']); ?></p>
+            <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+                <div class="max-w-3xl">
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['end_title']); ?></h2>
+                    <p class="dd-copy mt-5 max-w-2xl"><?php echo esc_html($s['end_copy']); ?></p>
+                </div>
+                <a class="dd-button dd-button--primary shrink-0" href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html($s['end_cta']); ?><span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
 </main>
+
 <?php get_footer(); ?>

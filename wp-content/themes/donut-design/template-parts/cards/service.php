@@ -5,12 +5,12 @@
  */
 ?>
 
-<article <?php post_class('service-card reveal'); ?>>
+<article <?php post_class('service-card dd-card dd-card--interactive reveal'); ?>>
 
-    <a class="service-card-link" href="<?php the_permalink(); ?>">
+    <a class="service-card-link dd-card-link flex h-full flex-col" href="<?php the_permalink(); ?>">
 
         <?php if (has_post_thumbnail()) : ?>
-            <div class="service-card-image">
+            <div class="service-card-image dd-card-media aspect-video rounded-t-card">
                 <?php
                 the_post_thumbnail('large', [
                     'loading' => 'lazy',
@@ -20,15 +20,16 @@
             </div>
         <?php endif; ?>
 
-        <span class="service-index">
+        <div class="service-card-content flex flex-1 flex-col p-6 md:p-7">
+        <span class="service-index dd-meta">
             <?php echo esc_html(str_pad((string) get_the_ID(), 2, '0', STR_PAD_LEFT)); ?>
         </span>
 
-        <span class="service-icon" aria-hidden="true">✳</span>
+        <span class="service-icon mb-5 mt-7 grid size-11 place-items-center rounded-control bg-brand/10 text-2xl text-brand" aria-hidden="true">✳</span>
 
-        <h3><?php the_title(); ?></h3>
+        <h3 class="dd-heading-3 mb-2"><?php the_title(); ?></h3>
 
-        <p>
+        <p class="dd-copy mt-2 max-w-[34ch]">
             <?php
             $description = get_post_meta(get_the_ID(), '_service_short_description', true);
 
@@ -39,6 +40,7 @@
             echo esc_html($description);
             ?>
         </p>
+        </div>
 
     </a>
 

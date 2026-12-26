@@ -9,99 +9,25 @@ $footer_project  = donut_design_page_url('start-a-project');
 ?>
 
 
-<style id="donut-footer-art-layout">
-    /* Footer CTA artwork: two independent rows */
-    .footer-cta .footer-cta-art {
-        position: relative !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
-        justify-content: flex-start !important;
-        width: 100% !important;
-        min-height: 0 !important;
-        height: auto !important;
-        gap: 0 !important;
-        overflow: visible !important;
-        isolation: isolate;
-    }
 
-    .footer-cta .footer-donut-row {
-        position: relative !important;
-        display: block !important;
-        width: 100% !important;
-        max-width: 620px;
-        height: 390px !important;
-        flex: 0 0 auto !important;
-        margin: 0 auto !important;
-        overflow: visible !important;
-        isolation: isolate;
-    }
-
-    .footer-cta .footer-donut-row .footer-donut-canvas {
-        position: absolute !important;
-        inset: 0 !important;
-        display: block !important;
-        width: 100% !important;
-        height: 100% !important;
-        max-width: none !important;
-        z-index: 2;
-        transform: none !important;
-        pointer-events: none;
-    }
-
-    .footer-cta .footer-donut-row .footer-orbit {
-        position: absolute;
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    .footer-cta .footer-art-label {
-        position: relative !important;
-        inset: auto !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 100% !important;
-        min-height: 72px !important;
-        height: auto !important;
-        margin: 18px 0 0 !important;
-        padding: 0 12px !important;
-        transform: none !important;
-        text-align: center !important;
-        white-space: nowrap !important;
-        z-index: 4;
-        pointer-events: none;
-    }
-
-    @media (max-width: 767px) {
-        .footer-cta .footer-donut-row {
-            height: 280px !important;
-        }
-
-        .footer-cta .footer-art-label {
-            min-height: 62px !important;
-            margin-top: 14px !important;
-        }
-    }
-</style>
 
 <footer class="site-footer">
 
     <!-- Footer CTA -->
-    <div class="container">
+    <div class="dd-container">
         <section class="footer-cta">
             <div class="footer-cta-content">
-                <span class="footer-eyebrow">
+                <span class="footer-eyebrow dd-meta">
                     <span class="footer-status-dot"></span>
                     <?php echo esc_html(donut_design_text('پروژه بعدی شما', 'YOUR NEXT PROJECT')); ?>
                 </span>
 
-                <h2>
+                <h2 class="dd-heading-1">
                     <?php echo esc_html(donut_design_text('ایده‌ای در ذهن دارید؟', 'Have an idea?')); ?>
                     <span><?php echo esc_html(donut_design_text('بیایید بسازیمش.', 'Let’s make it happen.')); ?></span>
                 </h2>
 
-                <p>
+                <p class="dd-copy mb-7">
                     <?php
                     echo esc_html(
                         donut_design_text(
@@ -112,9 +38,9 @@ $footer_project  = donut_design_page_url('start-a-project');
                     ?>
                 </p>
 
-                <a class="footer-cta-button" href="<?php echo esc_url($footer_project); ?>">
+                <a class="dd-button dd-button--primary gap-6" href="<?php echo esc_url($footer_project); ?>">
                     <span><?php echo esc_html(donut_design_text('درباره پروژه‌تان صحبت کنیم', 'Tell us about your project')); ?></span>
-                    <span aria-hidden="true">↗</span>
+                    <span class="text-xl font-normal" aria-hidden="true">↗</span>
                 </a>
             </div>
 
@@ -133,7 +59,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                 </div>
 
                 <!-- Row 2: label below the donut -->
-                <div class="footer-art-label">DESIGN / THINK / MAKE</div>
+                <div class="footer-art-label dd-meta">DESIGN / THINK / MAKE</div>
 
                 <script>
                     (() => {
@@ -481,7 +407,7 @@ $footer_project  = donut_design_page_url('start-a-project');
 
     <!-- Main footer -->
     <div class="footer-main">
-        <div class="container">
+        <div class="dd-container">
 
             <div class="footer-top">
 
@@ -509,7 +435,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                         <?php endif; ?>
                     </a>
 
-                    <p>
+                    <p class="dd-copy">
                         <?php
                         echo esc_html(
                             donut_design_text(
@@ -520,7 +446,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                         ?>
                     </p>
 
-                    <span class="footer-location">
+                    <span class="footer-location dd-meta">
                         <span class="footer-status-dot"></span>
                         <?php echo esc_html(donut_design_text('ایران · همکاری در سراسر جهان', 'Iran · Working worldwide')); ?>
                     </span>
@@ -528,38 +454,38 @@ $footer_project  = donut_design_page_url('start-a-project');
 
                 <!-- Explore -->
                 <nav class="footer-links" aria-label="<?php echo esc_attr(donut_design_text('دسترسی سریع', 'Explore')); ?>">
-                    <h3><?php echo esc_html(donut_design_text('کاوش', 'Explore')); ?></h3>
+                    <h3 class="dd-meta"><?php echo esc_html(donut_design_text('کاوش', 'Explore')); ?></h3>
 
-                    <a href="<?php echo esc_url($footer_work); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_work); ?>">
                         <?php echo esc_html(donut_design_text('پروژه‌ها', 'Selected work')); ?>
                     </a>
 
-                    <a href="<?php echo esc_url($footer_services); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_services); ?>">
                         <?php echo esc_html(donut_design_text('خدمات', 'Services')); ?>
                     </a>
 
-                    <a href="<?php echo esc_url($footer_about); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_about); ?>">
                         <?php echo esc_html(donut_design_text('درباره ما', 'About us')); ?>
                     </a>
 
-                    <a href="<?php echo esc_url($footer_insights); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_insights); ?>">
                         <?php echo esc_html(donut_design_text('مطالب', 'Insights')); ?>
                     </a>
                 </nav>
 
                 <!-- Contact -->
                 <div class="footer-contact">
-                    <h3><?php echo esc_html(donut_design_text('ارتباط', 'Get in touch')); ?></h3>
+                    <h3 class="dd-meta"><?php echo esc_html(donut_design_text('ارتباط', 'Get in touch')); ?></h3>
 
-                    <a href="<?php echo esc_url($footer_contact); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_contact); ?>">
                         <?php echo esc_html(donut_design_text('فرم تماس', 'Contact form')); ?>
                     </a>
 
-                    <a href="<?php echo esc_url($footer_project); ?>">
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_project); ?>">
                         <?php echo esc_html(donut_design_text('تعریف یک پروژه جدید', 'Start a project')); ?>
                     </a>
 
-                    <a class="footer-contact-link" href="<?php echo esc_url($footer_project); ?>">
+                    <a class="dd-footer-link dd-footer-link--accent mt-2.5" href="<?php echo esc_url($footer_project); ?>">
                         <?php echo esc_html(donut_design_text('بیایید صحبت کنیم', 'Let’s talk')); ?>
                         <span aria-hidden="true">↗</span>
                     </a>
@@ -570,17 +496,17 @@ $footer_project  = donut_design_page_url('start-a-project');
             <!-- Bottom -->
             <div class="footer-bottom">
 
-                <p class="footer-copyright">
+                <p class="footer-copyright dd-meta">
                     © <?php echo esc_html(wp_date('Y')); ?> Donut Design.
                     <?php echo esc_html(donut_design_text('تمام حقوق محفوظ است.', 'All rights reserved.')); ?>
                 </p>
 
-                <span class="footer-signature">
+                <span class="footer-signature dd-meta">
                     <?php echo esc_html(donut_design_text('با فکر طراحی شده.', 'Made with intention.')); ?>
                     <span aria-hidden="true">✳</span>
                 </span>
 
-                <a class="back-to-top" href="#top" aria-label="<?php echo esc_attr(donut_design_text('بازگشت به بالا', 'Back to top')); ?>">
+                <a class="back-to-top dd-icon-button" href="#top" aria-label="<?php echo esc_attr(donut_design_text('بازگشت به بالا', 'Back to top')); ?>">
                     <span aria-hidden="true">↑</span>
                 </a>
 

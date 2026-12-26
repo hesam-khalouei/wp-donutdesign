@@ -5,20 +5,13 @@ export function initHomeThemeSync(root) {
      * No local toggle or localStorage override here.
      */
 
-        let isDark = true;
+        let isDark = false;
+        const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
 
         function detectGlobalTheme() {
             const html = document.documentElement;
             const body = document.body;
-
-            const themeValues = [
-                html.dataset.theme,
-                body.dataset.theme,
-                html.dataset.colorScheme,
-                body.dataset.colorScheme,
-                html.dataset.mode,
-                body.dataset.mode
-            ].filter(Boolean).map(value => value.toLowerCase());
+            const theme = (html.dataset.theme || 'system').toLowerCase();
 
             const lightClasses = [
                 'light-theme',
@@ -39,43 +32,23 @@ export function initHomeThemeSync(root) {
             ];
 
             const hasLightClass = lightClasses.some(name =>
-                html.classList.contains(name) ||
-                body.classList.contains(name)
+                html.classList.contains(name) || body.classList.contains(name)
             );
 
             const hasDarkClass = darkClasses.some(name =>
-                html.classList.contains(name) ||
-                body.classList.contains(name)
+                html.classList.contains(name) || body.classList.contains(name)
             );
 
-            const explicitlyLight = [
-                'light',
-                'bright'
-            ].includes(themeValues.find(value => ['light', 'bright'].includes(value)));
-
-            const explicitlyDark = [
-                'dark'
-            ].includes(themeValues.find(value =>
-                value === 'dark'
-            ));
-
-            if (explicitlyLight || hasLightClass) {
+            if (theme === 'light' || hasLightClass) {
                 isDark = false;
-            } else if (explicitlyDark || hasDarkClass) {
+            } else if (theme === 'dark' || hasDarkClass) {
                 isDark = true;
             } else {
-                const colorScheme = getComputedStyle(html).colorScheme;
-
-                if (colorScheme === 'light') {
-                    isDark = false;
-                } else if (colorScheme === 'dark') {
-                    isDark = true;
-                }
+                isDark = systemPreference.matches;
             }
 
             root.dataset.theme = isDark ? 'dark' : 'light';
         }
-
         detectGlobalTheme();
 
         const themeObserver = new MutationObserver(() => {
@@ -84,7 +57,7 @@ export function initHomeThemeSync(root) {
 
         themeObserver.observe(document.documentElement, {
             attributes: true,
-            attributeFilter: ['class', 'data-theme']
+            attributeFilter: ['class', 'data-theme', 'style']
         });
 
         themeObserver.observe(document.body, {
@@ -96,6 +69,12 @@ export function initHomeThemeSync(root) {
 
         window.addEventListener('donut-theme-change', detectGlobalTheme);
         window.addEventListener('theme-change', detectGlobalTheme);
+
+        systemPreference.addEventListener('change', () => {
+            if (document.documentElement.dataset.theme === 'system') {
+                detectGlobalTheme();
+            }
+        });
 
 
     return () => isDark;

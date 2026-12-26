@@ -18,31 +18,31 @@ while (have_posts()) :
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero section-pad service-single-hero">
-        <div class="container">
+    <section class="page-hero py-section-y service-single-hero">
+        <div class="dd-container">
 
-            <a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
+            <a class="dd-text-link mb-8" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
                 ← <?php echo esc_html(donut_design_text('همه خدمات', 'All services')); ?>
             </a>
 
-            <span class="eyebrow">
+            <span class="dd-section-eyebrow">
                 <?php echo esc_html(donut_design_text('خدمت دونات', 'DONUT SERVICE')); ?>
             </span>
 
-            <h1><?php the_title(); ?></h1>
+            <h1 class="dd-display max-w-[16ch]"><?php the_title(); ?></h1>
 
             <?php
             $subtitle = get_post_meta(get_the_ID(), '_service_subtitle', true);
             if ($subtitle) :
             ?>
-                <p class="single-intro"><?php echo esc_html($subtitle); ?></p>
+                <p class="single-intro dd-copy mt-6 max-w-2xl"><?php echo esc_html($subtitle); ?></p>
             <?php endif; ?>
 
             <?php if (has_excerpt()) : ?>
-                <p><?php the_excerpt(); ?></p>
+                <p class="dd-copy mt-4 max-w-2xl"><?php the_excerpt(); ?></p>
             <?php endif; ?>
 
-            <a class="button button-primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+            <a class="dd-button dd-button--primary mt-7" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                 <?php echo esc_html(donut_design_text('برای این خدمت درخواست بدهید', 'Start a conversation')); ?> ↗
             </a>
 
@@ -50,8 +50,8 @@ while (have_posts()) :
     </section>
 
     <?php if (has_post_thumbnail()) : ?>
-        <section class="section-pad service-featured-media">
-            <div class="container">
+        <section class="py-section-y service-featured-media">
+            <div class="dd-container">
                 <div class="service-featured-image">
                     <?php
                     the_post_thumbnail('large', [
@@ -64,10 +64,10 @@ while (have_posts()) :
         </section>
     <?php endif; ?>
 
-    <section class="section-pad">
-        <div class="container service-detail-layout">
+    <section class="py-section-y">
+        <div class="dd-container service-detail-layout">
 
-            <div class="service-detail-main">
+            <div class="service-detail-main dd-prose">
 
                 <div class="entry-content">
                     <?php the_content(); ?>
@@ -93,19 +93,21 @@ while (have_posts()) :
 
             </div>
 
-            <aside class="service-detail-aside">
+            <aside class="service-detail-aside dd-surface p-7">
 
-                <span class="eyebrow">
+                <span class="dd-section-eyebrow">
                     <?php echo esc_html(donut_design_text('مراحل همکاری', 'THE PROCESS')); ?>
                 </span>
 
-                <?php
-                echo $process
-                    ? wpautop(esc_html($process))
-                    : '<p>' . esc_html(donut_design_text('شناخت، تعریف مسیر، طراحی و تحویل.', 'Discover, define, design and deliver.')) . '</p>';
-                ?>
+                <div class="dd-prose">
+                    <?php
+                    echo $process
+                        ? wpautop(esc_html($process))
+                        : '<p>' . esc_html(donut_design_text('شناخت، تعریف مسیر، طراحی و تحویل.', 'Discover, define, design and deliver.')) . '</p>';
+                    ?>
+                </div>
 
-                <a class="text-link" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+                <a class="dd-text-link mt-6" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                     <?php echo esc_html(donut_design_text('درباره نیازتان صحبت کنیم', 'Tell us what you need')); ?> ↗
                 </a>
 
@@ -120,14 +122,14 @@ while (have_posts()) :
             array_map('trim', preg_split('/\r\n|\r|\n/', $faq))
         );
     ?>
-        <section class="section-pad faq-section">
-            <div class="container faq-layout">
+        <section class="py-section-y faq-section">
+            <div class="dd-container faq-layout">
 
                 <div>
-                    <span class="eyebrow">
+                    <span class="dd-section-eyebrow">
                         <?php echo esc_html(donut_design_text('سؤالات پرتکرار', 'COMMON QUESTIONS')); ?>
                     </span>
-                    <h2>
+                    <h2 class="dd-heading-2">
                         <?php echo esc_html(donut_design_text('سؤالی دارید؟', 'Questions?')); ?>
                     </h2>
                 </div>
@@ -136,12 +138,12 @@ while (have_posts()) :
                     <?php foreach ($faq_lines as $line) :
                         $parts = explode('|', $line, 2);
                     ?>
-                        <details class="faq-item">
+                        <details class="dd-accordion">
                             <summary>
                                 <?php echo esc_html(trim($parts[0])); ?>
-                                <span>+</span>
+                                
                             </summary>
-                            <p><?php echo esc_html(trim($parts[1] ?? '')); ?></p>
+                            <div class="dd-accordion__content"><p class="dd-copy"><?php echo esc_html(trim($parts[1] ?? '')); ?></p></div>
                         </details>
                     <?php endforeach; ?>
                 </div>
@@ -151,11 +153,11 @@ while (have_posts()) :
     <?php endif; ?>
 
     <?php if ($related) : ?>
-        <section class="section-pad">
-            <div class="container">
+        <section class="py-section-y">
+            <div class="dd-container">
 
                 <div class="section-heading">
-                    <h2>
+                    <h2 class="dd-heading-2">
                         <?php echo esc_html(donut_design_text('پروژه‌های مرتبط', 'Related projects')); ?>
                     </h2>
                 </div>
@@ -166,14 +168,14 @@ while (have_posts()) :
                             continue;
                         }
                     ?>
-                        <article class="project-card">
-                            <a class="project-image" href="<?php echo esc_url(get_permalink($project_id)); ?>">
-                               <?php // Project thumbnail temporarily disabled for memory troubleshooting. ?>
+                        <article class="project-card dd-card overflow-hidden">
+                            <a class="project-image dd-card-media dd-card-link aspect-[1.42] rounded-control" href="<?php echo esc_url(get_permalink($project_id)); ?>">
+                               <?php if (has_post_thumbnail($project_id)) : ?><?php echo get_the_post_thumbnail($project_id, 'medium_large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title($project_id))]); ?><?php else : ?><span class="image-placeholder"><b>d.</b></span><?php endif; ?>
                                 <span class="image-arrow">↗</span>
                             </a>
 
-                            <h3>
-                                <a href="<?php echo esc_url(get_permalink($project_id)); ?>">
+                            <h3 class="dd-heading-3 m-0 p-6">
+                                <a class="dd-card-link" href="<?php echo esc_url(get_permalink($project_id)); ?>">
                                     <?php echo esc_html(get_the_title($project_id)); ?>
                                 </a>
                             </h3>

@@ -71,43 +71,38 @@ $S = [
             ['رشد و بهبود', 'نتیجه را می‌سنجیم و برای بهتر شدن ادامه می‌دهیم.'],
         ],
 
-        'team_k' => 'تیم',
-        'team_h' => 'تیم کوچک، کار بزرگ.',
-        'team_roles' => ['طراح محصول', 'مهندس هوش مصنوعی', 'طراح گرافیک', 'طراح موشن'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'هر پروژه یک طراح ارشد و یک مدیر پروژه دارد؛ بقیه‌ی متخصصان بسته به نیاز اضافه می‌شوند.',
+        'team_k' => 'مدل همکاری',
+        'team_h' => 'تخصص‌های متنوع، یک همکاری منسجم.',
+        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.',
 
-        'price_k' => 'قیمت‌گذاری',
-        'price_h' => 'یک پروژه‌ی مشخص، یا همکاری ماهانه.',
+        'price_k' => 'مدل‌های همکاری',
+        'price_h' => 'یک پروژه‌ی مشخص، یا همراهی در مسیر رشد.',
 
         'plans' => [
             [
-                'پروژه',
-                'وب‌سایت، برند یا تجربه‌ی محصول از ایده تا تحویل.',
-                'از ۶٬۰۰۰ دلار',
-                ['مدیر پروژه و طراح ارشد', 'کاوش، طراحی و اصلاح', 'بازبینی‌های زمان‌بندی‌شده', 'توسعه بر اساس نیاز'],
+                'پروژه‌محور',
+                'همکاری متمرکز برای یک هدف مشخص، با دامنه و خروجی‌های روشن.',
+                'تعریف‌شده بر اساس دامنه‌ی پروژه',
+                ['دامنه و خروجی‌های توافق‌شده', 'انتخاب متخصصان متناسب با نیاز', 'مراحل و بازبینی‌های مشخص', 'طراحی و توسعه بر اساس نیاز'],
             ],
             [
-                'همکار طراحی',
-                'تیم طراحی شما برای محصول، برند و هر چیزی اطراف آن.',
-                'از ۱۲٬۰۰۰ دلار در ماه',
-                ['۸۰ ساعت کار تیمی در ماه', 'مدیر پروژه و طراح ارشد', 'محصول، وب‌سایت و برند', 'دک، موشن و دارایی‌های لانچ'],
+                'همکاری مستمر',
+                'همراهی در مسیر رشد محصول، برند یا تجربه‌ی دیجیتال شما.',
+                'همکاری منعطف و ادامه‌دار',
+                ['تعیین مشترک اولویت‌ها', 'ترکیب منعطف تخصص‌ها', 'پیگیری و بازبینی منظم', 'پشتیبانی در طراحی و فناوری'],
             ],
         ],
 
         'faq_k' => 'پرسش‌های متداول',
         'faq' => [
-            ['قیمت‌ها چگونه تعیین می‌شود؟', 'پروژه‌ها با هزینه‌ی ثابت بر اساس دامنه‌ی توافق‌شده انجام می‌شوند. همکاری ماهانه بر اساس ساعت‌های تیم است.'],
-            ['آیا می‌توانیم با یک پروژه شروع کنیم؟', 'بله. لازم نیست حتماً وارد همکاری ماهانه شوید.'],
+            ['هزینه‌ی همکاری چگونه مشخص می‌شود؟', 'ابتدا هدف‌ها، دامنه و محدودیت‌های پروژه را بررسی می‌کنیم؛ سپس بر اساس خروجی‌های موردنیاز، پیشنهاد همکاری و برآورد هزینه ارائه می‌دهیم.'],
+            ['آیا می‌توانیم با یک پروژه شروع کنیم؟', 'بله. لازم نیست حتماً وارد همکاری مستمر شوید.'],
             ['آیا با توسعه‌دهندگان ما کار می‌کنید؟', 'بله. فایل‌های مرتب، دارایی‌ها و نمونه‌های تعاملی را تحویل می‌دهیم و در توسعه کنار تیم شما هستیم.'],
             ['برای شروع به بریف کامل نیاز است؟', 'نه. فقط بگویید چه می‌سازید، برای چه کسی و کجا کمک می‌خواهید.'],
         ],
 
-        'end_1' => 'بیایید بچرخانیم.',
-        'end_2' => 'برند، محصول یا وب‌سایت؛ بگویید چه می‌سازید.',
         'end_cta' => 'رزرو تماس',
         'open' => 'مشاهده',
-        'footer' => 'تمام حقوق محفوظ است',
         'all' => 'همه',
         'step' => 'مرحله',
     ],
@@ -148,43 +143,38 @@ $S = [
             ['النمو والتحسين', 'نقيس النتائج ونواصل التحسين.'],
         ],
 
-        'team_k' => 'الفريق',
-        'team_h' => 'فريق صغير، عمل كبير.',
-        'team_roles' => ['مصمم منتجات', 'مهندس ذكاء اصطناعي', 'مصمم جرافيك', 'مصمم حركة'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'لكل مشروع مصمم أول ومدير مشروع، ويُضاف المتخصصون حسب الحاجة.',
+        'team_k' => 'طريقة تعاوننا',
+        'team_h' => 'خبرات متنوعة، وتعاون متكامل.',
+        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.',
 
-        'price_k' => 'الأسعار',
-        'price_h' => 'مشروع محدد، أو تعاون شهري.',
+        'price_k' => 'طرق التعاون',
+        'price_h' => 'مشروع محدد، أو تعاون مستمر.',
 
         'plans' => [
             [
-                'مشروع',
-                'موقع أو علامة أو تجربة منتج من الفكرة حتى التسليم.',
-                'من 6٬000 دولار',
-                ['مدير مشروع ومصمم أول', 'استكشاف وتصميم وتحسين', 'مراجعات مجدولة', 'تطوير حسب الحاجة'],
+                'مشروع محدد',
+                'تعاون مركز لهدف واضح ونطاق ومخرجات متفق عليها.',
+                'وفق نطاق المشروع',
+                ['نطاق ومخرجات واضحة', 'اختيار المتخصصين حسب الحاجة', 'مراحل ومراجعات محددة', 'تصميم وتطوير وفق المتطلبات'],
             ],
             [
-                'شريك تصميم',
-                'فريق التصميم الخاص بك للمنتج والعلامة وكل ما حولهما.',
-                'من 12٬000 دولار شهرياً',
-                ['80 ساعة عمل فريق شهرياً', 'مدير مشروع ومصمم أول', 'منتج وموقع وعلامة', 'عروض وحركة وأصول الإطلاق'],
+                'تعاون مستمر',
+                'دعم متواصل مع تطور منتجك أو علامتك أو تجربتك الرقمية.',
+                'تعاون مرن ومستمر',
+                ['تحديد الأولويات معاً', 'مزيج مرن من التخصصات', 'متابعة ومراجعات منتظمة', 'دعم في التصميم والتقنية'],
             ],
         ],
 
         'faq_k' => 'أسئلة شائعة',
         'faq' => [
-            ['كيف تُحدد الأسعار؟', 'تُنفذ المشاريع بسعر ثابت حسب النطاق المتفق عليه، والتعاون الشهري حسب ساعات الفريق.'],
-            ['هل يمكن البدء بمشروع واحد؟', 'نعم، ولا يلزمك الدخول في تعاون شهري.'],
+            ['كيف تُحدد تكلفة التعاون؟', 'نفهم أولاً الأهداف والنطاق والقيود، ثم نقدم مقترحاً للتعاون وتقديراً للتكلفة وفق المخرجات المطلوبة.'],
+            ['هل يمكن البدء بمشروع واحد؟', 'نعم، ولا يلزمك الدخول في تعاون مستمر.'],
             ['هل تعملون مع مطوريننا؟', 'نعم. نسلم ملفات منظمة وأصولاً ونماذج تفاعلية، ونبقى إلى جانب فريقكم أثناء التطوير.'],
             ['هل أحتاج إلى موجز كامل؟', 'لا. أخبرنا فقط بما تبنيه ولمن ومكان حاجتك للمساعدة.'],
         ],
 
-        'end_1' => 'لنُدَوِّر معاً.',
-        'end_2' => 'علامة أو منتج أو موقع، أخبرنا بما تبنيه.',
         'end_cta' => 'احجز مكالمة',
         'open' => 'عرض',
-        'footer' => 'جميع الحقوق محفوظة',
         'all' => 'الكل',
         'step' => 'المرحلة',
     ],
@@ -225,43 +215,38 @@ $S = [
             ['Deliver', 'We measure outcomes and keep improving.'],
         ],
 
-        'team_k' => 'Team',
-        'team_h' => 'Small team. Big work.',
-        'team_roles' => ['Product designers', 'AI engineers', 'Graphic designers', 'Motion designer'],
-        'team_nums' => [5, 2, 2, 1],
-        'team_copy' => 'Every project gets a design lead and a project manager, with specialists brought in as the work needs.',
+        'team_k' => 'Our model',
+        'team_h' => 'A focused studio, built around your project.',
+        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.',
 
-        'price_k' => 'Pricing',
+        'price_k' => 'Engagement models',
         'price_h' => 'A focused project, or an ongoing partnership.',
 
         'plans' => [
             [
-                'Project',
-                'A website, brand or product experience, from direction to delivery.',
-                'From $6,000',
-                ['Design lead & project manager', 'Exploration, design & refinement', 'Scheduled reviews & handoff', 'Development scoped to your needs'],
+                'Project-based',
+                'A focused engagement with clear goals, scope and deliverables agreed together.',
+                'Scoped to the project',
+                ['Clear scope and deliverables', 'Specialists selected for the work', 'Defined milestones and reviews', 'Design and development as needed'],
             ],
             [
-                'Design partner',
-                'Your design team for the product, brand and everything around it.',
-                'From $12,000 / month',
-                ['80 team hours per month', 'Design lead & project manager', 'Product, websites & brand', 'Decks, motion & launch assets'],
+                'Ongoing collaboration',
+                'Continued support as your product, brand or digital experience evolves.',
+                'A flexible ongoing engagement',
+                ['Priorities agreed together', 'A flexible mix of disciplines', 'Regular progress and reviews', 'Support across design and technology'],
             ],
         ],
 
         'faq_k' => 'FAQ',
         'faq' => [
-            ['How does pricing work?', 'Projects are fixed-fee based on the agreed scope. Partnerships are based on team hours each month.'],
+            ['How is an engagement scoped?', 'We first understand the goals, scope and constraints, then propose an approach and estimate based on the work required.'],
             ['Can we start with one project?', 'Yes. There is no requirement to move into an ongoing partnership.'],
             ['Do you work with our developers?', 'Yes. We hand over organized files, assets and prototypes, and stay close to your team during the build.'],
             ['Do we need a full brief?', 'No. Just tell us what you are building, for whom, and where you need help.'],
         ],
 
-        'end_1' => 'Let’s spin it up.',
-        'end_2' => 'A brand, a product or a website. Tell us what you are building.',
         'end_cta' => 'Book a call',
         'open' => 'View',
-        'footer' => 'All rights reserved',
         'all' => 'All',
         'step' => 'Step',
     ],
@@ -273,19 +258,25 @@ $s = $S[$lang];
    URLS
 ========================================================= */
 
-$page = function ($slug, $fallback) {
-    $url = function_exists('donut_design_page_url')
-        ? donut_design_page_url($slug)
-        : '';
-
-    return !empty($url) ? $url : $fallback;
-};
-
 $projects_archive = get_post_type_archive_link('project');
 $services_archive = get_post_type_archive_link('service');
 
-$projects_url = $page('projects', $projects_archive ?: home_url('/'));
-$services_url = $page('services', $services_archive ?: home_url('/'));
+$page = function ($slug, $fallback) {
+    $source_page = get_page_by_path($slug, OBJECT, 'page');
+
+    if ($source_page) {
+        $translated_id = function_exists('pll_get_post')
+            ? pll_get_post($source_page->ID)
+            : 0;
+
+        return get_permalink($translated_id ?: $source_page->ID);
+    }
+
+    return $fallback ?: home_url('/');
+};
+
+$projects_url = $page('projects', $projects_archive);
+$services_url = $page('services', $services_archive);
 $contact_url = $page('contact', home_url('/contact/'));
 
 /* =========================================================
@@ -314,23 +305,24 @@ $projects = new WP_Query(array_merge([
 ], $language_args));
 
 /* =========================================================
-   PROJECT CATEGORIES
+   PROJECT CATEGORIES — ONLY CATEGORIES PRESENT IN SELECTED WORK
 ========================================================= */
 
-$category_args = [
-    'taxonomy'   => 'project_category',
-    'hide_empty' => true,
-];
+$categories = [];
 
-if (function_exists('pll_current_language')) {
-    $category_args['lang'] = $lang;
+foreach ($projects->posts as $project_post) {
+    $project_terms = get_the_terms($project_post->ID, 'project_category');
+
+    if (!$project_terms || is_wp_error($project_terms)) {
+        continue;
+    }
+
+    foreach ($project_terms as $project_term) {
+        $categories[$project_term->term_id] = $project_term;
+    }
 }
 
-$categories = get_terms($category_args);
-
-if (is_wp_error($categories) || !is_array($categories)) {
-    $categories = [];
-}
+$categories = array_values($categories);
 
 /* =========================================================
    SERVICES
@@ -348,9 +340,6 @@ $services = new WP_Query(array_merge([
 ], $language_args));
 
 ?>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <main
     id="v3"
@@ -374,24 +363,24 @@ $services = new WP_Query(array_merge([
             <div class="v3-veil" aria-hidden="true"></div>
 
             <div class="v3-hero-copy">
-                <h1><?php echo esc_html($s['h1']); ?></h1>
-                <p><?php echo esc_html($s['sub']); ?></p>
+                <h1 class="dd-display"><?php echo esc_html($s['h1']); ?></h1>
+                <p class="dd-copy text-body leading-relaxed"><?php echo esc_html($s['sub']); ?></p>
             </div>
-            <div class="v3-hero-actions">
+            <div class="v3-hero-actions flex flex-wrap items-center justify-center gap-2.5 px-4 md:gap-3.5 md:px-5">
 
-                <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
+                <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                     <?php echo esc_html($s['cta']); ?>
                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '→'; ?></span>
                 </a>
 
-                <a class="v3-ghost" href="<?php echo esc_url($projects_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['cta2']); ?>
                 </a>
 
             </div>
 
 
-            <span class="v3-hint"><?php echo esc_html($s['hint']); ?></span>
+            <span class="v3-hint dd-meta tracking-widest"><?php echo esc_html($s['hint']); ?></span>
 
         </div>
 
@@ -404,18 +393,18 @@ $services = new WP_Query(array_merge([
      PROJECTS
 ===================================================== -->
 
-    <section class="v3-sec">
+    <section class="v3-sec dd-section">
 
-        <div class="v3-w">
+        <div class="dd-container">
 
-            <div class="v3-head">
+            <div class="dd-section-heading">
 
                 <div>
-                    <p class="v3-k"><?php echo esc_html($s['work_k']); ?></p>
-                    <h2 class="v3-h2"><?php echo esc_html($s['work_h']); ?></h2>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['work_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['work_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost" href="<?php echo esc_url($projects_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>">
                     <?php echo esc_html($s['work_all']); ?>
                 </a>
 
@@ -423,15 +412,16 @@ $services = new WP_Query(array_merge([
 
             <?php if ($categories) : ?>
 
-                <div class="v3-filters" role="group" aria-label="<?php echo esc_attr($s['work_k']); ?>">
+                <div class="mb-10 flex flex-wrap gap-2.5" role="group" aria-label="<?php echo esc_attr($s['work_k']); ?>">
 
-                    <button type="button" aria-pressed="true" data-f="*">
+                    <button class="dd-filter" type="button" aria-pressed="true" data-f="*">
                         <?php echo esc_html($s['all']); ?>
                     </button>
 
                     <?php foreach ($categories as $cat) : ?>
 
                         <button
+                            class="dd-filter"
                             type="button"
                             aria-pressed="false"
                             data-f="<?php echo esc_attr($cat->slug); ?>">
@@ -444,7 +434,7 @@ $services = new WP_Query(array_merge([
 
             <?php endif; ?>
 
-            <div class="v3-stack">
+            <div >
 
                 <?php if ($projects->have_posts()) : ?>
 
@@ -468,7 +458,7 @@ $services = new WP_Query(array_merge([
                     ?>
 
                         <a
-                            class="v3-card"
+                            class="v3-card dd-card dd-card--interactive"
                             style="--i:<?php echo (int) $i; ?>"
                             href="<?php the_permalink(); ?>"
                             data-p
@@ -486,23 +476,23 @@ $services = new WP_Query(array_merge([
 
                             </div>
 
-                            <div class="txt">
+                            <div class="txt bg-surface min-w-0 p-6 md:p-10 flex flex-col justify-between gap-6">
 
                                 <div>
 
-                                    <span class="no">
+                                    <span class="dd-meta">
                                         <?php echo esc_html(sprintf('%02d', $i)); ?>
                                     </span>
 
-                                    <h3><?php the_title(); ?></h3>
+                                    <h3 class="dd-heading-3"><?php the_title(); ?></h3>
 
                                     <?php if ($label) : ?>
-                                        <span class="lbl"><?php echo esc_html($label); ?></span>
+                                        <span class="dd-badge"><?php echo esc_html($label); ?></span>
                                     <?php endif; ?>
 
                                 </div>
 
-                                <span class="v3-ghost" style="align-self:flex-start">
+                                <span class="dd-button dd-button--secondary self-start">
                                     <?php echo esc_html($s['open']); ?>
                                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '↗'; ?></span>
                                 </span>
@@ -531,24 +521,24 @@ $services = new WP_Query(array_merge([
      SERVICES
 ===================================================== -->
 
-    <section class="v3-sec">
+    <section class="v3-sec dd-section">
 
-        <div class="v3-w">
+        <div class="dd-container">
 
-            <div class="v3-head">
+            <div class="dd-section-heading">
 
                 <div>
-                    <p class="v3-k"><?php echo esc_html($s['svc_k']); ?></p>
-                    <h2 class="v3-h2"><?php echo esc_html($s['svc_h']); ?></h2>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['svc_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['svc_h']); ?></h2>
                 </div>
 
-                <a class="v3-ghost" href="<?php echo esc_url($services_url); ?>">
+                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($services_url); ?>">
                     <?php echo esc_html($s['svc_all']); ?>
                 </a>
 
             </div>
 
-            <div class="v3-svc">
+            <div class="v3-svc grid grid-cols-1 gap-6 md:grid-cols-2">
 
                 <?php if ($services->have_posts()) : ?>
 
@@ -569,22 +559,22 @@ $services = new WP_Query(array_merge([
                         );
                         ?>
 
-                        <article class="v3-sc" data-p data-tilt>
+                        <a class="v3-sc dd-card dd-card--interactive min-h-75 p-8 flex flex-col justify-between gap-6" data-p data-tilt href="<?php the_permalink(); ?>">
 
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3><?php echo esc_html($service_title); ?></h3>
-                                <p style="margin-top:12px">
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($service_title); ?></h3>
+                                <p class="dd-copy mt-3">
                                     <?php echo esc_html($service_description); ?>
                                 </p>
                             </div>
 
-                            <span class="arr" aria-hidden="true">
+                            <span class="arr text-brand text-2xl" aria-hidden="true">
                                 <?php echo $is_rtl ? '←' : '→'; ?>
                             </span>
 
-                        </article>
+                        </a>
 
                     <?php endwhile; ?>
 
@@ -594,13 +584,13 @@ $services = new WP_Query(array_merge([
 
                     <?php foreach ($s['svc'] as $sv) : ?>
 
-                        <article class="v3-sc" data-p data-tilt>
+                        <article class="v3-sc dd-card min-h-75 p-8 flex flex-col justify-between gap-6" data-p data-tilt>
 
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3><?php echo esc_html($sv[0]); ?></h3>
-                                <p style="margin-top:12px"><?php echo esc_html($sv[1]); ?></p>
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($sv[0]); ?></h3>
+                                <p class="dd-copy mt-3"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
                             <span class="arr" aria-hidden="true">
@@ -623,22 +613,22 @@ $services = new WP_Query(array_merge([
      HOW WE WORK — DOUBLE DIAMOND
 ===================================================== -->
 
-    <section class="v3-process" id="v3-proc">
+    <section class="v3-process border-t border-border" id="v3-proc">
 
         <div class="v3-process-sticky">
 
-            <div class="v3-process-inner">
+            <div class="v3-process-inner dd-container dd-container--wide pt-10 md:pt-12 lg:pt-16">
 
                 <div class="v3-process-copy">
 
-                    <p class="v3-k"><?php echo esc_html($s['proc_k']); ?></p>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
 
-                    <h2>
-                        <span><?php echo esc_html($s['proc_h1']); ?></span>
-                        <span><?php echo esc_html($s['proc_h2']); ?></span>
+                    <h2 class="dd-heading-1 mb-3 md:mb-5">
+                        <span class="block"><?php echo esc_html($s['proc_h1']); ?></span>
+                        <span class="mt-2 block text-brand"><?php echo esc_html($s['proc_h2']); ?></span>
                     </h2>
 
-                    <p><?php echo esc_html($s['proc_intro']); ?></p>
+                    <p class="dd-copy text-small leading-relaxed"><?php echo esc_html($s['proc_intro']); ?></p>
 
                 </div>
 
@@ -671,9 +661,9 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-bottom">
 
-                    <div class="v3-process-progress">
+                    <div class="dd-meta tracking-widest flex w-full items-center gap-2.5 mb-3 md:gap-4.5 md:mb-4.5">
 
-                        <span class="current" id="v3-process-current">01</span>
+                        <span class="current text-brand font-extrabold" id="v3-process-current">01</span>
 
                         <div class="v3-process-progress-line">
                             <span id="v3-process-progress-fill"></span>
@@ -683,19 +673,19 @@ $services = new WP_Query(array_merge([
 
                     </div>
 
-                    <div class="v3-process-cards">
+                    <div class="v3-process-cards grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
 
                         <?php foreach ($process_cards as $card) : ?>
 
-                            <article class="v3-process-card" data-process-card>
+                            <article class="v3-process-card dd-glass-card min-h-29 md:min-h-44 p-3 md:p-5" data-process-card>
 
-                                <span class="number">
+                                <span class="number dd-meta dd-meta--brand tracking-widest flex items-center gap-1.5 mb-2 md:gap-2.25 md:mb-3.5">
                                     <?php echo esc_html($card['number']); ?>
                                 </span>
 
-                                <h3><?php echo esc_html($card['title']); ?></h3>
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($card['title']); ?></h3>
 
-                                <p><?php echo esc_html($card['text']); ?></p>
+                                <p class="text-small leading-relaxed text-content-muted max-w-[34ch]"><?php echo esc_html($card['text']); ?></p>
 
                             </article>
 
@@ -715,28 +705,22 @@ $services = new WP_Query(array_merge([
      TEAM
 ===================================================== -->
 
-    <section class="v3-sec">
+    <section class="v3-sec dd-section">
 
-        <div class="v3-w">
+        <div class="dd-container">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['team_k']); ?></p>
-
-            <h2 class="v3-h2" data-r><?php echo esc_html($s['team_h']); ?></h2>
-
-            <div class="v3-team" data-r>
-
-                <?php foreach ($s['team_roles'] as $k => $role) : ?>
-
-                    <div>
-                        <b><?php echo esc_html($s['team_nums'][$k]); ?></b>
-                        <span><?php echo esc_html($role); ?></span>
-                    </div>
-
-                <?php endforeach; ?>
-
+            <div class="dd-section-heading" data-r>
+                <div>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['team_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['team_h']); ?></h2>
+                </div>
             </div>
 
-            <p data-r><?php echo esc_html($s['team_copy']); ?></p>
+            <div class="v3-team mt-0 mb-10 grid grid-cols-1 gap-4" data-r>
+                <div class="v3-team-copy dd-surface w-full max-w-none p-6 md:p-10">
+                    <p class="dd-copy text-lg leading-relaxed md:text-xl"><?php echo esc_html($s['team_copy']); ?></p>
+                </div>
+            </div>
 
         </div>
 
@@ -746,29 +730,30 @@ $services = new WP_Query(array_merge([
      PRICING
 ===================================================== -->
 
-    <section class="v3-sec">
+    <section class="v3-sec dd-section">
 
-        <div class="v3-w">
+        <div class="dd-container">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['price_k']); ?></p>
+            <div class="dd-section-heading" data-r>
+                <div>
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['price_k']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['price_h']); ?></h2>
+                </div>
+            </div>
 
-            <h2 class="v3-h2" style="margin-bottom:48px" data-r>
-                <?php echo esc_html($s['price_h']); ?>
-            </h2>
-
-            <div class="v3-plans">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
                 <?php foreach ($s['plans'] as $p) : ?>
 
-                    <article class="v3-plan" data-r>
+                    <article class="v3-plan dd-card p-6 md:p-9" data-r>
 
-                        <h3><?php echo esc_html($p[0]); ?></h3>
+                        <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($p[0]); ?></h3>
 
-                        <p style="margin-top:10px"><?php echo esc_html($p[1]); ?></p>
+                        <p class="dd-copy mt-2.5"><?php echo esc_html($p[1]); ?></p>
 
-                        <p class="pr"><?php echo esc_html($p[2]); ?></p>
+                        <span class="dd-badge dd-badge--brand"><?php echo esc_html($p[2]); ?></span>
 
-                        <ul>
+                        <ul class="mb-7 grid list-none gap-2.5 p-0 text-content">
 
                             <?php foreach ($p[3] as $li) : ?>
                                 <li><?php echo esc_html($li); ?></li>
@@ -776,7 +761,7 @@ $services = new WP_Query(array_merge([
 
                         </ul>
 
-                        <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
+                        <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                             <?php echo esc_html($s['end_cta']); ?>
                         </a>
 
@@ -794,56 +779,22 @@ $services = new WP_Query(array_merge([
      FAQ
 ===================================================== -->
 
-    <section class="v3-sec">
+    <section class="v3-sec dd-section">
 
-        <div class="v3-w">
+        <div class="dd-container">
 
-            <p class="v3-k" data-r><?php echo esc_html($s['faq_k']); ?></p>
+            <p class="dd-section-eyebrow" data-r><?php echo esc_html($s['faq_k']); ?></p>
 
             <div class="v3-faq" data-r>
 
                 <?php foreach ($s['faq'] as $f) : ?>
 
-                    <details>
+                    <details class="dd-accordion">
                         <summary><?php echo esc_html($f[0]); ?></summary>
-                        <p><?php echo esc_html($f[1]); ?></p>
+                        <p class="dd-copy dd-accordion__content"><?php echo esc_html($f[1]); ?></p>
                     </details>
 
                 <?php endforeach; ?>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =====================================================
-     CLOSING
-===================================================== -->
-
-    <section class="v3-sec v3-end">
-
-        <div class="v3-w">
-
-            <h2 data-r><?php echo esc_html($s['end_1']); ?></h2>
-
-            <p style="margin:0 auto" data-r>
-                <?php echo esc_html($s['end_2']); ?>
-            </p>
-
-            <div style="margin-top:36px" data-r>
-
-                <a class="v3-btn" href="<?php echo esc_url($contact_url); ?>">
-                    <?php echo esc_html($s['end_cta']); ?>
-                </a>
-
-            </div>
-
-            <div class="v3-foot">
-
-                <span>Donut Design © <?php echo esc_html(date('Y')); ?></span>
-
-                <span><?php echo esc_html($s['footer']); ?></span>
 
             </div>
 

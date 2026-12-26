@@ -11,6 +11,10 @@ export function initHomePage() {
     const getIsDark = initHomeThemeSync(root);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Filtering is a functional control, not an animation; keep it active
+    // even when the visitor requests reduced motion.
+    initHomeProjectFilters(root);
+
     if (reduce) {
         root.querySelectorAll('[data-r]').forEach(el => {
             el.classList.add('on');
@@ -24,7 +28,6 @@ export function initHomePage() {
     }
 
     initHomeReveal(root);
-    initHomeProjectFilters(root);
     initHomeScrollEffects(root);
     initHomeParticleEngine(root, getIsDark);
 }

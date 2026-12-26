@@ -3,27 +3,27 @@
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero section-pad">
-        <div class="container">
-            <span class="eyebrow">
+    <section class="page-hero py-section-y">
+        <div class="dd-container">
+            <span class="dd-section-eyebrow">
                 <?php echo esc_html(donut_design_text('نمونه‌کارها', 'SELECTED WORK')); ?>
             </span>
 
-            <h1>
+            <h1 class="dd-display max-w-[16ch]">
                 <?php echo wp_kses_post(donut_design_text('ایده‌هایی که<br>به تجربه تبدیل شدند.', 'Ideas turned<br>into experiences.')); ?>
             </h1>
 
-            <p>
+            <p class="dd-copy mt-7 max-w-2xl">
                 <?php echo esc_html(donut_design_text('منتخبی از پروژه‌هایی که با ترکیب استراتژی، خلاقیت و تکنولوژی شکل گرفته‌اند.', 'A selection of projects shaped by strategy, creativity and technology.')); ?>
             </p>
         </div>
     </section>
 
-    <section class="section-pad listing-section">
-        <div class="container">
+    <section class="py-section-y ">
+        <div class="dd-container">
 
-            <div class="filter-bar" data-project-filters>
-                <button class="filter-button is-active" data-filter="all" type="button">
+            <div class="mb-10 flex flex-wrap gap-2.5" data-project-filters>
+                <button type="button" class="dd-filter" data-filter="all" aria-pressed="true">
                     <?php echo esc_html(donut_design_text('همه', 'All')); ?>
                 </button>
 
@@ -37,9 +37,10 @@
                     foreach ($terms as $term) :
                 ?>
                     <button
-                        class="filter-button"
-                        data-filter="<?php echo esc_attr($term->slug); ?>"
                         type="button"
+                        class="dd-filter"
+                        aria-pressed="false"
+                        data-filter="<?php echo esc_attr($term->slug); ?>"
                     >
                         <?php echo esc_html($term->name); ?>
                     </button>
@@ -63,14 +64,14 @@
 
                 <?php else : ?>
 
-                    <div class="empty-state">
+                    <div class="dd-card col-span-full p-10 text-center">
                         <span class="empty-icon">✳</span>
 
-                        <h2>
+                        <h2 class="dd-heading-3">
                             <?php echo esc_html(donut_design_text('هنوز پروژه‌ای منتشر نشده است.', 'No projects published yet.')); ?>
                         </h2>
 
-                        <p>
+                        <p class="dd-copy mt-3">
                             <?php echo esc_html(donut_design_text('به‌زودی نمونه‌کارهای دونات را در این بخش می‌بینید.', 'Our selected work will be featured here soon.')); ?>
                         </p>
                     </div>

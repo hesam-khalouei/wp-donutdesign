@@ -127,14 +127,14 @@
 }
 
 .dd-card {
-  @apply relative rounded-card border transition-[border-color,background-color,box-shadow,transform] duration-300 ease-standard;
+  @apply rounded-card border;
   color: var(--dd-text);
   background: var(--dd-surface);
   border-color: var(--dd-border);
 }
 
 .dd-card--interactive {
-  @apply cursor-pointer;
+  @apply cursor-pointer transition-[border-color,background-color,box-shadow,transform] duration-300 ease-standard;
 }
 
 .dd-card--interactive:hover {

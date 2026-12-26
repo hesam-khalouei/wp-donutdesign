@@ -339,11 +339,7 @@
 
   /* Typography Scale */
   --text-display: clamp(3rem, 6.5vw, 6.25rem);
-  --text-h1: clamp(48px, 7vw, 96px);
-  --text-h2: clamp(32px, 4.2vw, 54px);
-  --text-h3: 20px;
   --text-body: 16px;
-  --text-description: 14px;
   --text-small: 0.875rem;
   --text-caption: 0.75rem;
 
@@ -359,38 +355,7 @@
   --container: 1240px;
   --radius: 22px;
 
-  /* Hero Typography — English */
-  --hero-title-size-en: clamp(58px, 6.6vw, 94px);
-  --hero-title-line-en: 1.13;
-  --hero-title-spacing-en: -0.065em;
 
-  --page-title-size-en: clamp(52px, 7.3vw, 96px);
-  --single-title-size-en: clamp(48px, 7vw, 90px);
-
-  /* Hero Typography — Persian */
-  --hero-title-size-fa: clamp(54px, 6vw, 86px);
-  --hero-title-line-fa: 1.42;
-  --hero-title-spacing-fa: normal;
-
-  /* Hero Typography — Mobile */
-  --hero-title-size-en-mobile: clamp(52px, 13vw, 78px);
-  --hero-title-size-fa-mobile: clamp(48px, 12vw, 70px);
-  --hero-title-line-fa-mobile: 1.45;
-
-  --page-title-size-en-mobile: clamp(47px, 12vw, 70px);
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --ink: #f3efe8;
-  --ink-soft: #c1bbb1;
-  --paper: #171615;
-  --surface: #211f1d;
-  --surface-2: #2b2825;
-  --line: rgba(243, 239, 232, 0.14);
-  --muted: #a49d93;
-  --header-bg: rgba(23, 22, 21, 0.88);
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
-}
 :root[data-theme='system'] {
   color-scheme: light dark;
 }

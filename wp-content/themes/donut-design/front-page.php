@@ -73,10 +73,10 @@ $S = [
 
         'team_k' => 'مدل همکاری',
         'team_h' => 'تخصص‌های متنوع، یک همکاری منسجم.',
-        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.'
+        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.',
 
         'price_k' => 'قیمت‌گذاری',
-        'price_h' => 'یک پروژه‌ی مشخص، یا همکاری ماهانه.',
+        'price_h' => 'یک پروژه‌ی مشخص، یا همراهی در مسیر رشد.',
 
         'plans' => [
             [
@@ -148,10 +148,10 @@ $S = [
 
         'team_k' => 'طريقة تعاوننا',
         'team_h' => 'خبرات متنوعة، وتعاون متكامل.',
-        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.'
+        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.',
 
         'price_k' => 'الأسعار',
-        'price_h' => 'مشروع محدد، أو تعاون شهري.',
+        'price_h' => 'مشروع محدد، أو تعاون مستمر.',
 
         'plans' => [
             [
@@ -223,7 +223,7 @@ $S = [
 
         'team_k' => 'Our model',
         'team_h' => 'A focused studio, built around your project.',
-        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.'
+        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.',
 
         'price_k' => 'Pricing',
         'price_h' => 'A focused project, or an ongoing partnership.',
@@ -267,19 +267,25 @@ $s = $S[$lang];
    URLS
 ========================================================= */
 
-$page = function ($slug, $fallback) {
-    $url = function_exists('donut_design_page_url')
-        ? donut_design_page_url($slug)
-        : '';
-
-    return !empty($url) ? $url : $fallback;
-};
-
 $projects_archive = get_post_type_archive_link('project');
 $services_archive = get_post_type_archive_link('service');
 
-$projects_url = $page('projects', $projects_archive ?: home_url('/'));
-$services_url = $page('services', $services_archive ?: home_url('/'));
+$page = function ($slug, $fallback) {
+    $source_page = get_page_by_path($slug, OBJECT, 'page');
+
+    if ($source_page) {
+        $translated_id = function_exists('pll_get_post')
+            ? pll_get_post($source_page->ID)
+            : 0;
+
+        return get_permalink($translated_id ?: $source_page->ID);
+    }
+
+    return $fallback ?: home_url('/');
+};
+
+$projects_url = $page('projects', $projects_archive);
+$services_url = $page('services', $services_archive);
 $contact_url = $page('contact', home_url('/contact/'));
 
 /* =========================================================

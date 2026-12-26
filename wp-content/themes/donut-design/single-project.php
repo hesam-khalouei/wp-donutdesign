@@ -6,7 +6,7 @@ while (have_posts()): the_post();
     if (!is_array($related)) $related = [];
 ?>
     <main id="main-content" class="inner-page single-project">
-        <section class="single-hero section-pad">
+        <section class="single-hero py-section-y">
             <div class="dd-container"><a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('project')); ?>">← <?php echo esc_html(donut_design_text('بازگشت به پروژه‌ها', 'Back to work')); ?></a><span class="eyebrow"><?php echo esc_html(donut_design_text('مطالعه موردی', 'PROJECT CASE STUDY')); ?></span>
                 <h1><?php the_title(); ?></h1><?php if (has_excerpt()): ?><p class="single-intro"><?php the_excerpt(); ?></p><?php endif; ?><div class="project-facts">
                     <div><span><?php echo esc_html(donut_design_text('مشتری', 'Client')); ?></span><strong><?php echo esc_html(get_post_meta(get_the_ID(), '_project_client', true) ?: '—'); ?></strong></div>

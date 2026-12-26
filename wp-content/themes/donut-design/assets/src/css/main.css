@@ -243,6 +243,7 @@
 @import 'tailwindcss';
 @import './pages/home/home.css';
 @import './pages/about/about.css';
+@import './components.css';
 @source '../../../**/*.php';
 @source '../../../**/*.js';
 

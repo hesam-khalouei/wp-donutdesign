@@ -476,7 +476,7 @@ $services = new WP_Query(array_merge([
 
                             </div>
 
-                            <div class="txt">
+                            <div class="txt p-6 md:p-10">
 
                                 <div>
 
@@ -484,7 +484,7 @@ $services = new WP_Query(array_merge([
                                         <?php echo esc_html(sprintf('%02d', $i)); ?>
                                     </span>
 
-                                    <h3><?php the_title(); ?></h3>
+                                    <h3 class="dd-heading-2"><?php the_title(); ?></h3>
 
                                     <?php if ($label) : ?>
                                         <span class="lbl dd-badge"><?php echo esc_html($label); ?></span>
@@ -613,7 +613,7 @@ $services = new WP_Query(array_merge([
      HOW WE WORK — DOUBLE DIAMOND
 ===================================================== -->
 
-    <section class="v3-process" id="v3-proc">
+    <section class="v3-process border-t border-border" id="v3-proc">
 
         <div class="v3-process-sticky">
 
@@ -623,12 +623,12 @@ $services = new WP_Query(array_merge([
 
                     <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
 
-                    <h2>
+                    <h2 class="dd-heading-1">
                         <span><?php echo esc_html($s['proc_h1']); ?></span>
                         <span><?php echo esc_html($s['proc_h2']); ?></span>
                     </h2>
 
-                    <p><?php echo esc_html($s['proc_intro']); ?></p>
+                    <p class="text-small leading-relaxed"><?php echo esc_html($s['proc_intro']); ?></p>
 
                 </div>
 
@@ -661,9 +661,9 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-bottom">
 
-                    <div class="v3-process-progress">
+                    <div class="v3-process-progress dd-meta tracking-widest">
 
-                        <span class="current" id="v3-process-current">01</span>
+                        <span class="current text-brand font-extrabold" id="v3-process-current">01</span>
 
                         <div class="v3-process-progress-line">
                             <span id="v3-process-progress-fill"></span>
@@ -673,19 +673,19 @@ $services = new WP_Query(array_merge([
 
                     </div>
 
-                    <div class="v3-process-cards">
+                    <div class="v3-process-cards grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
 
                         <?php foreach ($process_cards as $card) : ?>
 
-                            <article class="v3-process-card" data-process-card>
+                            <article class="v3-process-card dd-glass-card p-3 md:p-5" data-process-card>
 
-                                <span class="number">
+                                <span class="number dd-meta dd-meta--brand tracking-widest">
                                     <?php echo esc_html($card['number']); ?>
                                 </span>
 
                                 <h3 class="dd-heading-3"><?php echo esc_html($card['title']); ?></h3>
 
-                                <p><?php echo esc_html($card['text']); ?></p>
+                                <p class="text-small leading-relaxed text-content-muted"><?php echo esc_html($card['text']); ?></p>
 
                             </article>
 
@@ -713,7 +713,7 @@ $services = new WP_Query(array_merge([
 
             <h2 class="v3-h2 dd-heading-2" data-r><?php echo esc_html($s['team_h']); ?></h2>
 
-            <div class="v3-team" data-r>
+            <div class="v3-team my-10 grid grid-cols-1 gap-4" data-r>
                 <div class="v3-team-copy dd-surface p-6 md:p-10">
                     <p class="text-lg leading-relaxed md:text-xl"><?php echo esc_html($s['team_copy']); ?></p>
                 </div>

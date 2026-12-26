@@ -58,7 +58,7 @@ while (have_posts()) :
     </header>
 
     <section class="py-section-y">
-        <div class="dd-container article-body dd-prose py-20">
+        <div class="dd-container article-body dd-prose">
             <?php the_content(); ?>
         </div>
     </section>

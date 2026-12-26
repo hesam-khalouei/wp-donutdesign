@@ -7,10 +7,10 @@
     <?php wp_head(); ?>
 </head>
 
-<body <?php body_class(); ?>>
+<body id="top" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link" href="<?php echo esc_attr((is_front_page() || is_page('about') || is_page('insights')) ? '#v3' : '#main-content'); ?>">
+<a class="skip-link" href="<?php echo esc_attr((is_front_page()) ? '#v3' : '#main-content'); ?>">
     <?php echo esc_html(donut_design_text('رفتن به محتوای اصلی', 'Skip to content')); ?>
 </a>
 
@@ -42,12 +42,14 @@
 
             <!-- Mobile menu toggle -->
             <button
-                class="menu-toggle"
+                class="dd-icon-button menu-toggle"
                 type="button"
                 data-menu-toggle
                 aria-label="<?php echo esc_attr(donut_design_text('باز کردن منو', 'Open menu')); ?>"
                 aria-controls="primary-navigation"
                 aria-expanded="false"
+                data-open-label="<?php echo esc_attr(donut_design_text('باز کردن منو', 'Open menu')); ?>"
+                data-close-label="<?php echo esc_attr(donut_design_text('بستن منو', 'Close menu')); ?>"
             >
                 <span></span>
                 <span></span>
@@ -74,27 +76,27 @@
                         ?>
                         <ul class="nav-list">
                             <li>
-                                <a href="<?php echo esc_url(donut_design_home_url()); ?>">
+                                <a class="dd-nav-link" href="<?php echo esc_url(donut_design_home_url()); ?>">
                                     <?php echo esc_html(donut_design_text('خانه', 'Home')); ?>
                                 </a>
                             </li>
                             <li>
-                                <a href="<?php echo esc_url(get_post_type_archive_link('project')); ?>">
+                                <a class="dd-nav-link" href="<?php echo esc_url(get_post_type_archive_link('project')); ?>">
                                     <?php echo esc_html(donut_design_text('پروژه‌ها', 'Work')); ?>
                                 </a>
                             </li>
                             <li>
-                                <a href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
+                                <a class="dd-nav-link" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
                                     <?php echo esc_html(donut_design_text('خدمات', 'Services')); ?>
                                 </a>
                             </li>
                             <li>
-                                <a href="<?php echo esc_url(donut_design_page_url('about')); ?>">
+                                <a class="dd-nav-link" href="<?php echo esc_url(donut_design_page_url('about')); ?>">
                                     <?php echo esc_html(donut_design_text('درباره ما', 'About')); ?>
                                 </a>
                             </li>
                             <li>
-                                <a href="<?php echo esc_url(donut_design_page_url('insights')); ?>">
+                                <a class="dd-nav-link" href="<?php echo esc_url(donut_design_page_url('insights')); ?>">
                                     <?php echo esc_html(donut_design_text('مطالب', 'Insights')); ?>
                                 </a>
                             </li>
@@ -109,7 +111,7 @@
             <div class="header-actions">
 
                 <?php if (function_exists('pll_the_languages')) : ?>
-                    <div class="language-switcher" aria-label="Language">
+                    <div class="dd-language-switcher" aria-label="Language">
                         <?php
                         pll_the_languages([
                             'show_flags'       => 0,

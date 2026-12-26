@@ -1082,54 +1082,7 @@ html[dir='rtl'] .single-hero h1 {
 }
 .service-card {
   position: relative;
-  min-height: 260px;
-  padding: 27px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 4px;
-  transition:
-    transform 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-  overflow: hidden;
-}
-.service-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(241, 98, 36, 0.5);
-  box-shadow: var(--shadow);
-}
-.service-card-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 205px;
-}
-.service-index {
-  font: 700 10px var(--font-en);
-  color: var(--muted);
-}
-.service-icon {
-  display: grid;
-  place-items: center;
-  width: 45px;
-  height: 45px;
-  margin: 28px 0 18px;
-  border-radius: 14px;
-  background: rgba(241, 98, 36, 0.1);
-  color: var(--orange);
-  font-size: 23px;
-}
-.service-card h3 {
-  margin: 0;
-  font-size: 20px;
-  letter-spacing: -0.04em;
-}
-.service-card p {
-  max-width: 280px;
-  margin: 9px 0 28px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
+  min-width: 0;
 }
 /* Related service cards */
 .related-service-card {

@@ -1177,18 +1177,6 @@ html[dir='rtl'] .about-statement h2 em {
   color: rgba(255, 255, 255, 0.12);
   transform: rotate(15deg);
 }
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 34px;
-}
-.back-link {
-  display: inline-flex;
-  margin-bottom: 40px;
-  color: var(--muted);
-  font-size: 12px;
-}
 .project-facts {
   display: flex;
   gap: 65px;
@@ -1993,9 +1981,6 @@ html[dir='rtl'] .about-statement h2 {
   }
   .article-card h2 {
     font-size: 19px;
-  }
-  .back-link {
-    margin-bottom: 25px;
   }
 }
 @media (max-width: 390px) {

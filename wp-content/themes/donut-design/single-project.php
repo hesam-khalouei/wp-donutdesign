@@ -35,11 +35,11 @@ while (have_posts()): the_post();
                 <div class="dd-container">
                     <div class="section-heading">
                         <div><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('جزئیات بیشتر', 'MORE DETAILS')); ?></span>
-                            <h2><?php echo esc_html(donut_design_text('نگاهی نزدیک‌تر.', 'A closer look.')); ?></h2>
+                            <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('نگاهی نزدیک‌تر.', 'A closer look.')); ?></h2>
                         </div>
                     </div>
                     <div class="project-gallery"><?php foreach ($gallery as $image_id): $full = wp_get_attachment_image_url($image_id, 'full');
-                                                        if (!$full) continue; ?><button class="gallery-item" type="button" data-lightbox-src="<?php echo esc_url($full); ?>" aria-label="<?php echo esc_attr(donut_design_text('نمایش تصویر بزرگ', 'View image')); ?>"><?php echo wp_get_attachment_image($image_id, 'large', ['loading' => 'lazy']); ?></button><?php endforeach; ?></div>
+                                                        if (!$full) continue; ?><button class="gallery-item dd-media-trigger" type="button" data-lightbox-src="<?php echo esc_url($full); ?>" aria-label="<?php echo esc_attr(donut_design_text('نمایش تصویر بزرگ', 'View image')); ?>"><?php echo wp_get_attachment_image($image_id, 'large', ['loading' => 'lazy']); ?></button><?php endforeach; ?></div>
                 </div>
             </section><?php endif; ?>
         <?php if ($related) : ?>

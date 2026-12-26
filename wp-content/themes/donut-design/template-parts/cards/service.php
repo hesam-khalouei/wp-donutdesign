@@ -20,7 +20,8 @@
             </div>
         <?php endif; ?>
 
-        <div class="service-card-content flex flex-1 flex-col p-6 md:p-7">\n        <span class="service-index dd-meta">
+        <div class="service-card-content flex flex-1 flex-col p-6 md:p-7">
+        <span class="service-index dd-meta">
             <?php echo esc_html(str_pad((string) get_the_ID(), 2, '0', STR_PAD_LEFT)); ?>
         </span>
 
@@ -39,6 +40,7 @@
             echo esc_html($description);
             ?>
         </p>
+        </div>
 
     </a>
 

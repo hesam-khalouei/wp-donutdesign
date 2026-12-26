@@ -1,81 +1,277 @@
-/* Donut Design — shared Tailwind component primitives.
- * Keep visual tokens semantic; page CSS should own only unique composition and motion.
+/* Donut Design — shared Tailwind component system.
+ * Components consume semantic tokens; page styles may control composition and art,
+ * but must not redefine shared control dimensions, type scale, spacing or states.
  */
 
+/* Buttons */
 .dd-button {
-  @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4;
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-control border px-6 py-3 text-sm font-semibold leading-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-standard focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50;
+  border-color: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.dd-button--primary,
-#v3 .dd-button--primary {
-  @apply shadow-lg;
-  background: var(--dd-accent, var(--acc, #f16224));
-  color: var(--dd-on-accent, var(--on-acc, #fff));
-  box-shadow: 0 14px 40px -12px var(--dd-accent, var(--acc, #f16224));
+.dd-button:hover {
+  @apply -translate-y-0.5;
+}
+
+.dd-button:active {
+  @apply translate-y-0;
+}
+
+.dd-button--primary {
+  background: var(--dd-accent);
+  color: var(--dd-on-accent);
+  border-color: var(--dd-accent);
+  box-shadow: 0 10px 28px -14px var(--dd-accent);
 }
 
 .dd-button--primary:hover {
-  @apply -translate-y-0.5;
-  box-shadow: 0 22px 50px -12px var(--dd-accent, var(--acc, #f16224));
+  background: var(--dd-accent-hover);
+  border-color: var(--dd-accent-hover);
+  color: var(--dd-on-accent);
+  box-shadow: 0 14px 34px -12px var(--dd-accent);
 }
 
 .dd-button--secondary {
-  @apply border bg-transparent;
-  border-color: var(--dd-border, var(--line, currentColor));
-  color: inherit;
-}
-
-.dd-button--secondary:hover,
-#v3 .dd-button--secondary:hover {
-  border-color: var(--dd-accent, var(--acc, #f16224));
-  color: var(--dd-accent, var(--acc, #f16224));
-}
-
-#v3 .dd-filter {
-  @apply inline-flex min-h-10 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
-  border-color: var(--dd-border, var(--line, currentColor));
   background: transparent;
-  color: var(--dd-text, var(--ink, currentColor));
+  color: var(--dd-text);
+  border-color: var(--dd-border);
 }
 
-#v3 .dd-filter[aria-pressed='true'] {
-  background: var(--dd-selected-bg, var(--ink, #15120e));
-  color: var(--dd-selected-text, var(--bg, #f6f2ea));
-  border-color: var(--dd-selected-bg, var(--ink, #15120e));
+.dd-button--secondary:hover {
+  background: var(--dd-surface-raised);
+  border-color: var(--dd-accent);
+  color: var(--dd-accent);
 }
 
+.dd-button--tertiary {
+  background: transparent;
+  color: var(--dd-text);
+  border-color: transparent;
+}
+
+.dd-button--tertiary:hover {
+  background: var(--dd-surface-raised);
+  color: var(--dd-accent);
+}
+
+.dd-button--sm {
+  @apply min-h-10 px-4 text-xs;
+}
+
+.dd-button--lg {
+  @apply min-h-14 px-7 text-base;
+}
+
+/* Icon-only controls */
+.dd-icon-button {
+  @apply inline-grid size-11 shrink-0 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4;
+  color: var(--dd-text);
+  border-color: var(--dd-border);
+  background: transparent;
+}
+
+.dd-icon-button:hover {
+  color: var(--dd-accent);
+  border-color: var(--dd-accent);
+  background: var(--dd-surface-raised);
+}
+
+/* Filter / chip controls */
+#v3 .dd-filter,
+.dd-filter {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold leading-none transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  color: var(--dd-text);
+  background: transparent;
+  border-color: var(--dd-border);
+  cursor: pointer;
+}
+
+#v3 .dd-filter:hover,
+.dd-filter:hover {
+  color: var(--dd-accent);
+  border-color: var(--dd-accent);
+  background: var(--dd-surface-raised);
+}
+
+#v3 .dd-filter[aria-pressed='true'],
+.dd-filter[aria-pressed='true'],
+.dd-filter[aria-selected='true'] {
+  color: var(--dd-selected-text, var(--dd-on-accent));
+  background: var(--dd-selected-bg, var(--dd-accent));
+  border-color: var(--dd-selected-bg, var(--dd-accent));
+}
+
+#v3 .dd-filter[aria-pressed='true']:hover,
+.dd-filter[aria-pressed='true']:hover,
+.dd-filter[aria-selected='true']:hover {
+  color: var(--dd-selected-text, var(--dd-on-accent));
+  background: var(--dd-selected-bg, var(--dd-accent));
+  border-color: var(--dd-selected-bg, var(--dd-accent));
+}
+
+/* Surfaces and cards */
 .dd-surface {
-  @apply border;
-  background: var(--dd-surface, var(--card, transparent));
-  border-color: var(--dd-border, var(--line, currentColor));
+  @apply rounded-surface border;
+  color: var(--dd-text);
+  background: var(--dd-surface);
+  border-color: var(--dd-border);
 }
 
 .dd-card {
-  @apply relative border transition-shadow duration-300;
-  background: var(--dd-surface, var(--card, transparent));
-  border-color: var(--dd-border, var(--line, currentColor));
+  @apply relative rounded-card border transition-[border-color,background-color,box-shadow,transform] duration-300 ease-standard;
+  color: var(--dd-text);
+  background: var(--dd-surface);
+  border-color: var(--dd-border);
+}
+
+.dd-card--interactive {
+  @apply cursor-pointer;
+}
+
+.dd-card--interactive:hover {
+  border-color: color-mix(in srgb, var(--dd-accent) 55%, var(--dd-border));
+  box-shadow: var(--dd-elevation);
+}
+
+.dd-badge {
+  @apply inline-flex min-h-7 items-center gap-1.5 rounded-control border px-3 py-1 text-xs font-semibold leading-none;
+  color: var(--dd-text-muted);
+  background: var(--dd-surface-raised);
+  border-color: var(--dd-border);
+}
+
+/* Section and content primitives */
+.dd-container {
+  @apply mx-auto w-full max-w-content px-page-x;
+}
+
+.dd-section {
+  @apply border-t py-section;
+  border-color: var(--dd-border);
+}
+
+.dd-section--compact {
+  @apply py-section-y-compact;
 }
 
 .dd-section-heading {
-  @apply mb-14 flex flex-wrap items-end justify-between gap-6;
+  @apply mb-12 flex flex-wrap items-end justify-between gap-6;
 }
 
 .dd-section-eyebrow {
-  @apply mb-4 inline-flex items-center gap-2.5 text-sm font-medium;
-  color: var(--dd-muted, var(--mute, currentColor));
+  @apply mb-4 inline-flex items-center gap-2.5 text-sm font-semibold;
+  color: var(--dd-text-subtle);
 }
 
 .dd-section-eyebrow::before {
   content: '';
-  @apply h-2 w-2 rounded-full;
-  background: var(--dd-accent, var(--acc, #f16224));
+  @apply size-2 shrink-0 rounded-full;
+  background: var(--dd-accent);
 }
 
+.dd-heading-1 {
+  @apply text-heading-1 font-bold tracking-tight;
+  color: var(--dd-text);
+}
+
+.dd-heading-2 {
+  @apply text-heading-2 font-bold tracking-tight;
+  color: var(--dd-text);
+}
+
+.dd-heading-3 {
+  @apply text-heading-3 font-semibold;
+  color: var(--dd-text);
+}
+
+.dd-copy {
+  @apply text-body leading-relaxed;
+  color: var(--dd-text-muted);
+}
+
+.dd-meta {
+  @apply text-caption font-medium;
+  color: var(--dd-text-subtle);
+}
+
+/* Links and inline actions */
+.dd-text-link {
+  @apply inline-flex min-h-10 items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors duration-200;
+  color: var(--dd-text);
+  border-color: var(--dd-border);
+}
+
+.dd-text-link:hover {
+  color: var(--dd-accent);
+  border-color: var(--dd-accent);
+}
+
+/* Form controls */
+.dd-field {
+  @apply min-h-12 w-full rounded-surface border px-4 py-3 text-base transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2;
+  color: var(--dd-text);
+  background: var(--dd-surface);
+  border-color: var(--dd-border);
+}
+
+.dd-field::placeholder {
+  color: var(--dd-text-subtle);
+}
+
+.dd-field:focus {
+  border-color: var(--dd-focus);
+}
+
+/* Accordion */
 .dd-accordion {
   @apply border-b py-6;
-  border-color: var(--dd-border, var(--line, currentColor));
+  border-color: var(--dd-border);
 }
 
 .dd-accordion summary {
-  @apply flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold;
+  @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold;
+  color: var(--dd-text);
+}
+
+.dd-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.dd-accordion summary:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-4;
+  outline-color: var(--dd-focus);
+}
+
+.dd-accordion summary::after {
+  content: '+';
+  @apply shrink-0 text-2xl font-normal transition-transform duration-200;
+  color: var(--dd-accent);
+}
+
+.dd-accordion[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.dd-accordion__content {
+  @apply pt-4 text-sm leading-relaxed;
+  color: var(--dd-text-muted);
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .dd-button,
+  .dd-icon-button,
+  .dd-filter,
+  .dd-card,
+  .dd-text-link,
+  .dd-accordion summary::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .dd-button:hover {
+    transform: none;
+  }
 }

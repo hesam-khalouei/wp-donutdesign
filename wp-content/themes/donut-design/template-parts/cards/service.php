@@ -5,12 +5,12 @@
  */
 ?>
 
-<article <?php post_class('service-card dd-card dd-card--interactive overflow-hidden reveal'); ?>>
+<article <?php post_class('service-card dd-card dd-card--interactive reveal'); ?>>
 
     <a class="service-card-link dd-card-link flex h-full flex-col" href="<?php the_permalink(); ?>">
 
         <?php if (has_post_thumbnail()) : ?>
-            <div class="service-card-image dd-card-media aspect-video">
+            <div class="service-card-image dd-card-media aspect-video rounded-t-card">
                 <?php
                 the_post_thumbnail('large', [
                     'loading' => 'lazy',

@@ -10,7 +10,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link" href="#main-content">
+<a class="skip-link" href="<?php echo esc_attr((is_front_page() || is_page('about') || is_page('insights')) ? '#v3' : '#main-content'); ?>">
     <?php echo esc_html(donut_design_text('رفتن به محتوای اصلی', 'Skip to content')); ?>
 </a>
 

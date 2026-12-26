@@ -4,7 +4,7 @@
 <main id="main-content" class="inner-page">
 
     <section class="page-hero section-pad">
-        <div class="container">
+        <div class="dd-container">
             <span class="eyebrow">
                 <?php echo esc_html(donut_design_text('نمونه‌کارها', 'SELECTED WORK')); ?>
             </span>
@@ -20,10 +20,10 @@
     </section>
 
     <section class="section-pad listing-section">
-        <div class="container">
+        <div class="dd-container">
 
             <div class="filter-bar" data-project-filters>
-                <button class="filter-button is-active" data-filter="all" type="button">
+                <button class="dd-filter" data-filter="all" type="button" aria-pressed="true">
                     <?php echo esc_html(donut_design_text('همه', 'All')); ?>
                 </button>
 
@@ -37,7 +37,7 @@
                     foreach ($terms as $term) :
                 ?>
                     <button
-                        class="filter-button"
+                        class="dd-filter" aria-pressed="false"
                         data-filter="<?php echo esc_attr($term->slug); ?>"
                         type="button"
                     >

@@ -67,7 +67,7 @@ while (have_posts()) :
     <section class="section-pad">
         <div class="container service-detail-layout">
 
-            <div class="service-detail-main">
+            <div class="service-detail-main dd-prose">
 
                 <div class="entry-content">
                     <?php the_content(); ?>

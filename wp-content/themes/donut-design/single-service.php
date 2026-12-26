@@ -25,21 +25,21 @@ while (have_posts()) :
                 ← <?php echo esc_html(donut_design_text('همه خدمات', 'All services')); ?>
             </a>
 
-            <span class="eyebrow">
+            <span class="dd-section-eyebrow">
                 <?php echo esc_html(donut_design_text('خدمت دونات', 'DONUT SERVICE')); ?>
             </span>
 
-            <h1><?php the_title(); ?></h1>
+            <h1 class="dd-display max-w-[16ch]"><?php the_title(); ?></h1>
 
             <?php
             $subtitle = get_post_meta(get_the_ID(), '_service_subtitle', true);
             if ($subtitle) :
             ?>
-                <p class="single-intro"><?php echo esc_html($subtitle); ?></p>
+                <p class="single-intro dd-copy mt-6 max-w-2xl"><?php echo esc_html($subtitle); ?></p>
             <?php endif; ?>
 
             <?php if (has_excerpt()) : ?>
-                <p><?php the_excerpt(); ?></p>
+                <p class="dd-copy mt-4 max-w-2xl"><?php the_excerpt(); ?></p>
             <?php endif; ?>
 
             <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
@@ -95,7 +95,7 @@ while (have_posts()) :
 
             <aside class="service-detail-aside">
 
-                <span class="eyebrow">
+                <span class="dd-section-eyebrow">
                     <?php echo esc_html(donut_design_text('مراحل همکاری', 'THE PROCESS')); ?>
                 </span>
 
@@ -124,7 +124,7 @@ while (have_posts()) :
             <div class="dd-container faq-layout">
 
                 <div>
-                    <span class="eyebrow">
+                    <span class="dd-section-eyebrow">
                         <?php echo esc_html(donut_design_text('سؤالات پرتکرار', 'COMMON QUESTIONS')); ?>
                     </span>
                     <h2>

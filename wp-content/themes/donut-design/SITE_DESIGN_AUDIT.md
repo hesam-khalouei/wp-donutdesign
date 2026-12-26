@@ -65,7 +65,7 @@ The single inline style attribute in `front-page.php` carries a per-card CSS cus
 
 ## Current validation status
 
-- Latest branch head at the time of this audit: `036e563c268fd8761b3c4651203fac64a1284dcb`.
+- Latest source-code revision: `036e563c268fd8761b3c4651203fac64a1284dcb` (subsequent commits in this pass only updated the audit/design-system documentation).
 - GitHub Actions push and pull-request runs completed successfully: Vite production build and PHP lint both passed (runs `51958876932` and `51958881408`).
 - Static checks passed: balanced CSS/JS braces; all 19 theme templates have explicit button types, no duplicate button types, no empty `href="#"` links and no inline `<style>` blocks. Dynamic headings without utility classes occur only inside `.dd-prose` content regions.
 - Rendered LocalWP visual verification remains outstanding. The connected browser was unavailable in this session, so no pixel-level or browser-visual verification is claimed.

@@ -540,3 +540,22 @@
   outline-offset: 4px;
   border-radius: var(--radius-control);
 }
+
+/* RTL rhythm: preserve readable line-height without changing component scale. */
+[dir='rtl'] .dd-copy,
+[dir='rtl'] .dd-prose,
+[dir='rtl'] .dd-accordion__content {
+  line-height: 1.9;
+}
+[dir='rtl'] .dd-button,
+[dir='rtl'] .dd-filter,
+[dir='rtl'] .dd-nav-link,
+[dir='rtl'] .dd-form-label,
+[dir='rtl'] .dd-footer-link,
+[dir='rtl'] .dd-section-eyebrow,
+[dir='rtl'] .dd-meta,
+[dir='rtl'] .dd-field,
+[dir='rtl'] .dd-accordion summary,
+[dir='rtl'] .dd-choice-card b {
+  line-height: 1.6;
+}

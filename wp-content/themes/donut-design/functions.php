@@ -12,6 +12,24 @@ function donut_design_setup() {
     register_nav_menus(['primary' => __('Primary Menu', 'donut-design'), 'footer' => __('Footer Menu', 'donut-design')]);
 }
 add_action('after_setup_theme', 'donut_design_setup');
+function donut_design_primary_nav_link_attributes($atts, $item, $args, $depth) {
+    if (($args->theme_location ?? '') !== 'primary') {
+        return $atts;
+    }
+
+    $classes = isset($atts['class'])
+        ? preg_split('/\\s+/', trim($atts['class']))
+        : [];
+
+    if (!in_array('dd-nav-link', $classes, true)) {
+        $classes[] = 'dd-nav-link';
+    }
+
+    $atts['class'] = implode(' ', array_filter($classes));
+    return $atts;
+}
+add_filter('nav_menu_link_attributes', 'donut_design_primary_nav_link_attributes', 10, 4);
+
 
 function donut_design_text($fa, $en) {
     $lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';

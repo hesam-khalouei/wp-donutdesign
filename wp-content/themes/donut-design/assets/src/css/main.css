@@ -929,27 +929,11 @@ html[dir='rtl'] .cta-panel h2 em {
   .header-cta {
     display: none;
   }
-  .hero-grid {
-    gap: 25px;
-  }
-  .hero-art {
-    min-height: 390px;
-  }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .footer-top {
     gap: 4vw;
-  }
-  .manifesto-grid {
-    gap: 5vw;
-  }
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 38px;
-  }
-  .values-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
   .project-grid[data-project-grid] {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -314,7 +314,7 @@
   --shadow: 0 24px 70px rgba(37, 29, 20, 0.09);
   /* Donut Design semantic tokens — light theme */
   --dd-canvas: var(--paper);
-  --dd-surface: var(--surface);
+  --dd-surface: var(--dd-surface);
   --dd-surface-raised: var(--surface-2);
   --dd-text: var(--ink);
   --dd-text-muted: var(--ink-soft);
@@ -507,7 +507,7 @@ button {
   font-style: normal;
   font-weight: 400;
   letter-spacing: -0.07em;
-  color: var(--orange);
+  color: var(--dd-accent);
 }
 html[dir='rtl'] .page-hero h1 em,
 html[dir='rtl'] .single-hero h1 em,
@@ -986,7 +986,7 @@ html[lang^='fa'] h3 {
   height: 40px;
   border-radius: 13px;
   font-size: 26px;
-  background: var(--orange);
+  background: var(--dd-accent);
   box-shadow: 0 6px 18px rgba(241, 98, 36, 0.2);
 }
 
@@ -1240,12 +1240,12 @@ html[lang^='fa'] h3 {
   padding: clamp(35px, 6vw, 76px);
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(241, 98, 36, 0.2);
-  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 20%, var(--dd-border));
+  border-radius: var(--radius-panel);
   background:
     radial-gradient(
       circle at 80% 45%,
-      rgba(241, 98, 36, 0.13),
+      color-mix(in srgb, var(--dd-accent) 13%, transparent),
       transparent 35%
     ),
     var(--surface);
@@ -1277,7 +1277,7 @@ html[lang^='fa'] h3 {
   content: '';
   position: absolute;
   inset: -4px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--dd-accent);
   border-radius: 50%;
   animation: footerPulse 2s ease-out infinite;
 }
@@ -1489,7 +1489,7 @@ html[lang^='fa'] h3 {
 }
 
 :root[data-theme='dark'] .footer-cta {
-  border-color: rgba(241, 98, 36, 0.23);
+  border-color: color-mix(in srgb, var(--dd-accent) 23%, var(--dd-border));
 }
 
 :root[data-theme='dark'] .footer-donut {

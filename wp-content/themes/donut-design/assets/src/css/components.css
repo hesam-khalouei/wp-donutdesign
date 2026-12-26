@@ -520,3 +520,25 @@
   background: color-mix(in srgb, #22965a 8%, var(--dd-surface));
   border-color: color-mix(in srgb, #22965a 34%, var(--dd-border));
 }
+
+/* Shared media and links inside cards. */
+.dd-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.dd-card-link:focus-visible {
+  outline: 2px solid var(--dd-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-control);
+}
+.dd-card-media {
+  @apply relative block w-full overflow-hidden;
+  background: var(--dd-surface-raised);
+}
+.dd-card-media img {
+  @apply block h-full w-full object-cover transition-transform duration-500 ease-standard;
+}
+.dd-card-link:hover .dd-card-media img,
+.dd-card--interactive:hover .dd-card-media img {
+  transform: scale(1.04);
+}

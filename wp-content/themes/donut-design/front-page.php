@@ -363,8 +363,8 @@ $services = new WP_Query(array_merge([
             <div class="v3-veil" aria-hidden="true"></div>
 
             <div class="v3-hero-copy">
-                <h1><?php echo esc_html($s['h1']); ?></h1>
-                <p><?php echo esc_html($s['sub']); ?></p>
+                <h1 class="dd-display"><?php echo esc_html($s['h1']); ?></h1>
+                <p class="text-body leading-relaxed"><?php echo esc_html($s['sub']); ?></p>
             </div>
             <div class="v3-hero-actions">
 
@@ -380,7 +380,7 @@ $services = new WP_Query(array_merge([
             </div>
 
 
-            <span class="v3-hint"><?php echo esc_html($s['hint']); ?></span>
+            <span class="v3-hint dd-meta tracking-widest"><?php echo esc_html($s['hint']); ?></span>
 
         </div>
 

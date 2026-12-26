@@ -440,3 +440,18 @@
 [dir='rtl'] .dd-prose :where(h2, h3, h4) {
   line-height: 1.4;
 }
+
+/* Footer navigation is a shared text-link variant without an underline. */
+.dd-footer-link {
+  @apply inline-flex min-h-10 items-center gap-2 text-sm font-medium transition-colors duration-200;
+  color: var(--dd-text-muted);
+  text-decoration: none;
+}
+.dd-footer-link:hover {
+  color: var(--dd-accent);
+}
+.dd-footer-link--accent {
+  @apply border-b pb-2 font-semibold;
+  color: var(--dd-accent);
+  border-color: var(--dd-accent);
+}

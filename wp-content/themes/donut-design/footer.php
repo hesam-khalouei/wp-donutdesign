@@ -88,7 +88,7 @@ $footer_project  = donut_design_page_url('start-a-project');
 <footer class="site-footer">
 
     <!-- Footer CTA -->
-    <div class="container">
+    <div class="dd-container">
         <section class="footer-cta">
             <div class="footer-cta-content">
                 <span class="footer-eyebrow">
@@ -112,9 +112,9 @@ $footer_project  = donut_design_page_url('start-a-project');
                     ?>
                 </p>
 
-                <a class="footer-cta-button" href="<?php echo esc_url($footer_project); ?>">
+                <a class="dd-button dd-button--primary gap-6" href="<?php echo esc_url($footer_project); ?>">
                     <span><?php echo esc_html(donut_design_text('درباره پروژه‌تان صحبت کنیم', 'Tell us about your project')); ?></span>
-                    <span aria-hidden="true">↗</span>
+                    <span class="text-xl font-normal" aria-hidden="true">↗</span>
                 </a>
             </div>
 

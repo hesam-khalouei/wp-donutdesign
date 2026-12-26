@@ -487,3 +487,41 @@
 .dd-choice-card b {
   @apply text-sm font-semibold leading-snug;
 }
+
+
+/* Primary navigation and language selection. */
+.dd-nav-link {
+  @apply relative inline-flex min-h-11 max-w-full items-center text-sm font-semibold transition-colors duration-200;
+  color: var(--dd-text-muted);
+  text-decoration: none;
+  white-space: normal;
+}
+.dd-nav-link::after {
+  content: '';
+  @apply absolute bottom-1 start-0 h-0.5 w-0 rounded-full bg-brand transition-[width] duration-300 ease-standard;
+}
+.dd-nav-link:hover,
+.dd-nav-link[aria-current='page'] { color: var(--dd-accent); }
+.dd-nav-link:hover::after,
+.dd-nav-link[aria-current='page']::after { width: 100%; }
+.dd-nav-link:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-4;
+  outline-color: var(--dd-focus);
+}
+.dd-language-switcher {
+  @apply flex items-center border-e pe-3;
+  border-color: var(--dd-border);
+}
+.dd-language-switcher ul { @apply m-0 flex list-none items-center gap-1 p-0; }
+.dd-language-switcher li a,
+.dd-language-switcher li span {
+  @apply inline-flex min-h-8 min-w-8 items-center justify-center rounded-lg px-1.5 text-xs font-bold uppercase transition-colors duration-200;
+  color: var(--dd-text-subtle);
+  text-decoration: none;
+}
+.dd-language-switcher li a:hover { color: var(--dd-accent); background: var(--dd-surface-raised); }
+.dd-language-switcher .current-lang a,
+.dd-language-switcher .current-lang span {
+  color: var(--dd-accent);
+  background: color-mix(in srgb, var(--dd-accent) 10%, var(--dd-surface));
+}

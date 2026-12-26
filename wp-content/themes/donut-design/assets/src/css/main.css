@@ -354,7 +354,7 @@
   --tracking-normal: 0;
   --container: 1240px;
   --radius: 22px;
-
+}
 
 :root[data-theme='system'] {
   color-scheme: light dark;

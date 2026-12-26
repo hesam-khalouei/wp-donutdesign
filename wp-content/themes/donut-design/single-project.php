@@ -78,7 +78,7 @@ while (have_posts()): the_post();
 
                                 <span class="service-icon" aria-hidden="true">✳</span>
 
-                                <h3><?php echo esc_html(get_the_title($service_id)); ?></h3>
+                                <h3 class="dd-heading-3"><?php echo esc_html(get_the_title($service_id)); ?></h3>
 
                                 <span class="card-arrow">↗</span>
 

@@ -30,6 +30,8 @@ Components consume these roles, not page palette variables:
 
 Light/dark mode changes token values, not component definitions. Selected states define foreground, background and border explicitly. A selected control must never depend on inherited text color.
 
+The immersive homepage may scope a distinct dark/light palette on `#v3`, but it must expose the same `--dd-*` semantic contract. Legacy aliases (`--bg`, `--ink`, `--card`, `--acc`, etc.) are reserved for existing artwork/animation code; new UI components must consume semantic tokens directly.
+
 ### Typography
 
 Font families:
@@ -75,6 +77,10 @@ Do not reintroduce .container or .section-pad. Use logical properties and Tailwi
 | Icon button | dd-icon-button | 44px square target, shared border, focus and hover |
 | Filters | dd-filter | 40px minimum height; explicit aria-pressed / aria-selected foreground and background |
 | Cards | dd-card, dd-card--interactive | Shared surface, border, radius and interaction; utilities control composition only |
+| Card media and links | dd-card-media, dd-card-link | Shared image crop/hover behavior and visible keyboard focus for nested card links |
+| Navigation | dd-nav-link, dd-language-switcher | Shared active/current state, hover, focus and compact language selection |
+| Feedback | dd-alert, dd-alert--error/success | Shared form status surface, border, spacing and semantic state |
+| Media controls | dd-media-trigger | Shared focus treatment for gallery/lightbox triggers |
 | Surfaces | dd-surface, dd-glass-card | Shared semantic surfaces; glass is reserved for layered visual composition |
 | Type | dd-display, dd-heading-1/2/3, dd-copy, dd-meta | Shared responsive type scale and RTL metrics |
 | Section headings | dd-section-heading, dd-section-eyebrow | Shared eyebrow, spacing and heading alignment |
@@ -90,6 +96,10 @@ Do not reintroduce .container or .section-pad. Use logical properties and Tailwi
 - Interactive elements provide hover, focus-visible, active, selected, disabled and loading states where applicable.
 - Hover never collapses text/background contrast.
 - Focus indicators are visible and not clipped by card or section overflow.
+- Card links use `dd-card-link`; image wrappers use `dd-card-media`; cards with nested links expose `:focus-within` feedback.
+- Mobile navigation synchronizes `aria-expanded` and its accessible label; Escape closes it and restores focus to the toggle.
+- Wizard steps expose group/label relationships, hide inactive steps from assistive technology, and move focus to the new step heading.
+- Lightboxes expose modal semantics, trap Tab focus, close on Escape/backdrop, and return focus to the triggering thumbnail.
 - Filters synchronize visual state with aria-pressed.
 - Radio choice cards expose a visible checked state and keyboard focus.
 - Accordions use native details/summary semantics.
@@ -110,7 +120,7 @@ Templates use shared primitives for containers, sections, headings, copy, button
 
 Page-specific CSS may remain for:
 
-- Home hero/particle artwork, stacked project-card choreography, 3D service treatment and Double Diamond scroll animation.
+- Home hero/particle artwork, stacked project-card choreography, 3D service treatment and Double Diamond scroll animation. Hero text and CTA actions remain in normal flow; project cards use content-driven height.
 - Footer particle donut and orbit geometry.
 - Project/service image geometry, galleries and bespoke detail composition.
 - Wizard step visibility/stepper behavior and other unique layout orchestration.

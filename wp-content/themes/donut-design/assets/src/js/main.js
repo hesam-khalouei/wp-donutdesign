@@ -116,7 +116,17 @@ function initProjectWizard() {
     if (event.target.closest('[data-wizard-prev]')) showStep(current - 1);
   });
   form.addEventListener('submit', (event) => {
-    const required = $$('[required]', steps[current]);
+    if (current === 0 && !form.querySelector('input[name="project_type"]:checked')) {
+      event.preventDefault();
+      form.querySelector('input[name="project_type"]')?.focus();
+      return;
+    }
+    if (current < steps.length - 1) {
+      event.preventDefault();
+      showStep(current + 1);
+      return;
+    }
+    const required = $('[required]', steps[current]);
     const invalid = required.find((field) => !field.checkValidity());
     if (invalid) {
       event.preventDefault();
@@ -131,13 +141,16 @@ function initLightbox() {
   overlay.className = 'lightbox';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Image preview');
+  const previewLabel = document.body.dataset.imagePreviewLabel || 'Image preview';
+  const closeLabel = document.body.dataset.lightboxCloseLabel || 'Close image preview';
+  overlay.setAttribute('aria-label', previewLabel);
   overlay.setAttribute('aria-hidden', 'true');
   overlay.setAttribute('tabindex', '-1');
-  overlay.innerHTML = '<button class="dd-icon-button lightbox-close" type="button" aria-label="Close image preview">×</button><img alt="">';
+  overlay.innerHTML = '<button class="dd-icon-button lightbox-close" type="button">×</button><img alt="">';
   document.body.append(overlay);
   const image = $('img', overlay);
   const closeButton = $('.lightbox-close', overlay);
+  closeButton.setAttribute('aria-label', closeLabel);
   let returnFocus = null;
   let previousOverflow = '';
   const close = () => {
@@ -155,7 +168,7 @@ function initLightbox() {
     previousOverflow = document.body.style.overflow;
     image.src = trigger.dataset.lightboxSrc;
     image.alt = trigger.dataset.lightboxAlt || trigger.querySelector('img')?.alt || 'Project image';
-    overlay.setAttribute('aria-label', image.alt ? 'Image preview: ' + image.alt : 'Image preview');
+    overlay.setAttribute('aria-label', image.alt ? previewLabel + ': ' + image.alt : previewLabel);
     overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';

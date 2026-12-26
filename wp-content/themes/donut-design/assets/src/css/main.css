@@ -338,14 +338,14 @@
   --weight-extrabold: 800;
 
   /* Typography Scale */
-  --text-display: clamp(54px, 7vw, 100px);
+  --text-display: clamp(3rem, 6.5vw, 6.25rem);
   --text-h1: clamp(48px, 7vw, 96px);
   --text-h2: clamp(32px, 4.2vw, 54px);
   --text-h3: 20px;
   --text-body: 16px;
   --text-description: 14px;
-  --text-small: 12px;
-  --text-caption: 10px;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
 
   /* Line Heights */
   --leading-tight: 1.1;

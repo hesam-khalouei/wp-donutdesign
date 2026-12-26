@@ -297,7 +297,8 @@ body.is-light #v3 {
   top: calc(110px + var(--i) * 18px);
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
-  height: min(72vh, 620px);
+  min-height: clamp(32rem, 72vh, 38.75rem);
+  height: auto;
   margin-bottom: 6vh;
   overflow: hidden;
   box-shadow: 0 -24px 60px -28px #000a;

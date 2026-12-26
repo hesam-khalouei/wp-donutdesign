@@ -19,7 +19,7 @@ while (have_posts()) :
 <main id="main-content" class="inner-page">
 
     <section class="page-hero section-pad service-single-hero">
-        <div class="container">
+        <div class="dd-container">
 
             <a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
                 ← <?php echo esc_html(donut_design_text('همه خدمات', 'All services')); ?>
@@ -42,7 +42,7 @@ while (have_posts()) :
                 <p><?php the_excerpt(); ?></p>
             <?php endif; ?>
 
-            <a class="button button-primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+            <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                 <?php echo esc_html(donut_design_text('برای این خدمت درخواست بدهید', 'Start a conversation')); ?> ↗
             </a>
 
@@ -51,7 +51,7 @@ while (have_posts()) :
 
     <?php if (has_post_thumbnail()) : ?>
         <section class="section-pad service-featured-media">
-            <div class="container">
+            <div class="dd-container">
                 <div class="service-featured-image">
                     <?php
                     the_post_thumbnail('large', [
@@ -136,12 +136,12 @@ while (have_posts()) :
                     <?php foreach ($faq_lines as $line) :
                         $parts = explode('|', $line, 2);
                     ?>
-                        <details class="faq-item">
+                        <details class="dd-accordion">
                             <summary>
                                 <?php echo esc_html(trim($parts[0])); ?>
-                                <span>+</span>
+                                
                             </summary>
-                            <p><?php echo esc_html(trim($parts[1] ?? '')); ?></p>
+                            <div class="dd-accordion__content"><p class="dd-copy"><?php echo esc_html(trim($parts[1] ?? '')); ?></p></div>
                         </details>
                     <?php endforeach; ?>
                 </div>
@@ -152,7 +152,7 @@ while (have_posts()) :
 
     <?php if ($related) : ?>
         <section class="section-pad">
-            <div class="container">
+            <div class="dd-container">
 
                 <div class="section-heading">
                     <h2>
@@ -166,7 +166,7 @@ while (have_posts()) :
                             continue;
                         }
                     ?>
-                        <article class="project-card">
+                        <article class="project-card dd-card dd-card--interactive">
                             <a class="project-image" href="<?php echo esc_url(get_permalink($project_id)); ?>">
                                <?php // Project thumbnail temporarily disabled for memory troubleshooting. ?>
                                 <span class="image-arrow">↗</span>

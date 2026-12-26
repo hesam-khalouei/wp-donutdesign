@@ -105,7 +105,7 @@ while (have_posts()) :
                     : '<p>' . esc_html(donut_design_text('شناخت، تعریف مسیر، طراحی و تحویل.', 'Discover, define, design and deliver.')) . '</p>';
                 ?>
 
-                <a class="text-link" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+                <a class="dd-text-link mt-6" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                     <?php echo esc_html(donut_design_text('درباره نیازتان صحبت کنیم', 'Tell us what you need')); ?> ↗
                 </a>
 

@@ -1036,21 +1036,6 @@ html[dir='rtl'] .single-hero h1 {
   gap: 20px;
   padding-top: 17px;
 }
-.project-card-meta h3,
-.project-card-meta h2 {
-  margin: 0;
-  font-size: 19px;
-  letter-spacing: -0.04em;
-}
-.project-card-meta p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-.project-year {
-  font: 700 11px var(--font-en);
-  color: var(--muted);
-}
 .empty-state {
   grid-column: 1/-1;
   padding: 75px 30px;

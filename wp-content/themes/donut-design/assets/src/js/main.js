@@ -132,25 +132,47 @@ function initLightbox() {
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-label', 'Image preview');
-  overlay.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close image preview">×</button><img alt="Project gallery image">';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.setAttribute('tabindex', '-1');
+  overlay.innerHTML = '<button class="dd-icon-button lightbox-close" type="button" aria-label="Close image preview">×</button><img alt="">';
   document.body.append(overlay);
   const image = $('img', overlay);
+  const closeButton = $('.lightbox-close', overlay);
+  let returnFocus = null;
+  let previousOverflow = '';
   const close = () => {
+    if (!overlay.classList.contains('is-open')) return;
     overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
     image.removeAttribute('src');
-    document.body.style.overflow = '';
+    image.alt = '';
+    document.body.style.overflow = previousOverflow;
+    returnFocus?.focus();
+    returnFocus = null;
   };
   triggers.forEach((trigger) => trigger.addEventListener('click', () => {
+    returnFocus = trigger;
+    previousOverflow = document.body.style.overflow;
     image.src = trigger.dataset.lightboxSrc;
+    image.alt = trigger.dataset.lightboxAlt || trigger.querySelector('img')?.alt || 'Project image';
+    overlay.setAttribute('aria-label', image.alt ? 'Image preview: ' + image.alt : 'Image preview');
+    overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    $('.lightbox-close', overlay).focus();
+    closeButton.focus();
   }));
-  $('.lightbox-close', overlay).addEventListener('click', close);
+  closeButton.addEventListener('click', close);
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && overlay.classList.contains('is-open')) close(); });
+  overlay.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && overlay.classList.contains('is-open')) close();
+  });
 }
-
 function initReveal() {
   const items = $$('.reveal');
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

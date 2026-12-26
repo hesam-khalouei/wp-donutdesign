@@ -27,7 +27,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                     <span><?php echo esc_html(donut_design_text('بیایید بسازیمش.', 'Let’s make it happen.')); ?></span>
                 </h2>
 
-                <p class="dd-copy">
+                <p class="dd-copy mb-7">
                     <?php
                     echo esc_html(
                         donut_design_text(

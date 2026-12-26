@@ -461,6 +461,9 @@
   opacity: 0;
   cursor: pointer;
 }
+.dd-choice-card input[type='radio']:focus-visible {
+  outline: none;
+}
 .dd-choice-card:has(input:checked) {
   color: var(--dd-text);
   background: color-mix(in srgb, var(--dd-accent) 10%, var(--dd-surface));

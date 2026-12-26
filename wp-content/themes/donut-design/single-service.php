@@ -168,13 +168,13 @@ while (have_posts()) :
                             continue;
                         }
                     ?>
-                        <article class="project-card dd-card dd-card--interactive">
+                        <article class="project-card dd-card overflow-hidden">
                             <a class="project-image dd-card-media dd-card-link aspect-[1.42] rounded-control" href="<?php echo esc_url(get_permalink($project_id)); ?>">
-                               <?php if (has_post_thumbnail($project_id)) : ?><?php echo get_the_post_thumbnail($project_id, 'medium_large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title($project_id))]); ?><?php endif; ?>
+                               <?php if (has_post_thumbnail($project_id)) : ?><?php echo get_the_post_thumbnail($project_id, 'medium_large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title($project_id))]); ?><?php else : ?><span class="image-placeholder"><b>d.</b></span><?php endif; ?>
                                 <span class="image-arrow">↗</span>
                             </a>
 
-                            <h3 class="dd-heading-3">
+                            <h3 class="dd-heading-3 m-0 p-6">
                                 <a class="dd-card-link" href="<?php echo esc_url(get_permalink($project_id)); ?>">
                                     <?php echo esc_html(get_the_title($project_id)); ?>
                                 </a>

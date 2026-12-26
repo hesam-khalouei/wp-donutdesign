@@ -154,7 +154,7 @@
                 </button>
 
                 <!-- Main CTA -->
-                <a class="dd-button dd-button--primary header-cta" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+                <a class="dd-button dd-button--primary dd-button--sm header-cta" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                     <span>
                         <?php echo esc_html(donut_design_text('شروع همکاری', 'Start a project')); ?>
                     </span>

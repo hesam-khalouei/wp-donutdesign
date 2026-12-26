@@ -872,15 +872,6 @@ html[dir='rtl'] .cta-panel h2 em {
   }
 }
 @media (max-width: 980px) {
-  .header-inner {
-    gap: 20px;
-  }
-  .primary-nav .nav-list {
-    gap: 17px;
-  }
-  .header-cta {
-    display: none;
-  }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -891,42 +882,7 @@ html[dir='rtl'] .cta-panel h2 em {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 720px) {
-  .header-inner {
-    height: 70px;
-    justify-content: space-between;
-  }
-  .js-ready .menu-toggle {
-    display: flex;
-  }
-  .primary-nav {
-    position: absolute;
-    top: 70px;
-    inset-inline: 0;
-    display: block;
-    padding: 20px 18px 26px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .js-ready .primary-nav {
-    display: none;
-  }
-  .js-ready .primary-nav.is-open {
-    display: block;
-  }
-  .nav-list {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .header-actions {
-    margin-inline-start: auto;
-  }
-  .header-cta,
-  .dd-language-switcher {
-    display: none;
-  }
-  /* ========================================
+/* ========================================
    TYPOGRAPHY — LANGUAGE SYSTEM
 ======================================== */
 
@@ -1131,16 +1087,14 @@ html[lang^='fa'] h3 {
 
 @media (max-width: 980px) {
   .header-inner {
-    gap: 18px;
+    gap: 12px;
     padding-inline: 19px;
   }
 
   .nav-list {
-    gap: 15px;
+    gap: 12px;
   }
-
-
-  }
+}
 
 @media (max-width: 720px) {
   .site-header {

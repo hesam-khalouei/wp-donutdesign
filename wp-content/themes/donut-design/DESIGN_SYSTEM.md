@@ -28,7 +28,7 @@ Components consume these roles, not page palette variables:
 - --dd-focus
 - --dd-elevation
 
-Light/dark mode changes token values, not component definitions. Selected states define foreground, background and border explicitly. A selected control must never depend on inherited text color.
+Light/dark mode changes token values, not component definitions. Selected states define foreground, background and border explicitly. A selected control must never depend on inherited text color. The validated theme preference is rendered on the root element before styles load; system mode follows `prefers-color-scheme`, and the theme toggle exposes its resolved state through `aria-pressed` and localized labels.
 
 The immersive homepage may scope a distinct dark/light palette on `#v3`, but it must expose the same `--dd-*` semantic contract. Legacy aliases (`--bg`, `--ink`, `--card`, `--acc`, etc.) are reserved for existing artwork/animation code; new UI components must consume semantic tokens directly.
 
@@ -109,6 +109,7 @@ Do not reintroduce .container or .section-pad. Use logical properties and Tailwi
 ## 5. Responsive and direction contract
 
 - Use the Tailwind breakpoint scale consistently; avoid new one-off breakpoints.
+- The header collapses to its mobile navigation before tablet widths can crowd the desktop links and primary CTA.
 - Use min-w-0, max-w-full, wrapping and logical spacing where content may expand.
 - Persian and Arabic use RTL; English uses LTR. Direction changes alignment and reading order, not component dimensions or hierarchy.
 - Test long translated headings, buttons, filters, card titles and form labels at narrow widths.

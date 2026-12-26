@@ -105,6 +105,12 @@
                     },
                 ]);
                 ?>
+                <div class="mobile-nav-cta">
+                    <a class="dd-button dd-button--primary w-full" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+                        <?php echo esc_html(donut_design_text('شروع همکاری', 'Start a project')); ?>
+                        <span class="text-xl font-normal" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </nav>
 
             <!-- Header actions -->

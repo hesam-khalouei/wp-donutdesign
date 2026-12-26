@@ -20,15 +20,15 @@
             </div>
         <?php endif; ?>
 
-        <span class="service-index">
+        <span class="service-index dd-meta">
             <?php echo esc_html(str_pad((string) get_the_ID(), 2, '0', STR_PAD_LEFT)); ?>
         </span>
 
         <span class="service-icon" aria-hidden="true">✳</span>
 
-        <h3><?php the_title(); ?></h3>
+        <h3 class="dd-heading-3"><?php the_title(); ?></h3>
 
-        <p>
+        <p class="dd-copy">
             <?php
             $description = get_post_meta(get_the_ID(), '_service_short_description', true);
 

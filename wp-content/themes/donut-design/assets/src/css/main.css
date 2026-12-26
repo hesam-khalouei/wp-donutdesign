@@ -650,51 +650,6 @@ button {
 .language-switcher .current-lang span {
   color: var(--orange);
 }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  min-height: 54px;
-  padding: 0 25px;
-  border: 1px solid transparent;
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-}
-.button:hover {
-  transform: translateY(-3px);
-}
-.button-primary {
-  background: var(--orange);
-  color: #fff;
-}
-.button-primary:hover {
-  background: var(--orange-dark);
-}
-.button-dark {
-  background: var(--ink);
-  color: var(--paper);
-}
-.button-dark:hover {
-  background: var(--orange);
-  color: #fff;
-}
-.button-ghost {
-  background: transparent;
-  border-color: var(--line);
-}
-.button-small {
-  min-height: 42px;
-  padding-inline: 19px;
-  font-size: 12px;
-}
 .menu-toggle {
   display: none;
 }
@@ -1319,10 +1274,6 @@ html[dir='rtl'] .single-hero h1 {
   margin: 0 0 28px;
   color: rgba(255, 255, 255, 0.83);
   font-size: 14px;
-}
-.cta-panel .button-dark {
-  background: #211e1b;
-  color: white;
 }
 .cta-orb {
   position: absolute;

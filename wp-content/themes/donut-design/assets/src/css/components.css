@@ -85,7 +85,6 @@
 }
 
 /* Filter / chip controls */
-#v3 .dd-filter,
 .dd-filter {
   @apply inline-flex min-h-10 max-w-full items-center justify-center gap-2 rounded-control border px-4 py-2 text-center text-sm font-semibold leading-snug whitespace-normal transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
   color: var(--dd-text);
@@ -94,14 +93,12 @@
   cursor: pointer;
 }
 
-#v3 .dd-filter:hover,
 .dd-filter:hover {
   color: var(--dd-accent);
   border-color: var(--dd-accent);
   background: var(--dd-surface-raised);
 }
 
-#v3 .dd-filter[aria-pressed='true'],
 .dd-filter[aria-pressed='true'],
 .dd-filter[aria-selected='true'] {
   color: var(--dd-selected-text, var(--dd-on-accent));
@@ -109,7 +106,6 @@
   border-color: var(--dd-selected-bg, var(--dd-accent));
 }
 
-#v3 .dd-filter[aria-pressed='true']:hover,
 .dd-filter[aria-pressed='true']:hover,
 .dd-filter[aria-selected='true']:hover {
   color: var(--dd-selected-text, var(--dd-on-accent));
@@ -139,6 +135,11 @@
 .dd-card--interactive:hover {
   border-color: color-mix(in srgb, var(--dd-accent) 55%, var(--dd-border));
   box-shadow: var(--dd-elevation);
+}
+
+.dd-card--interactive:focus-visible {
+  outline: 2px solid var(--dd-focus);
+  outline-offset: 4px;
 }
 
 .dd-badge {
@@ -172,18 +173,14 @@
     inset 0 1px 0 color-mix(in srgb, var(--dd-text) 12%, transparent);
 }
 
-.dd-display,
-#v3 .dd-display {
-  @apply text-display font-bold tracking-tight;
+.dd-display {
+  @apply text-display font-display font-bold tracking-tight;
   color: var(--dd-text);
-}
-
-#v3 .dd-display {
   line-height: var(--text-display--line-height, 1.05);
   letter-spacing: -0.055em;
 }
 
-#v3.is-rtl .dd-display {
+[dir='rtl'] .dd-display {
   line-height: 1.4;
   letter-spacing: 0;
 }
@@ -453,6 +450,11 @@
   @apply border-b pb-2 font-semibold;
   color: var(--dd-accent);
   border-color: var(--dd-accent);
+}
+
+.dd-footer-link:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-4;
+  outline-color: var(--dd-focus);
 }
 
 /* Shared label and selectable-choice components. */

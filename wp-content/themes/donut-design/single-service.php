@@ -168,7 +168,7 @@ while (have_posts()) :
                     ?>
                         <article class="project-card dd-card dd-card--interactive">
                             <a class="project-image" href="<?php echo esc_url(get_permalink($project_id)); ?>">
-                               <?php // Project thumbnail temporarily disabled for memory troubleshooting. ?>
+                               <?php if (has_post_thumbnail($project_id)) : ?><?php echo get_the_post_thumbnail($project_id, 'medium_large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title($project_id))]); ?><?php endif; ?>
                                 <span class="image-arrow">↗</span>
                             </a>
 

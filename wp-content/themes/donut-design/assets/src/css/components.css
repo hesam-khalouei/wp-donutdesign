@@ -194,6 +194,10 @@
   @apply mx-auto w-full max-w-content px-page-x;
 }
 
+.dd-container--wide {
+  @apply max-w-wide;
+}
+
 .dd-section {
   @apply border-t py-section-y;
   border-color: var(--dd-border);

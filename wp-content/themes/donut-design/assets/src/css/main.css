@@ -549,19 +549,19 @@ html[dir='rtl'] .cta-panel h2 em {
   place-items: center;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--surface-2), var(--surface));
-  color: var(--orange);
+  background: linear-gradient(135deg, var(--dd-surface-raised), var(--dd-surface));
+  color: var(--dd-accent);
 }
 .image-placeholder b {
-  font: 800 100px var(--font-en);
+  font: 800 clamp(44px, 8vw, 100px)/1 var(--font-display);
   letter-spacing: -0.12em;
 }
 .image-arrow {
   position: absolute;
   inset-inline-end: 17px;
   bottom: 17px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   background: var(--dd-surface);
@@ -574,13 +574,13 @@ html[dir='rtl'] .cta-panel h2 em {
     transform 0.2s;
 }
 .project-card:hover .image-arrow {
-  background: var(--orange);
-  color: white;
+  background: var(--dd-accent);
+  color: var(--dd-on-accent);
   transform: rotate(45deg);
 }
 .empty-icon {
   font-size: 34px;
-  color: var(--orange);
+  color: var(--dd-accent);
 }
 .service-grid {
   display: grid;

@@ -361,4 +361,8 @@
   .dd-button:hover {
     transform: none;
   }
+
+  .dd-icon-button:hover {
+    transform: none;
+  }
 }

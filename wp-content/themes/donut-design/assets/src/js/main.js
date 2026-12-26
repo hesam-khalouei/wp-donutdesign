@@ -62,7 +62,11 @@ function initProjectFilters() {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
     const filter = button.dataset.filter;
-    $$('[data-filter]', filters).forEach((item) => item.classList.toggle('is-active', item === button));
+    $('[data-filter]', filters).forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle('is-active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
     cards.forEach((card) => {
       const categories = (card.dataset.categories || '').split(' ').filter(Boolean);
       const visible = filter === 'all' || categories.includes(filter);

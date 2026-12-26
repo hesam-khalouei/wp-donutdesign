@@ -129,7 +129,7 @@ while (have_posts()) :
                     <span class="dd-section-eyebrow">
                         <?php echo esc_html(donut_design_text('سؤالات پرتکرار', 'COMMON QUESTIONS')); ?>
                     </span>
-                    <h2>
+                    <h2 class="dd-heading-2">
                         <?php echo esc_html(donut_design_text('سؤالی دارید؟', 'Questions?')); ?>
                     </h2>
                 </div>
@@ -157,7 +157,7 @@ while (have_posts()) :
             <div class="dd-container">
 
                 <div class="section-heading">
-                    <h2>
+                    <h2 class="dd-heading-2">
                         <?php echo esc_html(donut_design_text('پروژه‌های مرتبط', 'Related projects')); ?>
                     </h2>
                 </div>
@@ -174,7 +174,7 @@ while (have_posts()) :
                                 <span class="image-arrow">↗</span>
                             </a>
 
-                            <h3>
+                            <h3 class="dd-heading-3">
                                 <a href="<?php echo esc_url(get_permalink($project_id)); ?>">
                                     <?php echo esc_html(get_the_title($project_id)); ?>
                                 </a>

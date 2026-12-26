@@ -3511,43 +3511,6 @@ html[dir='rtl'] .footer-cta h2 {
   line-height: 2;
 }
 
-.footer-cta-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 54px;
-  padding: 0 22px;
-  border-radius: 13px;
-  background: var(--orange);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 750;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.footer-cta-button:hover {
-  background: var(--orange-dark);
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(241, 98, 36, 0.2);
-}
-
-.footer-cta-button span:last-child {
-  font: 20px var(--font-en);
-  transition: transform 0.25s ease;
-}
-
-.footer-cta-button:hover span:last-child {
-  transform: translate(3px, -3px);
-}
-
-html[dir='rtl'] .footer-cta-button:hover span:last-child {
-  transform: translate(-3px, -3px);
-}
-
 /* Footer artwork */
 
 .footer-cta-art {

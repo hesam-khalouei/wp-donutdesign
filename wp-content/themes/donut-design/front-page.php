@@ -366,7 +366,7 @@ $services = new WP_Query(array_merge([
                 <h1 class="dd-display"><?php echo esc_html($s['h1']); ?></h1>
                 <p class="text-body leading-relaxed"><?php echo esc_html($s['sub']); ?></p>
             </div>
-            <div class="v3-hero-actions">
+            <div class="v3-hero-actions flex flex-wrap items-center justify-center gap-2.5 px-4 md:gap-3.5 md:px-5">
 
                 <a class="v3-btn dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>">
                     <?php echo esc_html($s['cta']); ?>
@@ -476,7 +476,7 @@ $services = new WP_Query(array_merge([
 
                             </div>
 
-                            <div class="txt p-6 md:p-10">
+                            <div class="txt p-6 md:p-10 flex flex-col justify-between">
 
                                 <div>
 
@@ -492,7 +492,7 @@ $services = new WP_Query(array_merge([
 
                                 </div>
 
-                                <span class="v3-ghost v3-card-link dd-button dd-button--secondary">
+                                <span class="v3-ghost v3-card-link dd-button dd-button--secondary self-start">
                                     <?php echo esc_html($s['open']); ?>
                                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '↗'; ?></span>
                                 </span>
@@ -559,12 +559,12 @@ $services = new WP_Query(array_merge([
                         );
                         ?>
 
-                        <a class="v3-sc dd-card dd-card--interactive" data-p data-tilt href="<?php the_permalink(); ?>">
+                        <a class="v3-sc dd-card dd-card--interactive min-h-[18.75rem] p-8 flex flex-col justify-between gap-6" data-p data-tilt href="<?php the_permalink(); ?>">
 
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3 class="dd-heading-3"><?php echo esc_html($service_title); ?></h3>
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($service_title); ?></h3>
                                 <p class="v3-sc-description mt-3">
                                     <?php echo esc_html($service_description); ?>
                                 </p>
@@ -584,12 +584,12 @@ $services = new WP_Query(array_merge([
 
                     <?php foreach ($s['svc'] as $sv) : ?>
 
-                        <article class="v3-sc dd-card" data-p data-tilt>
+                        <article class="v3-sc dd-card min-h-[18.75rem] p-8 flex flex-col justify-between gap-6" data-p data-tilt>
 
                             <span class="ico" aria-hidden="true"></span>
 
                             <div>
-                                <h3 class="dd-heading-3"><?php echo esc_html($sv[0]); ?></h3>
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($sv[0]); ?></h3>
                                 <p class="v3-sc-description mt-3"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
@@ -661,7 +661,7 @@ $services = new WP_Query(array_merge([
 
                 <div class="v3-process-bottom">
 
-                    <div class="v3-process-progress dd-meta tracking-widest">
+                    <div class="v3-process-progress dd-meta tracking-widest flex w-full items-center gap-2.5 mb-3 md:gap-4.5 md:mb-4.5">
 
                         <span class="current text-brand font-extrabold" id="v3-process-current">01</span>
 
@@ -679,11 +679,11 @@ $services = new WP_Query(array_merge([
 
                             <article class="v3-process-card dd-glass-card p-3 md:p-5" data-process-card>
 
-                                <span class="number dd-meta dd-meta--brand tracking-widest">
+                                <span class="number dd-meta dd-meta--brand tracking-widest flex items-center gap-1.5 mb-2 md:gap-2.25 md:mb-3.5">
                                     <?php echo esc_html($card['number']); ?>
                                 </span>
 
-                                <h3 class="dd-heading-3"><?php echo esc_html($card['title']); ?></h3>
+                                <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($card['title']); ?></h3>
 
                                 <p class="text-small leading-relaxed text-content-muted"><?php echo esc_html($card['text']); ?></p>
 
@@ -743,7 +743,7 @@ $services = new WP_Query(array_merge([
 
                     <article class="v3-plan dd-card p-6 md:p-9" data-r>
 
-                        <h3 class="dd-heading-3"><?php echo esc_html($p[0]); ?></h3>
+                        <h3 class="dd-heading-3 mb-1.5 md:mb-2.5"><?php echo esc_html($p[0]); ?></h3>
 
                         <p class="v3-plan-description mt-2.5"><?php echo esc_html($p[1]); ?></p>
 

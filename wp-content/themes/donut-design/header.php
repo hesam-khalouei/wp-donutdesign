@@ -1,6 +1,15 @@
 
+<?php
+$donut_theme = isset($_COOKIE['donut_theme'])
+    ? sanitize_key(wp_unslash($_COOKIE['donut_theme']))
+    : 'system';
+
+if (!in_array($donut_theme, ['light', 'dark'], true)) {
+    $donut_theme = 'system';
+}
+?>
 <!doctype html>
-<html <?php language_attributes(); ?> data-theme="system">
+<html <?php language_attributes(); ?> data-theme="<?php echo esc_attr($donut_theme); ?>">
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">

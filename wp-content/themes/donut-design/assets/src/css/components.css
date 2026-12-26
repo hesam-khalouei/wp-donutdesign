@@ -218,50 +218,35 @@
   background: var(--dd-accent);
 }
 
-.dd-heading-1,
-#v3 .dd-heading-1 {
-  @apply text-heading-1 font-bold tracking-tight;
+.dd-heading-1 {
+  @apply text-heading-1 font-display font-bold tracking-tight;
   color: var(--dd-text);
-}
-
-#v3 .dd-heading-1 {
   line-height: var(--text-heading-1--line-height, 1.12);
   letter-spacing: -0.035em;
 }
-
-#v3.is-rtl .dd-heading-1 {
+[dir='rtl'] .dd-heading-1 {
   line-height: 1.35;
   letter-spacing: 0;
 }
 
-.dd-heading-2,
-#v3 .dd-heading-2 {
-  @apply text-heading-2 font-bold tracking-tight;
+.dd-heading-2 {
+  @apply text-heading-2 font-display font-bold tracking-tight;
   color: var(--dd-text);
-}
-
-#v3 .dd-heading-2 {
   line-height: var(--text-heading-2--line-height, 1.18);
   letter-spacing: -0.025em;
 }
-
-#v3.is-rtl .dd-heading-2 {
+[dir='rtl'] .dd-heading-2 {
   line-height: 1.35;
   letter-spacing: 0;
 }
 
-.dd-heading-3,
-#v3 .dd-heading-3 {
-  @apply text-heading-3 font-semibold;
+.dd-heading-3 {
+  @apply text-heading-3 font-display font-semibold tracking-tight;
   color: var(--dd-text);
-}
-
-#v3 .dd-heading-3 {
   line-height: var(--text-heading-3--line-height, 1.3);
   letter-spacing: -0.015em;
 }
-
-#v3.is-rtl .dd-heading-3 {
+[dir='rtl'] .dd-heading-3 {
   line-height: 1.4;
   letter-spacing: 0;
 }

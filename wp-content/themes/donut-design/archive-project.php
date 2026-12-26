@@ -5,11 +5,11 @@
 
     <section class="page-hero py-section-y">
         <div class="dd-container">
-            <span class="eyebrow">
+            <span class="dd-section-eyebrow">
                 <?php echo esc_html(donut_design_text('نمونه‌کارها', 'SELECTED WORK')); ?>
             </span>
 
-            <h1>
+            <h1 class="dd-display max-w-[16ch]">
                 <?php echo wp_kses_post(donut_design_text('ایده‌هایی که<br>به تجربه تبدیل شدند.', 'Ideas turned<br>into experiences.')); ?>
             </h1>
 
@@ -19,7 +19,7 @@
         </div>
     </section>
 
-    <section class="py-section-y listing-section">
+    <section class="py-section-y ">
         <div class="dd-container">
 
             <div class="filter-bar" data-project-filters>

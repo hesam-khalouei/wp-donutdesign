@@ -26,8 +26,6 @@
   --dd-elevation: 0 24px 70px color-mix(in srgb, var(--dd-canvas) 70%, #000);
   --dd-selected-bg: var(--dd-text);
   --dd-selected-text: var(--dd-canvas);
-  --dd-selected-bg: var(--dd-text);
-  --dd-selected-text: var(--dd-canvas);
 
   background: var(--dd-canvas);
   color: var(--dd-text);
@@ -411,10 +409,6 @@ body.is-light #v3 {
   bottom: clamp(58px, 9vh, 94px);
 }
 
-.v3-process-progress {
-
-}
-
 .v3-process-progress-line {
   height: 2px;
   flex: 1;
@@ -607,9 +601,6 @@ body.is-light #v3 {
     min-height: 116px;
   }
 
-  .v3-process-card .number {
-  }
-
   }
 
 /* =========================================================
@@ -745,9 +736,6 @@ body.is-light #v3 {
     min-height: 800px;
   }
 
-  #v3 .v3-process-inner {
-  }
-
   #v3 .v3-process-visual {
     width: 100%;
     height: clamp(210px, 31vh, 290px);
@@ -758,9 +746,6 @@ body.is-light #v3 {
 @media (max-width: 600px) {
   #v3 .v3-process-sticky {
     min-height: 820px;
-  }
-
-  #v3 .v3-process-inner {
   }
 
   #v3 .v3-process-copy > p {

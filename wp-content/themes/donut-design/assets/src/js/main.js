@@ -10,7 +10,12 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = resolved;
   const toggle = $('[data-theme-toggle]');
-  if (toggle) toggle.setAttribute('aria-label', resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  if (toggle) {
+    const switchToLight = document.body.dataset.themeSwitchLightLabel || 'Switch to light theme';
+    const switchToDark = document.body.dataset.themeSwitchDarkLabel || 'Switch to dark theme';
+    toggle.setAttribute('aria-label', resolved === 'dark' ? switchToLight : switchToDark);
+    toggle.setAttribute('aria-pressed', String(resolved === 'dark'));
+  }
 }
 
 function initTheme() {

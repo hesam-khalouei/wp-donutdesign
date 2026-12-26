@@ -733,7 +733,7 @@ export function initHomeParticleEngine(root, getIsDark) {
             if (processPhase) {
 
                 const targetX = W * (
-                    mobile ? .5 : .73
+                    0.5
                 );
 
                 const targetY = H * (

@@ -41,7 +41,7 @@ Measured from the current branch source during this pass:
 |---|---:|---:|---:|---:|
 | `assets/src/css/main.css` | 1,633 | 7 | 0 | 0 |
 | `assets/src/css/pages/home/home.css` | 745 | 7 | 0 | 0 |
-| `assets/src/css/components.css` | 562 | 1 | 0 | 0 |
+| `assets/src/css/components.css` | 565 | 1 | 0 | 0 |
 | `footer.php` | 523 | 0 | 0 | 0 |
 | `page-about.php` | 190 | 0 | 0 | 0 |
 | `page-insights.php` | 98 | 0 | 0 | 0 |
@@ -52,10 +52,8 @@ The single inline style attribute in `front-page.php` carries a per-card CSS cus
 ## Remaining work before completion
 
 ### P0 — Engineering validation
-- Run the Vite production build against the latest branch head.
-- Run PHP lint for every theme PHP file.
-- Review GitHub Actions results for the latest source commit, not an earlier commit.
-- Run a final static scan for malformed CSS selectors, unused legacy classes, missing button types, unclassed headings outside prose, inline style blocks and duplicate component definitions.
+- Keep the Vite production build and PHP lint green after every source change.
+- Continue the final static scan for unused legacy classes and duplicate component definitions.
 
 ### P0 — Rendered validation
 - Verify the current audit branch is copied and built in the isolated LocalWP preview; the active preview currently reflects an earlier copy.
@@ -67,10 +65,11 @@ The single inline style attribute in `front-page.php` carries a per-card CSS cus
 
 ## Current validation status
 
-- A prior CI run passed Vite build and PHP lint, but it predates the latest component, theme, navigation and wizard changes.
-- CI must be checked again for the latest branch head before this pass can be called engineering-validated.
-- Rendered LocalWP visual verification remains outstanding. No claim of pixel-level or browser-visual verification is made.
-- PR remains draft/open and must not be merged until engineering and rendered validation both pass.
+- Latest branch head at the time of this audit: `036e563c268fd8761b3c4651203fac64a1284dcb`.
+- GitHub Actions push and pull-request runs completed successfully: Vite production build and PHP lint both passed (runs `51958876932` and `51958881408`).
+- Static checks passed: balanced CSS/JS braces; all 19 theme templates have explicit button types, no duplicate button types, no empty `href="#"` links and no inline `<style>` blocks. Dynamic headings without utility classes occur only inside `.dd-prose` content regions.
+- Rendered LocalWP visual verification remains outstanding. The connected browser was unavailable in this session, so no pixel-level or browser-visual verification is claimed.
+- PR remains draft/open and must not be merged until rendered validation also passes.
 
 ## Acceptance criteria
 

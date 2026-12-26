@@ -21,7 +21,7 @@ while (have_posts()) :
     <section class="page-hero py-section-y service-single-hero">
         <div class="dd-container">
 
-            <a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
+            <a class="dd-text-link mb-8" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">
                 ← <?php echo esc_html(donut_design_text('همه خدمات', 'All services')); ?>
             </a>
 

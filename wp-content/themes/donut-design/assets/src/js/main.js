@@ -32,25 +32,29 @@ function initTheme() {
 }
 
 function initNavigation() {
-  $$('.language-switcher a').forEach((link) => link.addEventListener('click', () => {
+  $('.dd-language-switcher a').forEach((link) => link.addEventListener('click', () => {
     document.cookie = 'donut_lang_choice=manual; path=/; max-age=31536000; SameSite=Lax';
   }));
   const toggle = $('[data-menu-toggle]');
   const nav = $('[data-navigation]');
   if (!toggle || !nav) return;
-  const close = () => {
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
+  const setOpen = (open, restoreFocus = false) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel : toggle.dataset.openLabel);
+    if (!open && restoreFocus) toggle.focus();
   };
   toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('is-open', open);
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
-  $$('a', nav).forEach((link) => link.addEventListener('click', close));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+  $('a', nav).forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false, true);
+    }
+  });
   document.addEventListener('click', (event) => {
-    if (!nav.contains(event.target) && !toggle.contains(event.target)) close();
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
   });
 }
 

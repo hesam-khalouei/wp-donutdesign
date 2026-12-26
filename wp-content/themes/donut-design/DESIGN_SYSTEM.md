@@ -89,7 +89,7 @@ The homepage consumes the same semantic color roles as the shared component libr
 - Typography: `dd-display`, `dd-heading-1`, `dd-heading-2`, `dd-heading-3`, `dd-meta`.
 - Controls: `dd-button`, `dd-filter`, `dd-badge`, `dd-badge--brand`.
 - Surfaces: `dd-card`, `dd-card--interactive`, `dd-surface`, `dd-glass-card`.
-- Content: `dd-container`, `dd-section`, `dd-section-heading`, `dd-section-eyebrow`, `dd-accordion`.
+- Content: `dd-container`, `dd-container--wide`, `dd-section`, `dd-section-heading`, `dd-section-eyebrow`, `dd-accordion`.
 
 Use Tailwind utilities in template markup for composition, spacing, responsive grids and alignment. Keep page CSS only for unique visual composition (hero/particle artwork, stacked project-card choreography, 3D service treatment and the scroll-driven Double Diamond animation). A page-specific selector must not redefine a shared component's typography, surface, dimensions, spacing or interaction states.
 

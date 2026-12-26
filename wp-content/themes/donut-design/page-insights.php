@@ -200,7 +200,7 @@ $contact = $contact ?: home_url('/contact/');
     <section class="v3-sec v3-end">
         <div class="v3-w">
             <h2 class="v3-h2"><?php echo esc_html(donut_design_text('چیزی برای ساختن دارید؟', 'Have something to build?')); ?></h2>
-            <a class="v3-btn in-btn" href="<?php echo esc_url($contact); ?>"><?php echo esc_html(donut_design_text('رزرو تماس', 'Book a call')); ?></a>
+            <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact); ?>"><?php echo esc_html(donut_design_text('رزرو تماس', 'Book a call')); ?></a>
         </div>
     </section>
 </main>

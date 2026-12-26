@@ -438,8 +438,8 @@ button {
   color: inherit;
 }
 ::selection {
-  background: var(--orange);
-  color: white;
+  background: var(--dd-accent);
+  color: var(--dd-on-accent);
 }
 :focus-visible {
   outline: 2px solid var(--orange);
@@ -564,8 +564,8 @@ html[dir='rtl'] .cta-panel h2 em {
   height: 42px;
   display: grid;
   place-items: center;
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--dd-surface);
+  color: var(--dd-text);
   border-radius: 50%;
   font-size: 18px;
   transition:
@@ -611,19 +611,15 @@ html[dir='rtl'] .cta-panel h2 em {
   --dd-text-muted: rgba(255, 255, 255, 0.83);
   position: relative;
   overflow: hidden;
-  padding: 85px 9%;
-  background: var(--orange);
-  color: #fff;
-  border-radius: 5px;
+  background: var(--dd-accent);
+  color: var(--dd-text);
 }
 .cta-panel h2 {
   position: relative;
   z-index: 1;
-  margin: 24px 0 14px;
 }
 .cta-panel h2 em {
-  color: #2a211c;
-}
+  color: var(--dd-on-accent);
 .project-facts {
   display: flex;
   gap: 65px;

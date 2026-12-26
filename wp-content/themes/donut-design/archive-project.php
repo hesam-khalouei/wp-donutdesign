@@ -37,9 +37,10 @@
                     foreach ($terms as $term) :
                 ?>
                     <button
-                        class="dd-filter" aria-pressed="false"
-                        data-filter="<?php echo esc_attr($term->slug); ?>"
                         type="button"
+                        class="dd-filter"
+                        aria-pressed="false"
+                        data-filter="<?php echo esc_attr($term->slug); ?>"
                     >
                         <?php echo esc_html($term->name); ?>
                     </button>

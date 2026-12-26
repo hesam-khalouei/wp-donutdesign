@@ -134,6 +134,7 @@
                     class="dd-icon-button theme-toggle"
                     type="button"
                     data-theme-toggle
+                    aria-pressed="false"
                     aria-label="<?php echo esc_attr(donut_design_text('تغییر پوسته', 'Toggle theme')); ?>"
                 >
                     <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">

@@ -9,7 +9,6 @@
   border-color: transparent;
   cursor: pointer;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .dd-button:hover {
@@ -88,7 +87,7 @@
 /* Filter / chip controls */
 #v3 .dd-filter,
 .dd-filter {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-control border px-4 py-2 text-sm font-semibold leading-none transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply inline-flex min-h-10 max-w-full items-center justify-center gap-2 rounded-control border px-4 py-2 text-center text-sm font-semibold leading-snug whitespace-normal transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
   color: var(--dd-text);
   background: transparent;
   border-color: var(--dd-border);

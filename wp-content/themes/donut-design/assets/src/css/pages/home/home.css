@@ -296,10 +296,7 @@ body.is-light #v3 {
   grid-template-columns: 1.25fr 0.75fr;
   height: min(72vh, 620px);
   margin-bottom: 6vh;
-  border-radius: var(--radius-card);
   overflow: hidden;
-  background: var(--dd-surface);
-  border: 1px solid var(--dd-border);
   box-shadow: 0 -24px 60px -28px #000a;
   opacity: calc(0.35 + var(--p, 1) * 0.65);
   transform: translateY(calc((1 - var(--p, 1)) * 80px))

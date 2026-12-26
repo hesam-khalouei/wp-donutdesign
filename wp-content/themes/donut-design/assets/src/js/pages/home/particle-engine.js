@@ -732,8 +732,13 @@ export function initHomeParticleEngine(root, getIsDark) {
 
             if (processPhase) {
 
+                // Keep the mobile composition exactly centered.
+                // On desktop, move the particle artwork away from
+                // the heading according to the page's text direction.
+                const isRTL = getComputedStyle(root).direction === 'rtl';
+
                 const targetX = W * (
-                    0.5
+                    mobile ? 0.5 : (isRTL ? 0.28 : 0.72)
                 );
 
                 const targetY = H * (

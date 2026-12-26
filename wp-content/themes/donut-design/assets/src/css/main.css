@@ -1412,53 +1412,6 @@ html[dir='rtl'] .about-statement h2 em {
 .search-form label {
   flex: 1;
 }
-.search-form input {
-  width: 100%;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-.contact-form label,
-.brief-form label {
-  display: grid;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 650;
-}
-.contact-form input,
-.contact-form textarea,
-.contact-form select,
-.brief-form input:not([type='radio']),
-.brief-form textarea,
-.brief-form select {
-  width: 100%;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--surface);
-  color: var(--ink);
-  outline: none;
-}
-.contact-form textarea,
-.brief-form textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-.contact-form input:focus,
-.contact-form textarea:focus,
-.contact-form select:focus,
-.brief-form input:focus,
-.brief-form textarea:focus,
-.brief-form select:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(241, 98, 36, 0.1);
-}
-.contact-form .button {
-  justify-self: start;
-}
 .form-error {
   padding: 17px 20px;
   margin-bottom: 20px;
@@ -1514,11 +1467,6 @@ html[dir='rtl'] .about-statement h2 em {
 .brief-steps .is-current {
   color: var(--orange);
 }
-.brief-form-wrap {
-  padding: 38px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
 .wizard-step {
   display: block;
 }
@@ -1534,58 +1482,13 @@ html[dir='rtl'] .about-statement h2 em {
   color: var(--orange);
   letter-spacing: 0.1em;
 }
-.wizard-step h2 {
-  margin: 12px 0 5px;
-  font-size: 27px;
-  letter-spacing: -0.05em;
-}
-.wizard-step > p {
-  margin: 0 0 25px;
-  color: var(--muted);
-  font-size: 12px;
-}
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-.choice-card {
-  position: relative;
-  min-height: 125px;
-  padding: 17px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background 0.2s;
-}
-.choice-card input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-}
-.choice-card:has(input:checked) {
-  border-color: var(--orange);
-  background: rgba(241, 98, 36, 0.08);
-}
-.choice-icon {
-  display: block;
-  margin-bottom: 13px;
-  color: var(--orange);
-  font-size: 21px;
-}
-.choice-card b {
-  font-size: 11px;
-}
-.wizard-step label {
-  margin-bottom: 17px;
-}
-.wizard-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
+.wizard-step .dd-form-label {
+  margin-bottom: 1rem;
 }
 .hp-field {
   position: absolute !important;
@@ -1955,18 +1858,8 @@ html[dir='rtl'] .about-statement h2 {
   .contact-email {
     font-size: 26px;
   }
-  .brief-form-wrap {
-    padding: 23px 17px;
-  }
   .choice-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .choice-card {
-    min-height: 112px;
-    padding: 13px;
-  }
-  .wizard-step h2 {
-    font-size: 22px;
   }
   .article-grid {
     grid-template-columns: 1fr;
@@ -1996,9 +1889,6 @@ html[dir='rtl'] .about-statement h2 {
   }
   .choice-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .choice-card b {
-    font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

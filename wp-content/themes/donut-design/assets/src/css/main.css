@@ -3229,61 +3229,78 @@ html[dir='rtl'] .footer-cta h2 {
   line-height: 2;
 }
 
-/* Footer artwork */
-
+/* Footer artwork geometry */
 .footer-cta-art {
   position: relative;
-  min-height: 290px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  gap: 0;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.footer-donut-canvas {
+.footer-donut-row {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: 390px;
+  flex: 0 0 auto;
+  margin: 0 auto;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.footer-donut-row .footer-donut-canvas {
   position: absolute;
   inset: 0;
   z-index: 2;
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
+  transform: none;
   pointer-events: none;
 }
 
-.footer-donut {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: clamp(160px, 20vw, 245px);
-  aspect-ratio: 1;
-  border-radius: 42% 58% 57% 43% / 47% 40% 60% 53%;
-  background: linear-gradient(145deg, #ff8958, #e94e17);
-  box-shadow:
-    0 30px 70px rgba(241, 98, 36, 0.24),
-    inset -15px -18px 30px rgba(140, 40, 10, 0.15),
-    inset 12px 12px 25px rgba(255, 255, 255, 0.2);
-  animation: footerDonutFloat 8s ease-in-out infinite alternate;
-}
-
-.footer-orbit {
+.footer-donut-row .footer-orbit {
+  position: absolute;
   z-index: 1;
   pointer-events: none;
 }
 
-.footer-orbit-one {
-  transform: rotate(-28deg);
-}
-
-.footer-orbit-two {
-  width: 65%;
-  height: 105%;
-  transform: rotate(35deg);
-  border-color: rgba(241, 98, 36, 0.25);
-}
-
-.footer-art-label {
-  z-index: 3;
+.footer-cta-art .footer-art-label {
+  position: relative;
+  inset: auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 72px;
+  height: auto;
+  margin: 18px 0 0;
+  padding: 0 12px;
+  transform: none;
+  text-align: center;
+  white-space: normal;
   pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .footer-donut-row {
+    height: 280px;
+  }
+
+  .footer-cta-art .footer-art-label {
+    min-height: 62px;
+    margin-top: 14px;
+  }
 }
 
 /* -------------------------
@@ -3640,211 +3657,4 @@ html[dir='rtl'] .footer-signature {
     transition-duration: 0.01ms !important;
   }
 }
-/* =========================================================
-   FOOTER — HERO-STYLE PARTICLE DONUT
-========================================================= */
-
-.footer-cta-art {
-  position: relative;
-  min-height: 290px;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.footer-donut-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.footer-cta-art .footer-orbit {
-  z-index: 1;
-  pointer-events: none;
-}
-
-.footer-cta-art .footer-art-label {
-  position: relative;
-  z-index: 3;
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .footer-cta-art {
-    min-height: 235px;
-    margin-top: 5px;
-  }
-
-  .footer-donut-canvas {
-    width: 100%;
-    height: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-cta-art .footer-orbit {
-    animation: none !important;
-  }
-}
-
-/* =========================================================
-   FOOTER DONUT — POSITION & LABEL
-========================================================= */
-
-.footer-cta-art {
-  position: relative;
-  min-height: 440px;
-  overflow: visible;
-  isolation: isolate;
-}
-
-.footer-donut-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  transform: none !important;
-}
-
-/* Put the label below the donut */
-.footer-cta-art .footer-art-label {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 22px;
-  top: auto;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.footer-cta-art .footer-orbit {
-  z-index: 1;
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .footer-cta-art {
-    min-height: 380px;
-  }
-
-  .footer-cta-art .footer-donut-canvas {
-    transform: translateY(-30px);
-  }
-
-  .footer-cta-art .footer-art-label {
-    bottom: 16px;
-  }
-}
-
-/* =========================================================
-   DONUT DESIGN — FOOTER CTA ART
-   Donut positioning + label placement
-   ========================================================= */
-
-.footer-cta-art {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 340px;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-/* Orbit rings */
-.footer-cta-art .footer-orbit {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Donut canvas */
-.footer-cta-art .footer-donut-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: translateY(-42px);
-  pointer-events: none;
-}
-
-/* Label below the donut */
-.footer-cta-art .footer-art-label {
-  position: absolute;
-  z-index: 4;
-  top: calc(50% + 125px);
-  left: 50%;
-  transform: translateX(-50%);
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin: 0;
-  white-space: nowrap;
-  text-align: center;
-  pointer-events: none;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .footer-cta-art {
-    min-height: 320px;
-  }
-
-  .footer-cta-art .footer-donut-canvas {
-    transform: translateY(-36px);
-  }
-
-  .footer-cta-art .footer-art-label {
-    top: calc(50% + 115px);
-  }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-  .footer-cta-art {
-    min-height: 290px;
-    margin-top: 5px;
-  }
-
-  .footer-cta-art .footer-donut-canvas {
-    transform: translateY(-30px);
-  }
-
-  .footer-cta-art .footer-art-label {
-    top: calc(50% + 105px);
-    font-size: 10px;
-  }
-}
-
-/* Small mobile */
-@media (max-width: 380px) {
-  .footer-cta-art {
-    min-height: 270px;
-  }
-
-  .footer-cta-art .footer-donut-canvas {
-    transform: translateY(-25px);
-  }
-
-  .footer-cta-art .footer-art-label {
-    top: calc(50% + 95px);
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .footer-cta-art .footer-donut-canvas {
-    transition: none;
-  }
-}
+/* Footer artwork uses one canonical layout contract above. */

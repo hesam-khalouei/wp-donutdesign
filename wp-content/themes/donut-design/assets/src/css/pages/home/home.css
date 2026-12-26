@@ -419,16 +419,16 @@ body.is-light #v3 {
   align-self: flex-start;
 }
 
-.v3-sc-description {
-  margin-top: 12px !important;
+#v3 .v3-sc-description {
+  margin-top: 12px;
 }
 
 .v3-plans-heading {
   margin-bottom: 48px;
 }
 
-.v3-plan-description {
-  margin-top: 10px !important;
+#v3 .v3-plan-description {
+  margin-top: 10px;
 }
 
 .v3-card[hidden] {

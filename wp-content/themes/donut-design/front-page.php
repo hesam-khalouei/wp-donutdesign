@@ -73,7 +73,7 @@ $S = [
 
         'team_k' => 'مدل همکاری',
         'team_h' => 'تخصص‌های متنوع، یک همکاری منسجم.',
-        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.',
+        'team_copy' => 'دونات دیزاین یک استودیوی مستقل طراحی و فناوری است. مدیریت مسیر همکاری را بر عهده می‌گیریم و متناسب با نیاز هر پروژه، متخصصان حوزه‌های مرتبط را کنار هم می‌آوریم؛ از استراتژی و طراحی تا توسعه و اجرا.',,
 
         'price_k' => 'قیمت‌گذاری',
         'price_h' => 'یک پروژه‌ی مشخص، یا همراهی در مسیر رشد.',
@@ -148,7 +148,7 @@ $S = [
 
         'team_k' => 'طريقة تعاوننا',
         'team_h' => 'خبرات متنوعة، وتعاون متكامل.',
-        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.',
+        'team_copy' => 'Donut Design استوديو مستقل للتصميم والتقنية. نتولى قيادة التعاون ونجمع المتخصصين المناسبين وفق احتياجات كل مشروع، من الاستراتيجية والتصميم إلى التطوير والتنفيذ.',,
 
         'price_k' => 'الأسعار',
         'price_h' => 'مشروع محدد، أو تعاون مستمر.',
@@ -223,7 +223,7 @@ $S = [
 
         'team_k' => 'Our model',
         'team_h' => 'A focused studio, built around your project.',
-        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.',
+        'team_copy' => 'Donut Design is an independent design and technology studio. We lead each engagement and bring in specialists from relevant disciplines as the work requires—from strategy and design to engineering and delivery.',,
 
         'price_k' => 'Pricing',
         'price_h' => 'A focused project, or an ongoing partnership.',

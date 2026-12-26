@@ -186,11 +186,15 @@ body.is-light #v3 {
 .v3-hero-stick {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 4vh, 38px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(84px, 12vh, 132px) 20px 82px;
+  overflow: visible;
   isolation: isolate;
 }
 
@@ -230,13 +234,9 @@ body.is-light #v3 {
 /* CTA has its own independent high stacking layer. */
 
 .v3-hero-actions {
-  position: absolute;
+  position: relative;
   z-index: 10;
-  left: 0;
-  right: 0;
-  bottom: clamp(100px, 16vh, 170px);
-
-
+  width: 100%;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -547,16 +547,13 @@ body.is-light #v3 {
 @media (max-width: 600px) {
   .v3-hero-copy {
     padding-inline: 22px;
-    transform: translateY(-35px);
+    transform: none;
   }
 
   .v3-hero-copy p {
     margin-top: 18px;
   }
 
-  .v3-hero-actions {
-    bottom: 105px;
-  }
 
   .v3-process {
     height: 360vh;

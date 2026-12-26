@@ -511,7 +511,7 @@ button {
   top: 10px;
   inset-inline-start: 10px;
   padding: 10px 16px;
-  background: currentColor;
+  background: var(--ink);
   color: var(--paper);
   transform: translateY(-150%);
 }
@@ -533,30 +533,6 @@ button {
   display: block;
 }
 :root[data-theme='system'] .icon-moon {
-  display: none;
-}
-.language-switcher ul {
-  display: flex;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.language-switcher li a,
-.language-switcher li span {
-  font-family: var(--font-en);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  padding: 5px;
-}
-.language-switcher .current-lang a,
-.language-switcher .current-lang span {
-  color: var(--orange);
-}
-.menu-toggle {
   display: none;
 }
 .hero-section {
@@ -1587,7 +1563,7 @@ html[dir='rtl'] .about-statement h2 {
   height: 2px;
   margin: 0;
   border-radius: 5px;
-  background: var(--ink);
+  background: currentColor;
   transition:
     transform 0.3s ease,
     opacity 0.2s ease;
@@ -1711,7 +1687,6 @@ html[dir='rtl'] .about-statement h2 {
     min-height: 52px;
     padding: 9px 2px;
     border-bottom: 1px solid var(--line);
-    font-size: 14px;
   }
 
   .nav-list a::after {
@@ -1722,9 +1697,6 @@ html[dir='rtl'] .about-statement h2 {
     border-bottom: 0;
   }
 
-  html[dir='rtl'] .nav-list a {
-    font-family: var(--font-fa);
-  }
 }
 
 @keyframes donutMenuIn {

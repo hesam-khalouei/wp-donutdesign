@@ -87,7 +87,7 @@ function initProjectWizard() {
   if (!steps.length) return;
   let current = 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const showStep = (index, moveFocus = true) => {
+  const showStep = (index, moveFocus = true, shouldScroll = true) => {
     current = Math.max(0, Math.min(index, steps.length - 1));
     steps.forEach((step, i) => {
       const active = i === current;
@@ -102,9 +102,9 @@ function initProjectWizard() {
       else item.removeAttribute('aria-current');
     });
     if (moveFocus) steps[current].querySelector('h2')?.focus({ preventScroll: true });
-    form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    if (shouldScroll) form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
   };
-  showStep(0, false);
+  showStep(0, false, false);
   form.addEventListener('click', (event) => {
     if (event.target.closest('[data-wizard-next]')) {
       if (current === 0 && !form.querySelector('input[name="project_type"]:checked')) {

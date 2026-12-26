@@ -1100,10 +1100,10 @@ html[dir='rtl'] .single-hero h1 {
   flex-shrink: 0;
 }
 .card-arrow {
-  position: absolute;
-  inset-inline-end: 27px;
-  bottom: 25px;
-  color: var(--orange);
+  position: static;
+  align-self: flex-end;
+  margin-top: auto;
+  color: var(--dd-accent);
   font-size: 20px;
 }
 .services-foot {

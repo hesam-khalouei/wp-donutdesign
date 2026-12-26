@@ -58,7 +58,7 @@ while (have_posts()): the_post();
                             }
                         ?>
 
-                            <a class="service-card related-service-card dd-card dd-card--interactive"
+                            <a class="service-card related-service-card dd-card dd-card--interactive flex flex-col gap-4 p-6"
                                 href="<?php echo esc_url(get_permalink($service_id)); ?>">
 
                                 <?php if (has_post_thumbnail($service_id)) : ?>

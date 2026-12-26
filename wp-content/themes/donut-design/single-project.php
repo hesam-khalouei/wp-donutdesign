@@ -7,8 +7,8 @@ while (have_posts()): the_post();
 ?>
     <main id="main-content" class="inner-page single-project">
         <section class="single-hero py-section-y">
-            <div class="dd-container"><a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('project')); ?>">← <?php echo esc_html(donut_design_text('بازگشت به پروژه‌ها', 'Back to work')); ?></a><span class="eyebrow"><?php echo esc_html(donut_design_text('مطالعه موردی', 'PROJECT CASE STUDY')); ?></span>
-                <h1><?php the_title(); ?></h1><?php if (has_excerpt()): ?><p class="single-intro"><?php the_excerpt(); ?></p><?php endif; ?><div class="project-facts">
+            <div class="dd-container"><a class="back-link" href="<?php echo esc_url(get_post_type_archive_link('project')); ?>">← <?php echo esc_html(donut_design_text('بازگشت به پروژه‌ها', 'Back to work')); ?></a><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('مطالعه موردی', 'PROJECT CASE STUDY')); ?></span>
+                <h1 class="dd-display max-w-[16ch]"><?php the_title(); ?></h1><?php if (has_excerpt()): ?><p class="single-intro dd-copy mt-6 max-w-2xl"><?php the_excerpt(); ?></p><?php endif; ?><div class="project-facts">
                     <div><span><?php echo esc_html(donut_design_text('مشتری', 'Client')); ?></span><strong><?php echo esc_html(get_post_meta(get_the_ID(), '_project_client', true) ?: '—'); ?></strong></div>
                     <div><span><?php echo esc_html(donut_design_text('سال', 'Year')); ?></span><strong><?php echo esc_html(get_post_meta(get_the_ID(), '_project_year', true) ?: get_the_date('Y')); ?></strong></div>
                     <div><span><?php echo esc_html(donut_design_text('نقش ما', 'Our role')); ?></span><strong><?php echo esc_html(get_post_meta(get_the_ID(), '_project_role', true) ?: '—'); ?></strong></div>
@@ -22,7 +22,7 @@ while (have_posts()): the_post();
                                                                                                                                                                                             } else { ?><a class="text-link" href="<?php echo esc_url($video_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده ویدئوی پروژه', 'Watch project video')); ?> ↗</a><?php } ?></section><?php endif; ?>
         <section class="py-section-y">
             <div class="dd-container case-content">
-                <div class="case-sidebar"><span class="eyebrow"><?php echo esc_html(donut_design_text('درباره پروژه', 'THE PROJECT')); ?></span><?php $url = get_post_meta(get_the_ID(), '_project_live_url', true);
+                <div class="case-sidebar"><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('درباره پروژه', 'THE PROJECT')); ?></span><?php $url = get_post_meta(get_the_ID(), '_project_live_url', true);
                                                                                                                                                 if ($url): ?><a class="text-link" href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده پروژه زنده', 'Visit live project')); ?> ↗</a><?php endif; ?></div>
                 <div class="case-main dd-prose"><?php if (get_post_meta(get_the_ID(), '_project_challenge', true)): ?><h2><?php echo esc_html(donut_design_text('چالش', 'The challenge')); ?></h2>
                         <p><?php echo nl2br(esc_html(get_post_meta(get_the_ID(), '_project_challenge', true))); ?></p><?php endif; ?><?php if (get_post_meta(get_the_ID(), '_project_solution', true)): ?><h2><?php echo esc_html(donut_design_text('راهکار', 'The solution')); ?></h2>
@@ -34,7 +34,7 @@ while (have_posts()): the_post();
         <?php if ($gallery): ?><section class="py-section-y gallery-section">
                 <div class="dd-container">
                     <div class="section-heading">
-                        <div><span class="eyebrow"><?php echo esc_html(donut_design_text('جزئیات بیشتر', 'MORE DETAILS')); ?></span>
+                        <div><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('جزئیات بیشتر', 'MORE DETAILS')); ?></span>
                             <h2><?php echo esc_html(donut_design_text('نگاهی نزدیک‌تر.', 'A closer look.')); ?></h2>
                         </div>
                     </div>
@@ -46,7 +46,7 @@ while (have_posts()): the_post();
             <section class="py-section-y related-section">
                 <div class="dd-container">
 
-                    <span class="eyebrow">
+                    <span class="dd-section-eyebrow">
                         <?php echo esc_html(donut_design_text('خدمات مرتبط', 'RELATED SERVICES')); ?>
                     </span>
 
@@ -91,7 +91,7 @@ while (have_posts()): the_post();
             </section>
         <?php endif; ?>
         <section class="py-section-y cta-section">
-            <div class="dd-container cta-panel"><span class="eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد', 'YOUR PROJECT COULD BE NEXT')); ?></span>
+            <div class="dd-container cta-panel"><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد', 'YOUR PROJECT COULD BE NEXT')); ?></span>
                 <h2><?php echo esc_html(donut_design_text('با هم شروع کنیم؟', 'Shall we start?')); ?></h2><a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو', 'Start a conversation')); ?> ↗</a>
             </div>
         </section>

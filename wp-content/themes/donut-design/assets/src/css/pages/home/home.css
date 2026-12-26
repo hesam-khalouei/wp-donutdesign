@@ -68,6 +68,17 @@ body.is-light #v3 {
   font-family: var(--font-display), var(--font-en), sans-serif;
 }
 
+#v3.is-rtl h1,
+#v3.is-rtl h2,
+#v3.is-rtl h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+#v3.is-rtl .v3-hero-copy h1 {
+  line-height: 1.4;
+}
+
 #v3 button {
   font: inherit;
   color: inherit;

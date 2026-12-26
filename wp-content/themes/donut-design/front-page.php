@@ -617,15 +617,15 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-process-sticky">
 
-            <div class="v3-process-inner">
+            <div class="v3-process-inner dd-container dd-container--wide pt-10 md:pt-12 lg:pt-16">
 
                 <div class="v3-process-copy">
 
                     <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['proc_k']); ?></p>
 
-                    <h2 class="dd-heading-1">
-                        <span><?php echo esc_html($s['proc_h1']); ?></span>
-                        <span><?php echo esc_html($s['proc_h2']); ?></span>
+                    <h2 class="dd-heading-1 mb-3 md:mb-5">
+                        <span class="block"><?php echo esc_html($s['proc_h1']); ?></span>
+                        <span class="mt-2 block text-brand"><?php echo esc_html($s['proc_h2']); ?></span>
                     </h2>
 
                     <p class="text-small leading-relaxed"><?php echo esc_html($s['proc_intro']); ?></p>

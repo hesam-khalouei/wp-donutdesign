@@ -62,7 +62,7 @@ while (have_posts()): the_post();
                                 href="<?php echo esc_url(get_permalink($service_id)); ?>">
 
                                 <?php if (has_post_thumbnail($service_id)) : ?>
-                                    <span class="related-service-image">
+                                    <span class="related-service-image dd-card-media aspect-video">
                                         <?php
                                         echo get_the_post_thumbnail(
                                             $service_id,
@@ -76,7 +76,7 @@ while (have_posts()): the_post();
                                     </span>
                                 <?php endif; ?>
 
-                                <span class="service-icon" aria-hidden="true">✳</span>
+                                <span class="service-icon grid size-11 place-items-center rounded-control bg-brand/10 text-2xl text-brand" aria-hidden="true">✳</span>
 
                                 <h3 class="dd-heading-3"><?php echo esc_html(get_the_title($service_id)); ?></h3>
 

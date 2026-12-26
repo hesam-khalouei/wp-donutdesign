@@ -90,9 +90,9 @@ while (have_posts()): the_post();
                 </div>
             </section>
         <?php endif; ?>
-        <section class="py-section-y cta-section">
+        <section class="py-section-y">
             <div class="dd-container cta-panel"><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد', 'YOUR PROJECT COULD BE NEXT')); ?></span>
-                <h2><?php echo esc_html(donut_design_text('با هم شروع کنیم؟', 'Shall we start?')); ?></h2><a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو', 'Start a conversation')); ?> ↗</a>
+                <h2 class="dd-heading-1"><?php echo esc_html(donut_design_text('با هم شروع کنیم؟', 'Shall we start?')); ?></h2><a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو', 'Start a conversation')); ?> ↗</a>
             </div>
         </section>
     </main><?php endwhile;

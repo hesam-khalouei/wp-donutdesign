@@ -1304,11 +1304,6 @@ html[dir='rtl'] .about-statement h2 em {
   line-height: 1.25;
   letter-spacing: -0.05em;
 }
-.brief-aside p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
-}
 .brief-steps {
   display: grid;
   gap: 13px;
@@ -1318,14 +1313,9 @@ html[dir='rtl'] .about-statement h2 em {
   display: flex;
   gap: 13px;
   align-items: center;
-  color: var(--muted);
-  font: 700 11px var(--font-en);
-}
-.brief-steps span b {
-  font: 600 12px var(--font-fa);
 }
 .brief-steps .is-current {
-  color: var(--orange);
+  color: var(--dd-accent);
 }
 .wizard-step {
   display: block;
@@ -1336,11 +1326,6 @@ html[dir='rtl'] .about-statement h2 em {
 .js-ready .wizard-step.is-active {
   display: block;
   animation: fadeUp 0.35s ease;
-}
-.step-count {
-  font: 700 10px var(--font-en);
-  color: var(--orange);
-  letter-spacing: 0.1em;
 }
 .choice-grid {
   display: grid;
@@ -1362,24 +1347,11 @@ html[dir='rtl'] .about-statement h2 em {
 }
 .article-body {
   max-width: 760px;
-  padding-block: 70px;
 }
 .not-found {
   min-height: 70vh;
   display: flex;
   align-items: center;
-}
-.not-found h1 {
-  font: 800 clamp(100px, 20vw, 220px)/1 var(--font-en);
-  letter-spacing: -0.12em;
-  margin: 20px 0;
-}
-.not-found h1 span {
-  color: var(--orange);
-}
-.not-found p {
-  color: var(--muted);
-  margin-bottom: 25px;
 }
 .lightbox {
   position: fixed;
@@ -1402,11 +1374,17 @@ html[dir='rtl'] .about-statement h2 em {
   position: absolute;
   top: 20px;
   inset-inline-end: 25px;
-  border: 0;
-  background: transparent;
+  z-index: 1;
+}
+.lightbox .lightbox-close {
   color: #fff;
-  font-size: 38px;
-  cursor: pointer;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+.lightbox .lightbox-close:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.16);
 }
 .reveal {
   opacity: 1;

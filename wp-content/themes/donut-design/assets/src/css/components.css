@@ -366,3 +366,21 @@
     transform: none;
   }
 }
+
+
+/* Direction-aware line-height keeps the shared type hierarchy consistent in RTL. */
+[dir='rtl'] .dd-display {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+[dir='rtl'] .dd-heading-1,
+[dir='rtl'] .dd-heading-2 {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+[dir='rtl'] .dd-heading-3 {
+  line-height: 1.45;
+  letter-spacing: 0;
+}

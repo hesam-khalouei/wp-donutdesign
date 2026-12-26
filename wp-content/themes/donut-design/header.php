@@ -15,7 +15,7 @@
 </a>
 
 <header class="site-header" data-header>
-    <div class="container header-shell">
+    <div class="dd-container header-shell">
         <div class="header-inner">
 
             <!-- Brand -->
@@ -123,7 +123,7 @@
 
                 <!-- Theme toggle -->
                 <button
-                    class="icon-button theme-toggle"
+                    class="dd-icon-button theme-toggle"
                     type="button"
                     data-theme-toggle
                     aria-label="<?php echo esc_attr(donut_design_text('تغییر پوسته', 'Toggle theme')); ?>"
@@ -146,11 +146,11 @@
                 </button>
 
                 <!-- Main CTA -->
-                <a class="header-cta" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+                <a class="dd-button dd-button--primary header-cta" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                     <span>
                         <?php echo esc_html(donut_design_text('شروع همکاری', 'Start a project')); ?>
                     </span>
-                    <span class="header-cta-icon" aria-hidden="true">↗</span>
+                    <span class="text-xl font-normal" aria-hidden="true">↗</span>
                 </a>
 
             </div>

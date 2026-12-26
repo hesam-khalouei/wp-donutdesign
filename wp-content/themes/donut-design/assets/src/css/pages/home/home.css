@@ -97,6 +97,34 @@ body.is-light #v3 {
   font-family: var(--font-en), Arial, sans-serif;
 }
 
+@media (prefers-color-scheme: light) {
+  html[data-theme='system'] #v3 {
+    --dd-canvas: #f6f2ea;
+    --dd-surface: #fffdf8;
+    --dd-surface-raised: #ece6da;
+    --dd-text: #15120e;
+    --dd-text-muted: #6b6459;
+    --dd-text-subtle: var(--dd-text-muted);
+    --dd-border: #15120e22;
+    --dd-accent: #e0401a;
+    --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
+    --dd-on-accent: #fff;
+    --dd-focus: var(--dd-accent);
+    --dd-elevation: 0 24px 70px rgba(54, 39, 22, 0.10);
+    --dd-selected-bg: var(--dd-text);
+    --dd-selected-text: var(--dd-canvas);
+    --bg: var(--dd-canvas);
+    --bg2: var(--dd-surface-raised);
+    --ink: var(--dd-text);
+    --mute: var(--dd-text-muted);
+    --acc: var(--dd-accent);
+    --acc2: var(--dd-accent-hover);
+    --line: var(--dd-border);
+    --card: var(--dd-surface);
+    --on-acc: var(--dd-on-accent);
+  }
+}
+
 /* Unclassed content receives safe defaults; shared type classes own their rhythm. */
 #v3 h1:not([class]),
 #v3 h2:not([class]),

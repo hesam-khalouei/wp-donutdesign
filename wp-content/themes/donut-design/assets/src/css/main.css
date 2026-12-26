@@ -1861,13 +1861,6 @@ html[dir='rtl'] .about-statement h2 {
   .choice-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .article-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .article-card h2 {
-    font-size: 19px;
-  }
 }
 @media (max-width: 390px) {
   .brand-name {

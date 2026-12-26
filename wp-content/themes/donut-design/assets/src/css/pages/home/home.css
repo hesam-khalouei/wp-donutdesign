@@ -361,10 +361,6 @@ body.is-light #v3 {
   align-self: flex-start;
 }
 
-.v3-card[hidden] {
-  display: none;
-}
-
 /* Filter appearance is provided by the shared .dd-filter component. */
 
 /* =========================================================
@@ -431,7 +427,6 @@ body.is-light #v3 {
 .v3-process {
   position: relative;
   height: 430vh;
-  border-top: 1px solid var(--line);
   isolation: isolate;
 }
 
@@ -461,9 +456,6 @@ body.is-light #v3 {
 }
 
 .v3-process-copy h2 {
-  font-size: clamp(40px, 5.2vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
   margin-bottom: 20px;
 }
 
@@ -477,8 +469,6 @@ body.is-light #v3 {
 }
 
 .v3-process-copy > p {
-  font-size: 14px;
-  line-height: 1.9;
   max-width: 420px;
 }
 
@@ -504,14 +494,7 @@ body.is-light #v3 {
   gap: 18px;
   width: 100%;
   margin-bottom: 18px;
-  color: var(--mute);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
 
-.v3-process-progress .current {
-  color: var(--acc);
-  font-weight: 800;
 }
 
 .v3-process-progress-line {
@@ -535,32 +518,12 @@ body.is-light #v3 {
 }
 
 .v3-process-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  min-width: 0;
 }
 
 .v3-process-card {
   position: relative;
   min-height: 174px;
-  padding: 20px 21px;
-  overflow: hidden;
-  border-radius: 20px;
-
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--card) 62%, transparent),
-    color-mix(in srgb, var(--card) 34%, transparent)
-  );
-
-  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
-
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  backdrop-filter: blur(24px) saturate(145%);
-
-  box-shadow:
-    0 18px 55px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
   opacity: 0.16;
   transform: translateY(20px) scale(0.97);
@@ -572,28 +535,6 @@ body.is-light #v3 {
     filter 0.5s ease,
     border-color 0.45s ease,
     box-shadow 0.45s ease;
-}
-
-#v3[data-theme='light'] .v3-process-card,
-html[data-theme='light'] #v3 .v3-process-card,
-body[data-theme='light'] #v3 .v3-process-card,
-html.light-theme #v3 .v3-process-card,
-body.light-theme #v3 .v3-process-card,
-html.theme-light #v3 .v3-process-card,
-body.theme-light #v3 .v3-process-card,
-html.is-light #v3 .v3-process-card,
-body.is-light #v3 .v3-process-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.76),
-    rgba(255, 253, 248, 0.48)
-  );
-
-  border-color: rgba(21, 18, 14, 0.12);
-
-  box-shadow:
-    0 18px 55px rgba(54, 39, 22, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .v3-process-card::before {
@@ -614,10 +555,6 @@ body.is-light #v3 .v3-process-card {
   opacity: 1;
   transform: translateY(0) scale(1);
   filter: blur(0);
-  border-color: color-mix(in srgb, var(--acc) 62%, transparent);
-  box-shadow:
-    0 18px 55px -24px color-mix(in srgb, var(--acc) 40%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .v3-process-card.active::before {
@@ -629,11 +566,7 @@ body.is-light #v3 .v3-process-card {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
-  font-weight: 800;
-  color: var(--acc);
   margin-bottom: 14px;
-  letter-spacing: 0.13em;
 }
 
 .v3-process-card .number::before {
@@ -648,15 +581,11 @@ body.is-light #v3 .v3-process-card {
 
 .v3-process-card h3 {
   position: relative;
-  font-size: clamp(18px, 1.65vw, 25px);
-  line-height: 1.2;
   margin-bottom: 10px;
 }
 
 .v3-process-card p {
   position: relative;
-  font-size: 12px;
-  line-height: 1.75;
   max-width: 34ch;
 }
 
@@ -664,38 +593,9 @@ body.is-light #v3 .v3-process-card {
    STATIC SECTIONS
 ========================================================= */
 
-.v3-team {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin: 40px 0;
-}
-
 .v3-plan li::before {
   content: '✳  ';
   color: var(--dd-accent);
-}
-
-.v3-end {
-  text-align: center;
-  padding-bottom: 40px;
-}
-
-.v3-end h2 {
-  font-size: clamp(50px, 10vw, 150px);
-  margin-bottom: 26px;
-}
-
-.v3-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 90px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--mute);
 }
 
 /* =========================================================
@@ -742,10 +642,6 @@ body.is-light #v3 .v3-process-card {
     width: min(52%, 420px);
   }
 
-  .v3-process-copy h2 {
-    font-size: clamp(38px, 6vw, 58px);
-  }
-
   .v3-process-visual {
     top: 8%;
     width: 62%;
@@ -756,30 +652,13 @@ body.is-light #v3 .v3-process-card {
     bottom: 62px;
   }
 
-  .v3-process-cards {
-    gap: 9px;
-  }
-
   .v3-process-card {
     min-height: 154px;
-    padding: 15px;
-    border-radius: 16px;
   }
 
-  .v3-process-card h3 {
-    font-size: 18px;
-  }
-
-  .v3-process-card p {
-    font-size: 11px;
-  }
 }
 
 @media (max-width: 600px) {
-  .v3-w {
-    width: calc(100% - 32px);
-  }
-
   .v3-hero-copy {
     padding-inline: 22px;
     transform: translateY(-35px);
@@ -826,12 +705,10 @@ body.is-light #v3 .v3-process-card {
   }
 
   .v3-process-copy h2 {
-    font-size: clamp(34px, 9vw, 48px);
     margin-bottom: 12px;
   }
 
   .v3-process-copy > p {
-    font-size: 12px;
     max-width: 42ch;
   }
 
@@ -852,31 +729,22 @@ body.is-light #v3 .v3-process-card {
   }
 
   .v3-process-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    min-width: 0;
   }
 
   .v3-process-card {
     min-height: 116px;
-    padding: 12px;
-    border-radius: 14px;
   }
 
   .v3-process-card .number {
     margin-bottom: 7px;
-    font-size: 8px;
     gap: 6px;
   }
 
   .v3-process-card h3 {
-    font-size: 16px;
     margin-bottom: 5px;
   }
 
-  .v3-process-card p {
-    font-size: 10px;
-    line-height: 1.6;
-  }
 }
 
 /* =========================================================
@@ -962,10 +830,6 @@ body.is-light #v3 .v3-process-card {
 ========================================================= */
 
 /* The studio introduction is a single full-width content card. */
-#v3 .v3-team {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 #v3 .v3-team-copy {
   width: 100%;
   max-width: none;
@@ -1069,7 +933,6 @@ body.is-light #v3 .v3-process-card {
   #v3 .v3-process-copy > p {
     max-width: 42ch;
     margin-inline: 0;
-    font-size: 12px;
   }
 
   #v3 .v3-process-visual {

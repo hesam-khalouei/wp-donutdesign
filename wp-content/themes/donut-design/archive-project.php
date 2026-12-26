@@ -3,7 +3,7 @@
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero section-pad">
+    <section class="page-hero py-section-y">
         <div class="dd-container">
             <span class="eyebrow">
                 <?php echo esc_html(donut_design_text('نمونه‌کارها', 'SELECTED WORK')); ?>
@@ -19,7 +19,7 @@
         </div>
     </section>
 
-    <section class="section-pad listing-section">
+    <section class="py-section-y listing-section">
         <div class="dd-container">
 
             <div class="filter-bar" data-project-filters>

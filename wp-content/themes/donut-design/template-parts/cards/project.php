@@ -32,7 +32,7 @@ if (is_wp_error($project_categories)) {
 
     <div class="project-card-meta">
         <div class="project-card-info">
-            <h3>
+            <h3 class="dd-heading-3">
                 <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
             </h3>
 
@@ -41,7 +41,7 @@ if (is_wp_error($project_categories)) {
 
             if ($client) :
             ?>
-                <p><?php echo esc_html($client); ?></p>
+                <p class="dd-meta"><?php echo esc_html($client); ?></p>
             <?php endif; ?>
         </div>
 
@@ -50,7 +50,7 @@ if (is_wp_error($project_categories)) {
 
         if ($year) :
         ?>
-            <span class="project-year"><?php echo esc_html($year); ?></span>
+            <span class="project-year dd-meta"><?php echo esc_html($year); ?></span>
         <?php endif; ?>
     </div>
 </article>

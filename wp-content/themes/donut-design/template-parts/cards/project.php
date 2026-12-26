@@ -12,7 +12,7 @@ if (is_wp_error($project_categories)) {
 ?>
 
 <article
-    <?php post_class('project-card reveal'); ?>
+    <?php post_class('project-card dd-card dd-card--interactive overflow-hidden reveal'); ?>
     data-project-card
     data-categories="<?php echo esc_attr(implode(' ', $project_categories)); ?>"
 >

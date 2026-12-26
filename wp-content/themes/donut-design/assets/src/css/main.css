@@ -922,6 +922,7 @@ html[dir='rtl'] .cta-panel h2 em {
   .header-actions {
     margin-inline-start: auto;
   }
+  .header-cta,
   .dd-language-switcher {
     display: none;
   }

@@ -1,0 +1,48 @@
+name: Donut Design Theme Checks
+
+on:
+  push:
+    branches:
+      - main
+      - audit/home-foundation-2026-12-26
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  theme-build:
+    name: Vite and PHP checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wp-content/themes/donut-design/package-lock.json
+
+      - name: Install theme dependencies
+        working-directory: wp-content/themes/donut-design
+        run: npm ci
+
+      - name: Build theme assets
+        working-directory: wp-content/themes/donut-design
+        run: npm run build
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Lint theme PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find wp-content/themes/donut-design -type f -name '*.php' -print0 \
+            | xargs -0 -n1 php -l

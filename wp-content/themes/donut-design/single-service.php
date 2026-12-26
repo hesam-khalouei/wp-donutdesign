@@ -42,7 +42,7 @@ while (have_posts()) :
                 <p class="dd-copy mt-4 max-w-2xl"><?php the_excerpt(); ?></p>
             <?php endif; ?>
 
-            <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
+            <a class="dd-button dd-button--primary mt-7" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                 <?php echo esc_html(donut_design_text('برای این خدمت درخواست بدهید', 'Start a conversation')); ?> ↗
             </a>
 
@@ -93,17 +93,19 @@ while (have_posts()) :
 
             </div>
 
-            <aside class="service-detail-aside">
+            <aside class="service-detail-aside dd-surface p-7">
 
                 <span class="dd-section-eyebrow">
                     <?php echo esc_html(donut_design_text('مراحل همکاری', 'THE PROCESS')); ?>
                 </span>
 
-                <?php
-                echo $process
-                    ? wpautop(esc_html($process))
-                    : '<p>' . esc_html(donut_design_text('شناخت، تعریف مسیر، طراحی و تحویل.', 'Discover, define, design and deliver.')) . '</p>';
-                ?>
+                <div class="dd-prose">
+                    <?php
+                    echo $process
+                        ? wpautop(esc_html($process))
+                        : '<p>' . esc_html(donut_design_text('شناخت، تعریف مسیر، طراحی و تحویل.', 'Discover, define, design and deliver.')) . '</p>';
+                    ?>
+                </div>
 
                 <a class="dd-text-link mt-6" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>">
                     <?php echo esc_html(donut_design_text('درباره نیازتان صحبت کنیم', 'Tell us what you need')); ?> ↗

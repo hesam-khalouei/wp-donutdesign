@@ -78,3 +78,19 @@ Use shared control, card, panel and surface radii. Use the same elevation token 
 - No one-off control heights, radii, padding or hover transitions.
 - Home works in FA, EN and AR; light and dark; mobile, tablet and desktop.
 - Build, PHP lint and visual review pass before merge.
+
+
+## Homepage implementation notes
+
+The homepage consumes the same semantic color roles as the shared component library. Its dark/light palette is mapped to semantic tokens inside the homepage root; components must never read the legacy palette variables directly.
+
+### Shared classes currently used on Home
+
+- Typography: `dd-display`, `dd-heading-1`, `dd-heading-2`, `dd-heading-3`, `dd-meta`.
+- Controls: `dd-button`, `dd-filter`, `dd-badge`, `dd-badge--brand`.
+- Surfaces: `dd-card`, `dd-card--interactive`, `dd-surface`, `dd-glass-card`.
+- Content: `dd-container`, `dd-section`, `dd-section-heading`, `dd-section-eyebrow`, `dd-accordion`.
+
+Use Tailwind utilities in template markup for composition, spacing, responsive grids and alignment. Keep page CSS only for unique visual composition (hero/particle artwork, stacked project-card choreography, 3D service treatment and the scroll-driven Double Diamond animation). A page-specific selector must not redefine a shared component's typography, surface, dimensions, spacing or interaction states.
+
+The Home root maps its light and dark palette to `--dd-canvas`, `--dd-surface`, `--dd-surface-raised`, `--dd-text`, `--dd-text-muted`, `--dd-text-subtle`, `--dd-border`, `--dd-accent`, `--dd-accent-hover`, `--dd-on-accent`, `--dd-focus` and `--dd-elevation`. All selected controls must explicitly set foreground and background from these semantic roles.

@@ -132,8 +132,11 @@ body.is-light #v3 {
 
 #v3 p {
   margin: 0;
-  color: var(--dd-text-muted);
   max-width: 56ch;
+}
+
+#v3 p:not([class]) {
+  color: var(--dd-text-muted);
 }
 
 .v3-sec {
@@ -324,10 +327,6 @@ body.is-light #v3 {
   transition: transform 0.4s linear;
 }
 
-.v3-card .txt {
-  background: var(--dd-surface);
-}
-
 /* Filter appearance is provided by the shared .dd-filter component. */
 
 /* =========================================================
@@ -435,7 +434,6 @@ body.is-light #v3 {
 
 .v3-process-card {
   position: relative;
-  min-height: 174px;
 
   opacity: 0.16;
   transform: translateY(20px) scale(0.97);
@@ -493,7 +491,6 @@ body.is-light #v3 {
 
 .v3-process-card p {
   position: relative;
-  max-width: 34ch;
 }
 
 /* =========================================================
@@ -548,10 +545,6 @@ body.is-light #v3 {
     bottom: 62px;
   }
 
-  .v3-process-card {
-    min-height: 154px;
-  }
-
 }
 
 @media (max-width: 600px) {
@@ -595,10 +588,6 @@ body.is-light #v3 {
 
   .v3-process-cards {
     min-width: 0;
-  }
-
-  .v3-process-card {
-    min-height: 116px;
   }
 
   }
@@ -684,13 +673,6 @@ body.is-light #v3 {
    HOMEPAGE LAYOUT REFINEMENT — STUDIO CARD +
    FLOW-BASED DOUBLE DIAMOND LAYOUT
 ========================================================= */
-
-/* The studio introduction is a single full-width content card. */
-#v3 .v3-team-copy {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-}
 
 /*
  * Keep the heading in normal document flow so its language direction

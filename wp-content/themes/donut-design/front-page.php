@@ -458,7 +458,7 @@ $services = new WP_Query(array_merge([
                     ?>
 
                         <a
-                            class="v3-card dd-card"
+                            class="v3-card"
                             style="--i:<?php echo (int) $i; ?>"
                             href="<?php the_permalink(); ?>"
                             data-p
@@ -525,7 +525,7 @@ $services = new WP_Query(array_merge([
 
         <div class="v3-w">
 
-            <div class="v3-head">
+            <div class="v3-head dd-section-heading">
 
                 <div>
                     <p class="v3-k dd-section-eyebrow"><?php echo esc_html($s['svc_k']); ?></p>

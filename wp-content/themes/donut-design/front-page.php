@@ -491,7 +491,7 @@ $services = new WP_Query(array_merge([
 
                                 </div>
 
-                                <span class="v3-ghost" style="align-self:flex-start">
+                                <span class="v3-ghost v3-card-link">
                                     <?php echo esc_html($s['open']); ?>
                                     <span aria-hidden="true"><?php echo $is_rtl ? '←' : '↗'; ?></span>
                                 </span>
@@ -564,7 +564,7 @@ $services = new WP_Query(array_merge([
 
                             <div>
                                 <h3><?php echo esc_html($service_title); ?></h3>
-                                <p style="margin-top:12px">
+                                <p class="v3-sc-description">
                                     <?php echo esc_html($service_description); ?>
                                 </p>
                             </div>
@@ -589,7 +589,7 @@ $services = new WP_Query(array_merge([
 
                             <div>
                                 <h3><?php echo esc_html($sv[0]); ?></h3>
-                                <p style="margin-top:12px"><?php echo esc_html($sv[1]); ?></p>
+                                <p class="v3-sc-description"><?php echo esc_html($sv[1]); ?></p>
                             </div>
 
                             <span class="arr" aria-hidden="true">
@@ -732,7 +732,7 @@ $services = new WP_Query(array_merge([
 
             <p class="v3-k" data-r><?php echo esc_html($s['price_k']); ?></p>
 
-            <h2 class="v3-h2" style="margin-bottom:48px" data-r>
+            <h2 class="v3-h2 v3-plans-heading" data-r>
                 <?php echo esc_html($s['price_h']); ?>
             </h2>
 
@@ -744,7 +744,7 @@ $services = new WP_Query(array_merge([
 
                         <h3><?php echo esc_html($p[0]); ?></h3>
 
-                        <p style="margin-top:10px"><?php echo esc_html($p[1]); ?></p>
+                        <p class="v3-plan-description"><?php echo esc_html($p[1]); ?></p>
 
                         <p class="v3-plan-scope"><?php echo esc_html($p[2]); ?></p>
 

@@ -547,3 +547,9 @@
 .dd-card--interactive:hover .dd-card-media img {
   transform: scale(1.04);
 }
+
+.dd-media-trigger:focus-visible {
+  outline: 2px solid var(--dd-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-control);
+}

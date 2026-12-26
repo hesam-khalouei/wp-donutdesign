@@ -1418,27 +1418,6 @@ html[dir='rtl'] .single-hero h1 {
   flex-wrap: wrap;
   margin-bottom: 34px;
 }
-.filter-button {
-  border: 1px solid var(--line);
-  background: transparent;
-  padding: 9px 17px;
-  border-radius: 100px;
-  color: var(--muted);
-  font-size: 11px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.filter-button:hover,
-.filter-button.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-.filter-button.is-active {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: white;
-}
 .back-link {
   display: inline-flex;
   margin-bottom: 40px;

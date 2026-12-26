@@ -235,12 +235,6 @@ body.is-light #v3 {
   right: 0;
   bottom: clamp(100px, 16vh, 170px);
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding-inline: 20px;
 
   opacity: 1;
   visibility: visible;
@@ -333,14 +327,7 @@ body.is-light #v3 {
 }
 
 .v3-card .txt {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   background: var(--dd-surface);
-}
-
-.v3-card-link {
-  align-self: flex-start;
 }
 
 /* Filter appearance is provided by the shared .dd-filter component. */
@@ -354,16 +341,6 @@ body.is-light #v3 {
 }
 
 .v3-sc {
-  position: relative;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  min-height: 300px;
-  padding: 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
   opacity: var(--p, 1);
   transform: translate3d(0, calc((1 - var(--p, 1)) * 120px), 0)
     rotateX(calc((1 - var(--p, 1)) * 30deg)) rotateX(var(--rx, 0deg))
@@ -471,11 +448,6 @@ body.is-light #v3 {
 }
 
 .v3-process-progress {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  width: 100%;
-  margin-bottom: 18px;
 
 }
 
@@ -545,10 +517,6 @@ body.is-light #v3 {
 
 .v3-process-card .number {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 14px;
 }
 
 .v3-process-card .number::before {
@@ -563,7 +531,6 @@ body.is-light #v3 {
 
 .v3-process-card h3 {
   position: relative;
-  margin-bottom: 10px;
 }
 
 .v3-process-card p {
@@ -652,8 +619,6 @@ body.is-light #v3 {
 
   .v3-hero-actions {
     bottom: 105px;
-    gap: 10px;
-    padding-inline: 16px;
   }
 
   .v3-process {
@@ -707,12 +672,9 @@ body.is-light #v3 {
   }
 
   .v3-process-card .number {
-    margin-bottom: 7px;
-    gap: 6px;
   }
 
   .v3-process-card h3 {
-    margin-bottom: 5px;
   }
 
 }

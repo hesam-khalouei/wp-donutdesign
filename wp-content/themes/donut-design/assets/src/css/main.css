@@ -1079,7 +1079,7 @@ html[lang^='fa'] h3 {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .site-header {
     padding: 9px 0;
   }

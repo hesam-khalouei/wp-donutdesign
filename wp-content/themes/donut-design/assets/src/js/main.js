@@ -52,7 +52,7 @@ function initNavigation() {
   toggle.addEventListener('click', () => {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
-  $('a', nav).forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  $$('.dd-navigation a', nav).forEach((link) => link.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
       setOpen(false, true);

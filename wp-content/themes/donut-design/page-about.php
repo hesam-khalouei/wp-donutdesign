@@ -138,8 +138,8 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
                     class="about-hero__artwork"
                     src="<?php echo esc_url(get_theme_file_uri('/assets/src/images/about/about-hero-orbit.webp')); ?>"
                     alt=""
-                    width="1440"
-                    height="810"
+                    width="1493"
+                    height="975"
                     fetchpriority="high"
                     decoding="async"
                 >

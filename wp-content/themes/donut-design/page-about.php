@@ -134,78 +134,16 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             </div>
 
             <div class="about-hero__art" aria-hidden="true">
-                <svg class="about-hero__artwork" viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="about-space" cx="0" cy="0" r="1" gradientTransform="matrix(360 0 0 245 390 260)" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#54220F" stop-opacity=".58"/>
-                            <stop offset=".62" stop-color="#21130D" stop-opacity=".48"/>
-                            <stop offset="1" stop-color="#111210" stop-opacity="0"/>
-                        </radialGradient>
-                        <linearGradient id="about-donut-skin" x1="185" y1="125" x2="525" y2="420" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFB16E"/>
-                            <stop offset=".22" stop-color="#FF7A27"/>
-                            <stop offset=".58" stop-color="#F05A12"/>
-                            <stop offset=".82" stop-color="#B83C0C"/>
-                            <stop offset="1" stop-color="#6F260D"/>
-                        </linearGradient>
-                        <linearGradient id="about-donut-highlight" x1="210" y1="120" x2="470" y2="320" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFD0A0" stop-opacity=".95"/>
-                            <stop offset=".42" stop-color="#FF9A4D" stop-opacity=".32"/>
-                            <stop offset="1" stop-color="#FF6A20" stop-opacity="0"/>
-                        </linearGradient>
-                        <linearGradient id="about-donut-shade" x1="310" y1="300" x2="510" y2="440" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#8D2B0A" stop-opacity="0"/>
-                            <stop offset="1" stop-color="#3D160A" stop-opacity=".8"/>
-                        </linearGradient>
-                        <radialGradient id="about-metal" cx="0" cy="0" r="1" gradientTransform="matrix(48 52 -48 44 345 164)" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFF1E2"/>
-                            <stop offset=".18" stop-color="#A9A19A"/>
-                            <stop offset=".42" stop-color="#393633"/>
-                            <stop offset=".72" stop-color="#090A0A"/>
-                            <stop offset="1" stop-color="#5B453A"/>
-                        </radialGradient>
-                        <radialGradient id="about-orange-sphere" cx="0" cy="0" r="1" gradientTransform="matrix(35 38 -34 31 650 374)" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFB16E"/>
-                            <stop offset=".3" stop-color="#F66A1D"/>
-                            <stop offset=".72" stop-color="#B83C0C"/>
-                            <stop offset="1" stop-color="#4B1B0C"/>
-                        </radialGradient>
-                        <filter id="about-donut-shadow" x="90" y="70" width="600" height="430" filterUnits="userSpaceOnUse">
-                            <feGaussianBlur stdDeviation="25"/>
-                        </filter>
-                        <filter id="about-sphere-shadow" x="280" y="105" width="120" height="120" filterUnits="userSpaceOnUse">
-                            <feGaussianBlur stdDeviation="10"/>
-                        </filter>
-                    </defs>
-
-                    <ellipse cx="390" cy="264" rx="355" ry="245" fill="url(#about-space)"/>
-                    <ellipse cx="390" cy="438" rx="245" ry="32" fill="#000000" fill-opacity=".7" filter="url(#about-donut-shadow)"/>
-
-                    <g transform="rotate(-17 380 270)">
-                        <ellipse cx="380" cy="270" rx="225" ry="148" fill="#090A0A" fill-opacity=".65"/>
-                        <ellipse cx="380" cy="258" rx="218" ry="142" fill="url(#about-donut-skin)"/>
-                        <ellipse cx="380" cy="258" rx="112" ry="66" fill="#100E0D"/>
-                        <ellipse cx="380" cy="258" rx="111" ry="65" stroke="#FFB06D" stroke-opacity=".38" stroke-width="3"/>
-                        <path d="M168 242C179 168 260 116 347 116C417 116 479 145 520 195" stroke="url(#about-donut-highlight)" stroke-width="22" stroke-linecap="round"/>
-                        <path d="M206 350C266 394 381 411 470 365C507 346 533 311 544 278" stroke="url(#about-donut-shade)" stroke-width="32" stroke-linecap="round"/>
-                        <path d="M167 266C172 349 263 400 373 400C474 400 548 345 590 282" stroke="#FF9A50" stroke-opacity=".25" stroke-width="2"/>
-                    </g>
-
-                    <g transform="rotate(-17 380 270)">
-                        <ellipse cx="380" cy="270" rx="318" ry="205" stroke="#D6B6A2" stroke-opacity=".5" stroke-width="1.6"/>
-                        <path d="M70 270C70 157 208 65 380 65C552 65 690 157 690 270" stroke="#F0C5AA" stroke-opacity=".42" stroke-width="1.8"/>
-                        <path d="M70 270C70 383 208 475 380 475C552 475 690 383 690 270" stroke="#F0C5AA" stroke-opacity=".7" stroke-width="2.2"/>
-                    </g>
-
-                    <circle cx="345" cy="164" r="47" fill="#000000" fill-opacity=".55" filter="url(#about-sphere-shadow)"/>
-                    <circle cx="345" cy="164" r="43" fill="url(#about-metal)"/>
-                    <path d="M321 137C332 124 354 120 371 131" stroke="#FFF4E8" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
-
-                    <circle cx="650" cy="374" r="38" fill="url(#about-orange-sphere)"/>
-                    <path d="M631 355C641 344 657 341 670 348" stroke="#FFB16E" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
-                    <ellipse cx="650" cy="418" rx="34" ry="8" fill="#000000" fill-opacity=".3" filter="url(#about-sphere-shadow)"/>
-                </svg>
-            </div>      </div>      </div>      </div>
+                <img
+                    class="about-hero__artwork"
+                    src="<?php echo esc_url(get_theme_file_uri('/assets/src/images/about/about-hero-orbit.webp')); ?>"
+                    alt=""
+                    width="1440"
+                    height="810"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </div>
         </div>
     </section>
 

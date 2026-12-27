@@ -119,8 +119,13 @@ function initProjectWizard() {
   });
 }
 function initLightbox() {
-  const triggers = $$('[data-lightbox-src]');
-  if (!triggers.length) return;
+  const page = $('.single-project-page');
+  const explicitTriggers = $$('[data-lightbox-src]');
+  const hasProjectImages = page && page.querySelector(
+    '.project-cover img, .project-story-block__image img, .project-editorial-content img'
+  );
+  if (!explicitTriggers.length && !hasProjectImages) return;
+
   const overlay = document.createElement('div');
   overlay.className = 'lightbox';
   overlay.setAttribute('role', 'dialog');
@@ -132,11 +137,26 @@ function initLightbox() {
   overlay.setAttribute('tabindex', '-1');
   overlay.innerHTML = '<button class="dd-icon-button lightbox-close" type="button">×</button><img alt="">';
   document.body.append(overlay);
+
   const image = $('img', overlay);
   const closeButton = $('.lightbox-close', overlay);
   closeButton.setAttribute('aria-label', closeLabel);
   let returnFocus = null;
   let previousOverflow = '';
+
+  const open = (src, alt, trigger) => {
+    if (!src) return;
+    returnFocus = trigger || document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    image.src = src;
+    image.alt = alt || 'Project image';
+    overlay.setAttribute('aria-label', image.alt ? previewLabel + ': ' + image.alt : previewLabel);
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  };
+
   const close = () => {
     if (!overlay.classList.contains('is-open')) return;
     overlay.classList.remove('is-open');
@@ -147,19 +167,53 @@ function initLightbox() {
     returnFocus?.focus();
     returnFocus = null;
   };
-  triggers.forEach((trigger) => trigger.addEventListener('click', () => {
-    returnFocus = trigger;
-    previousOverflow = document.body.style.overflow;
-    image.src = trigger.dataset.lightboxSrc;
-    image.alt = trigger.dataset.lightboxAlt || trigger.querySelector('img')?.alt || 'Project image';
-    overlay.setAttribute('aria-label', image.alt ? previewLabel + ': ' + image.alt : previewLabel);
-    overlay.setAttribute('aria-hidden', 'false');
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    closeButton.focus();
-  }));
+
+  // Existing gallery buttons keep their explicit full-size image URLs.
+  // Other editorial images on the case-study page open using their own source.
+  document.addEventListener('click', (event) => {
+    const explicit = event.target.closest('[data-lightbox-src]');
+    if (explicit) {
+      event.preventDefault();
+      open(
+        explicit.dataset.lightboxSrc,
+        explicit.dataset.lightboxAlt || explicit.querySelector('img')?.alt,
+        explicit
+      );
+      return;
+    }
+
+    const clickedImage = event.target.closest(
+      '.single-project-page .project-cover img, ' +
+      '.single-project-page .project-story-block__image img, ' +
+      '.single-project-page .project-editorial-content img'
+    );
+    if (!clickedImage || clickedImage.closest('a, button')) return;
+    event.preventDefault();
+    open(clickedImage.currentSrc || clickedImage.src, clickedImage.alt, clickedImage);
+  });
+
+  // Make standalone case-study images keyboard accessible as well.
+  if (page) {
+    $$('.project-cover img, .project-story-block__image img, .project-editorial-content img', page)
+      .forEach((item) => {
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', item.alt || previewLabel);
+      });
+    page.addEventListener('keydown', (event) => {
+      const item = event.target.closest(
+        '.project-cover img, .project-story-block__image img, .project-editorial-content img'
+      );
+      if (!item || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      open(item.currentSrc || item.src, item.alt, item);
+    });
+  }
+
   closeButton.addEventListener('click', close);
-  overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) close();
+  });
   overlay.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') {
       event.preventDefault();

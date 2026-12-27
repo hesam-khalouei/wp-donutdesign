@@ -99,6 +99,11 @@ if (!in_array($donut_theme, ['light', 'dark'], true)) {
                                     <?php echo esc_html(donut_design_text('مطالب', 'Insights')); ?>
                                 </a>
                             </li>
+                            <li>
+                                <a class="dd-nav-link" href="<?php echo esc_url(donut_design_page_url('contact')); ?>">
+                                    <?php echo esc_html(donut_design_text('تماس با ما', 'Contact')); ?>
+                                </a>
+                            </li>
                         </ul>
                         <?php
                     },

@@ -192,21 +192,6 @@
 .insights-empty .dd-section-eyebrow { margin: 0; }
 .insights-empty .dd-copy { max-width: 48ch; }
 
-.insights-end { padding-block-end: clamp(4.5rem, 8vw, 7rem); }
-.insights-end__panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2.5rem;
-  padding: clamp(2rem, 5vw, 4.5rem);
-  border-radius: var(--radius-panel);
-  background:
-    radial-gradient(ellipse at 8% 100%, color-mix(in srgb, var(--dd-accent) 8%, transparent), transparent 52%),
-    var(--dd-surface);
-}
-.insights-end__panel h2 { max-width: 22ch; text-wrap: balance; }
-.insights-end__panel .dd-section-eyebrow { margin-block-end: 1rem; }
-
 @media (max-width: 900px) {
   .insights-featured { grid-template-columns: minmax(0, 1fr); }
   .insights-featured__media { min-height: 0; aspect-ratio: 16 / 9; }
@@ -223,9 +208,43 @@
   .insights-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .insights-card { border-radius: var(--radius-card); }
   .insights-card__media { aspect-ratio: 16 / 10; }
-  .insights-end__panel { align-items: flex-start; flex-direction: column; gap: 1.5rem; border-radius: var(--radius-card); }
-  .insights-end__panel .dd-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .insights-image { transition: none !important; }
+}
+
+.insights-pagination {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+}
+.insights-pagination .page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.insights-pagination .page-numbers li { list-style: none; }
+.insights-pagination .page-numbers a,
+.insights-pagination .page-numbers span {
+  display: inline-grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: .5rem;
+  border: 1px solid var(--dd-border);
+  border-radius: 999px;
+  color: var(--dd-text);
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.insights-pagination .page-numbers a:hover,
+.insights-pagination .page-numbers .current {
+  border-color: var(--dd-accent);
+  background: var(--dd-accent);
+  color: var(--dd-on-accent);
 }

@@ -5,13 +5,6 @@
  */
 get_header();
 
-$articles = new WP_Query([
-    'post_type'           => 'post',
-    'post_status'         => 'publish',
-    'posts_per_page'      => 7,
-    'ignore_sticky_posts' => true,
-]);
-
 $lang = function_exists('pll_current_language')
     ? pll_current_language('slug')
     : substr(determine_locale(), 0, 2);
@@ -21,10 +14,21 @@ if (!in_array($lang, ['fa', 'ar', 'en'], true)) {
 }
 
 $is_rtl = $lang !== 'en';
-$project_url = function_exists('donut_design_page_url')
-    ? donut_design_page_url('start-a-project')
-    : home_url('/start-a-project/');
+$current_page = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
 
+$article_query_args = [
+    'post_type'           => 'post',
+    'post_status'         => 'publish',
+    'posts_per_page'      => 7,
+    'paged'               => $current_page,
+    'ignore_sticky_posts' => true,
+];
+
+if (function_exists('pll_current_language')) {
+    $article_query_args['lang'] = $lang;
+}
+
+$articles = new WP_Query($article_query_args);
 $read_label = donut_design_text('ادامه مطلب', 'Read article');
 ?>
 
@@ -122,6 +126,21 @@ $read_label = donut_design_text('ادامه مطلب', 'Read article');
                         </article>
                     <?php $index++; endwhile; ?>
                 </div>
+                <?php
+                $pagination = paginate_links([
+                    'total'     => $articles->max_num_pages,
+                    'current'   => $current_page,
+                    'type'      => 'list',
+                    'mid_size'  => 1,
+                    'prev_text' => '<span aria-hidden="true">←</span><span class="screen-reader-text">' . esc_html(donut_design_text('صفحه قبلی', 'Previous page')) . '</span>',
+                    'next_text' => '<span aria-hidden="true">→</span><span class="screen-reader-text">' . esc_html(donut_design_text('صفحه بعدی', 'Next page')) . '</span>',
+                ]);
+                if ($pagination) :
+                ?>
+                    <nav class="insights-pagination" aria-label="<?php echo esc_attr(donut_design_text('صفحه‌بندی نوشته‌ها', 'Article pages')); ?>">
+                        <?php echo wp_kses_post($pagination); ?>
+                    </nav>
+                <?php endif; ?>
             <?php endif; wp_reset_postdata(); ?>
         <?php else : ?>
             <div class="insights-empty dd-card">
@@ -133,15 +152,7 @@ $read_label = donut_design_text('ادامه مطلب', 'Read article');
         <?php endif; ?>
     </section>
 
-    <section class="dd-container insights-end">
-        <div class="insights-end__panel dd-card">
-            <div>
-                <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('یک ایده در ذهن دارید؟', 'HAVE SOMETHING IN MIND?')); ?></p>
-                <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('بیایید درباره‌اش حرف بزنیم.', 'Let’s turn a thought into a conversation.')); ?></h2>
-            </div>
-            <a class="dd-button dd-button--primary" href="<?php echo esc_url($project_url); ?>"><?php echo esc_html(donut_design_text('شروع یک پروژه', 'Start a project')); ?><span aria-hidden="true">↗</span></a>
-        </div>
-    </section>
+
 
 </main>
 

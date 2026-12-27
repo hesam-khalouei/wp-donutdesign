@@ -79,6 +79,17 @@ $contact_sent  = isset($_GET['sent']) ? sanitize_key(wp_unslash($_GET['sent'])) 
                         ?>
                     </p>
 
+                    <figure class="contact-details__art">
+                        <img
+                            src="<?php echo esc_url(get_theme_file_uri('assets/images/contact/contact-orbit.webp')); ?>"
+                            alt="<?php echo esc_attr(donut_design_text('حلقه‌ای سه‌بعدی نارنجی با مدارهای شناور؛ نمادی از پیوند و همکاری', 'A sculptural orange ring with floating orbital elements, symbolising connection and collaboration')); ?>"
+                            width="520"
+                            height="562"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+
                     <a class="contact-email dd-heading-3" href="#contact-form">
                         <?php echo esc_html(donut_design_text('ارسال پیام', 'Send us a message')); ?>
                         <span aria-hidden="true">↗</span>

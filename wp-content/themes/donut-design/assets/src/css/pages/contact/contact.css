@@ -196,3 +196,46 @@ html[dir="rtl"] .contact-email:hover span { transform: translate(-3px, -3px); }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Contact artwork: a rounded visual anchor that complements the form. */
+.contact-details__art {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: 520 / 562;
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 .25rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 18%, var(--dd-border));
+  border-radius: var(--radius-panel);
+  background: var(--dd-surface-raised);
+  box-shadow: var(--shadow-card);
+  isolation: isolate;
+}
+.contact-details__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.28);
+  pointer-events: none;
+}
+.contact-details__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 900px) {
+  .contact-details__art { width: min(100%, 520px); }
+}
+@media (max-width: 600px) {
+  .contact-details__art {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / .92;
+    margin-block: 1.5rem .25rem;
+    border-radius: var(--radius-card);
+  }
+  .contact-details__art img { object-position: center 48%; }
+}

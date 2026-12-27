@@ -115,7 +115,7 @@ while (have_posts()) :
         <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد', 'YOUR PROJECT COULD BE NEXT')); ?></span>
         <h2><?php echo esc_html(donut_design_text('ایده‌ای در ذهن دارید؟', 'Have something in mind?')); ?></h2>
         <p><?php echo esc_html(donut_design_text('بیایید درباره مسئله، هدف و مسیری که می‌توانیم با هم بسازیم صحبت کنیم.', 'Let’s talk about the challenge, the ambition and what we could create together.')); ?></p>
-        <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع یک پروژه', 'Start a project')); ?> ↗</a>
+        <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('contact')); ?>"><?php echo esc_html(donut_design_text('شروع یک پروژه', 'Start a project')); ?> ↗</a>
     </div></div></section>
 </main>
 <?php endwhile; get_footer();

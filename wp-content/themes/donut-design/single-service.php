@@ -18,7 +18,7 @@ while (have_posts()) :
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero py-section-y service-single-hero">
+    <section class="page-hero dd-page-intro py-section-y service-single-hero">
         <div class="dd-container">
 
             <a class="dd-text-link mb-8" href="<?php echo esc_url(get_post_type_archive_link('service')); ?>">

@@ -134,11 +134,42 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             </div>
 
             <div class="about-hero__art" aria-hidden="true">
-                <div class="about-hero__donut">
-                    <span class="about-hero__donut-core"></span>
-                    <span class="about-hero__donut-highlight"></span>
-                </div>
-                <div class="about-hero__orbit about-hero__orbit--outer"></div>
+                <svg class="about-hero__artwork" viewBox="0 0 620 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="about-panel-front" x1="180" y1="110" x2="430" y2="470" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FF9A69"/>
+                            <stop offset=".48" stop-color="#F16224"/>
+                            <stop offset="1" stop-color="#9F3519"/>
+                        </linearGradient>
+                        <linearGradient id="about-panel-side" x1="430" y1="180" x2="535" y2="430" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F98A56"/>
+                            <stop offset="1" stop-color="#6F2818"/>
+                        </linearGradient>
+                        <linearGradient id="about-glass" x1="90" y1="80" x2="330" y2="430" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F7F5F0" stop-opacity=".2"/>
+                            <stop offset="1" stop-color="#F7F5F0" stop-opacity=".015"/>
+                        </linearGradient>
+                        <filter id="about-art-shadow" x="80" y="40" width="500" height="500" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="24"/>
+                        </filter>
+                    </defs>
+                    <path d="M92 452L350 74L545 190L287 520L92 452Z" fill="#F16224" fill-opacity=".12" filter="url(#about-art-shadow)"/>
+                    <path d="M112 132L350 42L520 142L282 232L112 132Z" fill="url(#about-glass)" stroke="#F7F5F0" stroke-opacity=".22"/>
+                    <path d="M112 132V390L282 490V232L112 132Z" fill="#F7F5F0" fill-opacity=".055" stroke="#F7F5F0" stroke-opacity=".2"/>
+                    <path d="M282 232L520 142V398L282 490V232Z" fill="#F7F5F0" fill-opacity=".025" stroke="#F7F5F0" stroke-opacity=".16"/>
+                    <path d="M194 168L366 104L462 160L290 225L194 168Z" fill="#F7F5F0" fill-opacity=".12"/>
+                    <path d="M290 225V430L462 365V160L290 225Z" fill="url(#about-panel-front)"/>
+                    <path d="M462 160L520 194V398L462 365V160Z" fill="url(#about-panel-side)"/>
+                    <path d="M290 225L194 168V372L290 430V225Z" fill="#F16224" fill-opacity=".58"/>
+                    <path d="M194 372L290 430L462 365" stroke="#FFC09D" stroke-opacity=".72" stroke-width="1.5"/>
+                    <path d="M194 168L366 104L462 160" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="1.5"/>
+                    <path d="M154 96L392 8" stroke="#F16224" stroke-opacity=".55" stroke-width="1"/>
+                    <path d="M72 466L310 555" stroke="#F7F5F0" stroke-opacity=".18" stroke-width="1"/>
+                    <path d="M390 62L548 122" stroke="#F7F5F0" stroke-opacity=".24" stroke-width="1"/>
+                    <rect x="76" y="202" width="78" height="78" rx="2" transform="rotate(-20 76 202)" fill="#F7F5F0" fill-opacity=".06" stroke="#F7F5F0" stroke-opacity=".28"/>
+                    <rect x="476" y="426" width="34" height="34" rx="1" transform="rotate(18 476 426)" fill="#F16224" fill-opacity=".8"/>
+                </svg>
+                <span class="about-hero__art-index">01 <i></i> 03</span>
             </div>
         </div>
     </section>

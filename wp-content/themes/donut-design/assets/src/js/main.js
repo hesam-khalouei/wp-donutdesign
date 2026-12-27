@@ -63,27 +63,6 @@ function initNavigation() {
   });
 }
 
-function initProjectFilters() {
-  const filters = $('[data-project-filters]');
-  if (!filters) return;
-  const cards = $$('[data-project-card]');
-  filters.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    const filter = button.dataset.filter;
-    $('[data-filter]', filters).forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('is-active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    cards.forEach((card) => {
-      const categories = (card.dataset.categories || '').split(' ').filter(Boolean);
-      const visible = filter === 'all' || categories.includes(filter);
-      card.hidden = !visible;
-    });
-  });
-}
-
 function initProjectWizard() {
   const form = $('[data-project-wizard]');
   if (!form) return;
@@ -212,7 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('js-ready');
   initTheme();
   initNavigation();
-  initProjectFilters();
   initProjectWizard();
   initLightbox();
   initReveal();

@@ -1,56 +1,34 @@
-
 <?php
-$project_categories = wp_get_post_terms(
-    get_the_ID(),
-    'project_category',
-    ['fields' => 'slugs']
-);
-
-if (is_wp_error($project_categories)) {
-    $project_categories = [];
+$project_terms = get_the_terms(get_the_ID(), 'project_category');
+if (is_wp_error($project_terms) || !is_array($project_terms)) {
+    $project_terms = [];
 }
+$client = get_post_meta(get_the_ID(), '_project_client', true);
+$year = get_post_meta(get_the_ID(), '_project_year', true);
 ?>
-
-<article
-    <?php post_class('project-card dd-card reveal'); ?>
-    data-project-card
-    data-categories="<?php echo esc_attr(implode(' ', $project_categories)); ?>"
->
-    <a
-        class="project-image dd-card-media dd-card-link aspect-[1.42] rounded-t-card"
-        href="<?php the_permalink(); ?>"
-        aria-label="<?php echo esc_attr(get_the_title()); ?>"
-    >
+<article <?php post_class('projects-card dd-card reveal'); ?>>
+    <a class="projects-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
         <?php if (has_post_thumbnail()) : ?>
-            <?php the_post_thumbnail('large', ['loading' => 'lazy']); ?>
+            <?php the_post_thumbnail('large', ['class' => 'projects-card__image', 'loading' => 'lazy']); ?>
         <?php else : ?>
-            <span class="image-placeholder"><b>d.</b></span>
+            <span class="projects-card__placeholder" aria-hidden="true"><span>d.</span></span>
         <?php endif; ?>
-
-        <span class="image-arrow" aria-hidden="true">↗</span>
+        <span class="projects-card__open" aria-hidden="true">↗</span>
     </a>
-
-    <div class="project-card-meta flex items-start justify-between gap-5 px-5 pb-5 pt-4">
-        <div class="project-card-info flex min-w-0 flex-col gap-1">
-            <h3 class="dd-heading-3 m-0">
-                <a class="dd-card-link" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-            </h3>
-
-            <?php
-            $client = get_post_meta(get_the_ID(), '_project_client', true);
-
-            if ($client) :
-            ?>
-                <p class="dd-meta"><?php echo esc_html($client); ?></p>
-            <?php endif; ?>
-        </div>
-
-        <?php
-        $year = get_post_meta(get_the_ID(), '_project_year', true);
-
-        if ($year) :
-        ?>
-            <span class="project-year dd-meta"><?php echo esc_html($year); ?></span>
+    <div class="projects-card__body">
+        <?php if ($project_terms) : ?>
+            <div class="projects-card__categories">
+                <?php foreach (array_slice($project_terms, 0, 2) as $term) : ?>
+                    <span><?php echo esc_html($term->name); ?></span>
+                <?php endforeach; ?>
+            </div>
         <?php endif; ?>
+        <div class="projects-card__details">
+            <div class="projects-card__copy">
+                <h3 class="dd-heading-3 projects-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                <?php if ($client) : ?><p class="dd-meta projects-card__client"><?php echo esc_html($client); ?></p><?php endif; ?>
+            </div>
+            <?php if ($year) : ?><span class="projects-card__year dd-meta"><?php echo esc_html($year); ?></span><?php endif; ?>
+        </div>
     </div>
 </article>

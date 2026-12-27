@@ -191,3 +191,111 @@ add_action(
     'save_post_project',
     'donut_design_save_project_media'
 );
+
+
+/**
+ * Reliable gallery picker fallback.
+ * Keep the picker available even if the theme's external admin script fails to load.
+ */
+function donut_design_project_gallery_picker_fallback() {
+    $screen = get_current_screen();
+
+    if (!$screen || $screen->post_type !== 'project' || !in_array($screen->base, ['post', 'post-new'], true)) {
+        return;
+    }
+    ?>
+    <script>
+    (function () {
+        if (window.donutProjectGalleryFallbackBound) return;
+        window.donutProjectGalleryFallbackBound = true;
+
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest('#donut-select-gallery');
+            if (!button) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+            if (!window.wp || !wp.media) {
+                window.alert('کتابخانه رسانه وردپرس بارگذاری نشده است. صفحه را تازه‌سازی کن و دوباره تلاش کن.');
+                return;
+            }
+
+            var input = document.getElementById('donut-project-gallery');
+            var preview = document.getElementById('donut-project-gallery-preview');
+            var count = document.getElementById('donut-project-gallery-count');
+            if (!input || !preview || !count) return;
+
+            var frame = wp.media({
+                frame: 'select',
+                title: 'انتخاب چند تصویر برای گالری پروژه',
+                button: { text: 'افزودن تصاویر انتخاب‌شده' },
+                library: { type: 'image' },
+                multiple: true
+            });
+
+            var update = function () {
+                var ids = [];
+                preview.querySelectorAll('[data-id]').forEach(function (item, index) {
+                    ids.push(item.getAttribute('data-id'));
+                    var order = item.querySelector('.donut-gallery-order');
+                    if (order) order.textContent = String(index + 1);
+                });
+                input.value = ids.join(',');
+                count.textContent = ids.length + ' تصویر انتخاب شده';
+            };
+
+            frame.on('open', function () {
+                var selection = frame.state().get('selection');
+                selection.reset();
+                preview.querySelectorAll('[data-id]').forEach(function (item) {
+                    var attachment = wp.media.attachment(item.getAttribute('data-id'));
+                    selection.add(attachment);
+                    attachment.fetch();
+                });
+            });
+
+            frame.on('select', function () {
+                frame.state().get('selection').each(function (attachment) {
+                    var image = attachment.toJSON();
+                    var id = String(image.id);
+                    if (!id || preview.querySelector('[data-id="' + id + '"]')) return;
+
+                    var thumbnail = image.sizes && image.sizes.thumbnail ? image.sizes.thumbnail.url : image.url;
+                    var item = document.createElement('div');
+                    item.setAttribute('data-id', id);
+                    item.style.cssText = 'position:relative;width:116px;cursor:move;';
+
+                    var order = document.createElement('span');
+                    order.className = 'donut-gallery-order';
+                    order.textContent = String(preview.querySelectorAll('[data-id]').length + 1);
+                    order.style.cssText = 'display:grid;place-items:center;position:absolute;z-index:1;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:#1d2327;color:#fff;font-size:12px;font-weight:700;';
+
+                    var remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'donut-gallery-remove';
+                    remove.setAttribute('aria-label', 'حذف این تصویر');
+                    remove.textContent = '×';
+                    remove.style.cssText = 'position:absolute;z-index:2;top:4px;right:4px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#fff;color:#b32d2e;font-size:18px;line-height:1;cursor:pointer;';
+
+                    var img = document.createElement('img');
+                    img.alt = '';
+                    img.src = thumbnail;
+                    img.style.cssText = 'display:block;width:116px;height:116px;object-fit:cover;border:1px solid #dcdcde;border-radius:10px;';
+
+                    item.appendChild(order);
+                    item.appendChild(remove);
+                    item.appendChild(img);
+                    preview.appendChild(item);
+                });
+                update();
+            });
+
+            frame.open();
+        }, true);
+    })();
+    </script>
+    <?php
+}
+add_action('admin_footer', 'donut_design_project_gallery_picker_fallback', 99);

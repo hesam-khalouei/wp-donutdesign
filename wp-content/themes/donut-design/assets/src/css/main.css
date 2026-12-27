@@ -323,6 +323,8 @@
   --dd-accent-hover: var(--orange-dark);
   --dd-on-accent: #ffffff;
   --dd-focus: var(--orange);
+  /* One consistent offset from the floating header to page-intro content. */
+  --dd-page-top-space: clamp(2.5rem, 6vw, 5.5rem);
   --dd-elevation: var(--shadow);
   /* Font Families */
   --font-fa: 'IRANYekanXFaNum', Tahoma, sans-serif;
@@ -1823,9 +1825,14 @@ html[lang^='fa'] h3 {
 }
 
 
+/* Shared first-content offset for editorial page introductions. */
+.dd-page-intro {
+  padding-block-start: var(--dd-page-top-space);
+}
+
 /* SERVICES ARCHIVE — editorial service flow + spacious collaboration close */
 .services-archive{overflow:clip}
-.services-hero{position:relative;isolation:isolate;padding-block:clamp(4.5rem,9vw,8rem) clamp(4rem,7vw,6.5rem);background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--dd-accent) 7%,transparent),transparent 34%),var(--dd-canvas)}
+.services-hero{position:relative;isolation:isolate;padding-block:var(--dd-page-top-space) clamp(4rem,7vw,6.5rem);background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--dd-accent) 7%,transparent),transparent 34%),var(--dd-canvas)}
 .services-hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:clamp(2.5rem,7vw,7rem)}
 .services-hero-copy{position:relative;z-index:2;max-width:720px}
 .services-hero-copy h1{max-width:14ch;margin-block:1.25rem 0;line-height:1.08}
@@ -1864,7 +1871,7 @@ html[dir=rtl] .services-approach-heading h2 em{font-family:var(--font-fa);letter
 .services-approach-note{padding-top:1rem;border-top:1px solid var(--dd-border);color:var(--dd-text-subtle);font:600 .65rem/1.5 var(--font-en);letter-spacing:.1em}
 html[dir=rtl] .services-approach-note{font-family:var(--font-fa);letter-spacing:0;font-size:.75rem}
 @media(max-width:900px){.services-hero-layout{grid-template-columns:1fr;gap:1rem}.services-hero-copy{max-width:760px}.services-hero-art{max-width:500px;width:100%;margin-top:1rem}.services-approach-panel{grid-template-columns:1fr;gap:1.75rem}}
-@media(max-width:600px){.services-hero{padding-block:3.75rem 3rem}.services-hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.services-hero-actions{align-items:flex-start;flex-direction:column}.services-hero-art{min-height:370px;max-width:410px;padding:35px 2% 55px 8%;gap:12px}.services-flow-rail{inset-inline-start:calc(8% + 20px)}.services-flow-card{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;min-height:88px;padding:14px}.services-flow-number{width:34px;height:34px}.services-flow-symbol{width:32px;height:32px}.services-flow-card--design{margin-inline-start:5%}.services-flow-card--technology{margin-inline-start:10%}.services-flow-footnote{font-size:.52rem}.services-list-heading{align-items:flex-start}.services-end-section{padding-block:3.5rem}.services-approach-panel{padding:1.5rem;border-radius:var(--radius-card)}}
+@media(max-width:600px){.services-hero{padding-block-end:3rem}.services-hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.services-hero-actions{align-items:flex-start;flex-direction:column}.services-hero-art{min-height:370px;max-width:410px;padding:35px 2% 55px 8%;gap:12px}.services-flow-rail{inset-inline-start:calc(8% + 20px)}.services-flow-card{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;min-height:88px;padding:14px}.services-flow-number{width:34px;height:34px}.services-flow-symbol{width:32px;height:32px}.services-flow-card--design{margin-inline-start:5%}.services-flow-card--technology{margin-inline-start:10%}.services-flow-footnote{font-size:.52rem}.services-list-heading{align-items:flex-start}.services-end-section{padding-block:3.5rem}.services-approach-panel{padding:1.5rem;border-radius:var(--radius-card)}}
 @media(prefers-reduced-motion:reduce){.services-flow-card{transition:none!important}}
 
 /* Services archive card count: four items form a balanced 2×2 grid.

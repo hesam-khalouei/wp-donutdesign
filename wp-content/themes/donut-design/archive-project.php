@@ -7,7 +7,7 @@ get_header();
 
 $lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
 $is_rtl = $lang !== 'en';
-$current_page = max(1, (int) get_query_var('paged'));
+$current_page = isset($_GET['project_page']) ? max(1, absint($_GET['project_page'])) : 1;
 $archive_url = get_post_type_archive_link('project');
 $active_category = isset($_GET['project_category_filter'])
     ? sanitize_title(wp_unslash($_GET['project_category_filter']))
@@ -59,6 +59,10 @@ if (!$projects_query->have_posts() && isset($project_query_args['lang'])) {
 
 $project_count = (int) $projects_query->found_posts;
 $pagination_args = [
+    // Use a query-string page parameter: Polylang/CPT rewrite rules may not
+    // register /projects/page/2/ consistently on localized archive URLs.
+    'base'      => esc_url_raw(add_query_arg('project_page', '%#%', $archive_url)),
+    'format'    => '',
     'total'     => max(1, (int) $projects_query->max_num_pages),
     'current'   => $current_page,
     'mid_size'  => 1,

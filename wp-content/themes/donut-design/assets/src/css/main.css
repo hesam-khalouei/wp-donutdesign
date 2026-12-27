@@ -1809,3 +1809,15 @@ html[lang^='fa'] h3 {
     max-height: 100px;
   }
 }
+
+
+/* Header CTA uses the same 44px control height as the theme toggle. */
+.site-header .header-cta.dd-button,
+.site-header .header-cta .dd-button,
+.site-header a.header-cta {
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 14px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}

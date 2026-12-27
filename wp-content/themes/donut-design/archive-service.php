@@ -20,12 +20,12 @@ $service_count = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_q
     <span class="dd-meta services-hero-note"><?php echo esc_html(donut_design_text('همکاری مستقل، متناسب با نیاز هر پروژه','Independent studio · tailored to each project')); ?></span>
    </div>
   </div>
-  <div class="services-hero-art" aria-hidden="true">
-   <div class="services-art-grid"></div><div class="services-art-glow"></div>
-   <div class="services-art-orbit services-art-orbit--one"></div><div class="services-art-orbit services-art-orbit--two"></div>
-   <div class="services-art-core"><span class="services-art-core-inner"></span><span class="services-art-core-light"></span></div>
-   <span class="services-art-node services-art-node--one"></span><span class="services-art-node services-art-node--two"></span><span class="services-art-node services-art-node--three"></span>
-   <span class="services-art-label services-art-label--top">STRATEGY</span><span class="services-art-label services-art-label--bottom">DESIGN · BUILD</span><span class="services-art-caption">IDEA <span>→</span> IMPACT</span>
+  <div class="services-hero-art" aria-label="<?php echo esc_attr(donut_design_text('سه مرحله‌ی پیوسته از شناخت مسئله تا ساخت راه‌حل','Three connected stages from understanding the challenge to building the solution')); ?>">
+   <div class="services-flow-rail" aria-hidden="true"></div>
+   <div class="services-flow-card services-flow-card--strategy"><span class="services-flow-number">01</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('استراتژی','STRATEGY')); ?></strong><small><?php echo esc_html(donut_design_text('شناخت و جهت‌دهی','DISCOVER &amp; DEFINE')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">↗</span></div>
+   <div class="services-flow-card services-flow-card--design"><span class="services-flow-number">02</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('طراحی','DESIGN')); ?></strong><small><?php echo esc_html(donut_design_text('ایده‌پردازی و تجربه','IDEATE &amp; DESIGN')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">✳</span></div>
+   <div class="services-flow-card services-flow-card--technology"><span class="services-flow-number">03</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('فناوری','TECHNOLOGY')); ?></strong><small><?php echo esc_html(donut_design_text('ساخت و بهبود','BUILD &amp; EVOLVE')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">⌘</span></div>
+   <div class="services-flow-footnote"><span class="services-flow-footnote-line"></span><span><?php echo esc_html(donut_design_text('یک مسیر منسجم، با تخصص‌های درست','ONE CONNECTED PROCESS · THE RIGHT EXPERTISE')); ?></span></div>
   </div>
  </div>
 </section>
@@ -38,10 +38,14 @@ $service_count = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_q
   <?php endif; ?></div><?php the_posts_pagination(); ?>
  </div>
 </section>
-<section class="services-end-section dd-section"><div class="dd-container"><div class="services-end-panel">
- <div class="services-end-mark" aria-hidden="true">✳</div><div class="services-end-copy"><p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('قدم بعدی','YOUR NEXT STEP')); ?></p>
- <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('نیاز شما شاید ترکیبی از این‌ها باشد.','Your challenge may need a mix of these.')); ?></h2>
- <p class="dd-copy"><?php echo esc_html(donut_design_text('با مسئله و هدف‌تان شروع می‌کنیم و مسیر همکاری را متناسب با آن شکل می‌دهیم.','We start with your challenge and goals, then shape the right collaboration around them.')); ?></p></div>
- <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو','Start a conversation')); ?><span aria-hidden="true"><?php echo is_rtl() ? '←' : '→'; ?></span></a>
-</div></div></section>
+<section class="services-end-section dd-section" aria-labelledby="services-approach-title">
+ <div class="dd-container"><div class="services-approach-panel">
+  <div class="services-approach-heading"><p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('شیوه‌ی همکاری','HOW WE WORK')); ?></p>
+   <h2 id="services-approach-title" class="dd-heading-2"><?php echo wp_kses_post(donut_design_text('هسته‌ای ثابت،<br><em>تخصص‌های متناسب.</em>','A focused core,<br><em>the right expertise.</em>')); ?></h2>
+  </div>
+  <div class="services-approach-body"><p class="dd-copy"><?php echo esc_html(donut_design_text('شما مستقیماً با مسئول پروژه در ارتباط هستید. بسته به نیاز هر کار، متخصصان مناسب را کنار هم می‌آوریم؛ بدون پیچیدگی یک ساختار بزرگ و بدون تحمیل یک تیم ثابت به همه‌ی پروژه‌ها.','You work directly with the project lead. We bring in the right specialists for each brief — without the overhead of a large agency or a one-size-fits-all team.')); ?></p>
+   <span class="services-approach-note"><?php echo esc_html(donut_design_text('همکاری چابک · تیم متناسب با پروژه','LEAN COLLABORATION · PROJECT-LED TEAM')); ?></span>
+  </div>
+ </div></div>
+</section>
 </main><?php get_footer(); ?>

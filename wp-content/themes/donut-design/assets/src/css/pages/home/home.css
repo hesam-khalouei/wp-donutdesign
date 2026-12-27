@@ -2,27 +2,9 @@
    FOUNDATION
 ========================================================= */
 
-/* Shared component appearance, type scale and spacing live in components.css.
-   This file is reserved for homepage-specific composition and motion. */
-
+/* The homepage content follows the global page and theme tokens.
+   Only the immersive hero below receives its own dark art direction. */
 #v3 {
-  /* Homepage immersive theme — semantic tokens are the source of truth. */
-  --dd-canvas: #07070a;
-  --dd-surface: #14120f;
-  --dd-surface-raised: #100e0b;
-  --dd-text: #f3efe8;
-  --dd-text-muted: #9b968c;
-  --dd-text-subtle: var(--dd-text-muted);
-  --dd-border: #f3efe822;
-  --dd-accent: #ff5a2a;
-  --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-  --dd-on-accent: #fff;
-  --dd-focus: var(--dd-accent);
-  --dd-elevation: 0 24px 70px color-mix(in srgb, var(--dd-canvas) 70%, #000);
-  --dd-selected-bg: var(--dd-text);
-  --dd-selected-text: var(--dd-canvas);
-
-  /* Legacy artwork aliases — never use these for new UI components. */
   --bg: var(--dd-canvas);
   --bg2: var(--dd-surface-raised);
   --ink: var(--dd-text);
@@ -42,87 +24,6 @@
     color 0.6s;
   position: relative;
   isolation: isolate;
-}
-
-/* Light theme inherits the same semantic contract with a warm paper palette. */
-#v3[data-theme='light'],
-html[data-theme='light'] #v3,
-body[data-theme='light'] #v3,
-html.light-theme #v3,
-body.light-theme #v3,
-html.theme-light #v3,
-body.theme-light #v3,
-html.is-light #v3,
-body.is-light #v3 {
-  --dd-canvas: #f6f2ea;
-  --dd-surface: #fffdf8;
-  --dd-surface-raised: #ece6da;
-  --dd-text: #15120e;
-  --dd-text-muted: #6b6459;
-  --dd-text-subtle: var(--dd-text-muted);
-  --dd-border: #15120e22;
-  --dd-accent: #e0401a;
-  --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-  --dd-on-accent: #fff;
-  --dd-focus: var(--dd-accent);
-  --dd-elevation: 0 24px 70px rgba(54, 39, 22, 0.10);
-  --dd-selected-bg: var(--dd-text);
-  --dd-selected-text: var(--dd-canvas);
-
-  --bg: var(--dd-canvas);
-  --bg2: var(--dd-surface-raised);
-  --ink: var(--dd-text);
-  --mute: var(--dd-text-muted);
-  --acc: var(--dd-accent);
-  --acc2: var(--dd-accent-hover);
-  --line: var(--dd-border);
-  --card: var(--dd-surface);
-  --on-acc: var(--dd-on-accent);
-}
-
-#v3 * {
-  box-sizing: border-box;
-}
-
-#v3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-#v3.is-rtl {
-  font-family: var(--font-fa), system-ui, sans-serif;
-}
-
-#v3.is-ltr {
-  font-family: var(--font-en), Arial, sans-serif;
-}
-
-@media (prefers-color-scheme: light) {
-  html[data-theme='system'] #v3 {
-    --dd-canvas: #f6f2ea;
-    --dd-surface: #fffdf8;
-    --dd-surface-raised: #ece6da;
-    --dd-text: #15120e;
-    --dd-text-muted: #6b6459;
-    --dd-text-subtle: var(--dd-text-muted);
-    --dd-border: #15120e22;
-    --dd-accent: #e0401a;
-    --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-    --dd-on-accent: #fff;
-    --dd-focus: var(--dd-accent);
-    --dd-elevation: 0 24px 70px rgba(54, 39, 22, 0.10);
-    --dd-selected-bg: var(--dd-text);
-    --dd-selected-text: var(--dd-canvas);
-    --bg: var(--dd-canvas);
-    --bg2: var(--dd-surface-raised);
-    --ink: var(--dd-text);
-    --mute: var(--dd-text-muted);
-    --acc: var(--dd-accent);
-    --acc2: var(--dd-accent-hover);
-    --line: var(--dd-border);
-    --card: var(--dd-surface);
-    --on-acc: var(--dd-on-accent);
-  }
 }
 
 /* Unclassed content receives safe defaults; shared type classes own their rhythm. */
@@ -182,9 +83,37 @@ body.is-light #v3 {
 ========================================================= */
 
 .v3-hero {
+  /* The immersive treatment is intentionally limited to the Home hero. */
+  --dd-canvas: #111210;
+  --dd-surface: #1b1c19;
+  --dd-surface-raised: #242520;
+  --dd-text: #f3efe8;
+  --dd-text-muted: #c1bbb1;
+  --dd-text-subtle: #a49d93;
+  --dd-border: rgba(243, 239, 232, 0.14);
+  --dd-accent: #ff7448;
+  --dd-accent-hover: #e85f35;
+  --dd-on-accent: #ffffff;
+  --dd-focus: var(--dd-accent);
+  --dd-elevation: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --dd-selected-bg: var(--dd-text);
+  --dd-selected-text: var(--dd-canvas);
+
+  --bg: var(--dd-canvas);
+  --bg2: var(--dd-surface-raised);
+  --ink: var(--dd-text);
+  --mute: var(--dd-text-muted);
+  --acc: var(--dd-accent);
+  --acc2: var(--dd-accent-hover);
+  --line: var(--dd-border);
+  --card: var(--dd-surface);
+  --on-acc: var(--dd-on-accent);
+
   position: relative;
   height: 190vh;
   isolation: isolate;
+  background: var(--dd-canvas);
+  color: var(--dd-text);
 }
 
 .v3-hero-stick {

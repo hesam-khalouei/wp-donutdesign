@@ -6,7 +6,7 @@ get_header();
 $contact_page = get_page_by_path('contact', OBJECT, 'page');
 $contact_id = $contact_page && function_exists('pll_get_post') ? pll_get_post($contact_page->ID) : 0;
 $contact_url = $contact_id ? get_permalink($contact_id) : ($contact_page ? get_permalink($contact_page->ID) : home_url('/contact/'));
-$service_count = (int) wp_count_posts('service')->publish;
+$service_count = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_query']->found_posts : 0;
 ?>
 <main id="main-content" class="inner-page services-archive">
 <section class="services-hero" aria-labelledby="services-title">

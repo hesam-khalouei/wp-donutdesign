@@ -60,6 +60,11 @@
   @apply min-h-10 px-4 text-xs;
 }
 
+/* Compact action size for dense contexts such as the desktop header. */
+.dd-button--compact {
+  @apply min-h-9 px-3 text-xs;
+}
+
 .dd-button--lg {
   @apply min-h-14 px-7 text-base;
 }

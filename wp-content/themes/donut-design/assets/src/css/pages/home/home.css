@@ -742,3 +742,26 @@ body.is-light #v3 {
     margin-top: 28px;
   }
 }
+
+
+/* Hero calls-to-action must sit above both decorative particle canvases. */
+.v3-hero {
+  isolation: isolate;
+}
+
+.v3-hero-stick {
+  position: sticky;
+  isolation: isolate;
+}
+
+.v3-hero-actions,
+.v3-hero-actions .dd-button,
+.v3-hero-actions a {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+}
+
+.v3-hero-actions {
+  pointer-events: auto;
+}

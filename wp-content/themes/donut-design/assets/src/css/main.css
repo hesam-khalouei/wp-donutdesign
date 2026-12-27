@@ -244,6 +244,7 @@
 @import './pages/home/home.css';
 @import './pages/about/about.css';
 @import './components.css';
+@import './pages/contact/contact.css';
 @source '../../../**/*.php';
 @source '../../../**/*.js';
 

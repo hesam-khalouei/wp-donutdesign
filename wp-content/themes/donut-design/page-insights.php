@@ -1,14 +1,15 @@
 <?php
 /**
  * Template Name: Donut Insights
- * Editorial listing built from the shared design system.
+ * Editorial journal listing for Donut Design.
  */
 get_header();
 
 $articles = new WP_Query([
-    'post_type'      => 'post',
-    'post_status'    => 'publish',
-    'posts_per_page' => 9,
+    'post_type'           => 'post',
+    'post_status'         => 'publish',
+    'posts_per_page'      => 7,
+    'ignore_sticky_posts' => true,
 ]);
 
 $lang = function_exists('pll_current_language')
@@ -20,75 +21,125 @@ if (!in_array($lang, ['fa', 'ar', 'en'], true)) {
 }
 
 $is_rtl = $lang !== 'en';
-$contact = function_exists('donut_design_page_url')
+$project_url = function_exists('donut_design_page_url')
     ? donut_design_page_url('start-a-project')
     : home_url('/start-a-project/');
+
+$read_label = donut_design_text('ادامه مطلب', 'Read article');
 ?>
 
-<main id="main-content" class="dd-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
+<main id="main-content" class="dd-page insights-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
 
-    <header class="dd-container dd-page-intro pb-16 md:pb-20">
-        <div class="max-w-4xl">
-            <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('یادداشت‌ها و ایده‌ها', 'Thoughts and ideas')); ?></p>
-            <h1 class="dd-display max-w-[16ch]"><?php echo wp_kses_post(donut_design_text('فکرهایی برای<br><span class="text-brand">فردای بهتر.</span>', 'Ideas for<br><span class="text-brand">a better tomorrow.</span>')); ?></h1>
-            <p class="dd-copy mt-7 max-w-3xl text-lg md:mt-9 md:text-xl"><?php echo esc_html(donut_design_text('نگاه‌ها، تجربه‌ها و آموخته‌های ما درباره طراحی، برند، محصول و فناوری.', 'Perspectives and lessons on design, brands, products and technology.')); ?></p>
+    <header class="insights-hero">
+        <div class="dd-container insights-hero__inner">
+            <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('مجله دونات', 'THE DONUT JOURNAL')); ?></p>
+            <h1 class="dd-display insights-hero__title">
+                <?php
+                echo wp_kses_post(
+                    donut_design_text(
+                        'ایده‌ها،<br><span>نگاه‌ها و تجربه‌ها.</span>',
+                        'Ideas, <br><span>perspectives & practice.</span>'
+                    )
+                );
+                ?>
+            </h1>
+            <p class="dd-copy insights-hero__description">
+                <?php echo esc_html(donut_design_text(
+                    'یادداشت‌هایی درباره طراحی، برند، محصول و فناوری؛ چیزهایی که می‌آموزیم و با شما به اشتراک می‌گذاریم.',
+                    'Notes on design, brands, products and technology — what we learn, question and share along the way.'
+                )); ?>
+            </p>
+            <div class="insights-hero__foot">
+                <span class="insights-hero__rule" aria-hidden="true"></span>
+                <span class="dd-meta"><?php echo esc_html(donut_design_text('فکر کردن. ساختن. بهتر کردن.', 'THINK · MAKE · MAKE BETTER')); ?></span>
+            </div>
         </div>
     </header>
 
-    <section class="dd-container pb-20 md:pb-28">
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <?php if ($articles->have_posts()) : ?>
-                <?php while ($articles->have_posts()) : $articles->the_post(); ?>
-                    <?php
-                    $cats = get_the_category();
-                    $is_lead = $articles->current_post === 0;
-                    ?>
-                    <article class="dd-card dd-card--interactive flex min-w-0 flex-col overflow-hidden <?php echo $is_lead ? 'sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-2' : ''; ?>">
-                        <a class="group relative block aspect-[4/3] overflow-hidden bg-surface-raised <?php echo $is_lead ? 'lg:aspect-auto lg:min-h-96' : ''; ?>" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-                            <?php if (has_post_thumbnail()) : ?>
-                                <?php the_post_thumbnail('large', ['loading' => 'lazy', 'class' => 'size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]']); ?>
-                            <?php else : ?>
-                                <span class="grid size-full place-items-center text-5xl font-semibold text-brand" aria-hidden="true">✳</span>
-                            <?php endif; ?>
-                        </a>
-
-                        <div class="flex min-w-0 flex-1 flex-col items-start gap-4 p-6 md:p-8">
-                            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span class="dd-meta"><?php echo esc_html(get_the_date()); ?></span>
-                                <?php if ($cats) : ?>
-                                    <span class="dd-meta"><?php echo esc_html($cats[0]->name); ?></span>
-                                <?php endif; ?>
-                            </div>
-
-                            <h2 class="<?php echo $is_lead ? 'dd-heading-2' : 'dd-heading-3'; ?>">
-                                <a class="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                            </h2>
-
-                            <p class="dd-copy"><?php echo esc_html(get_the_excerpt()); ?></p>
-
-                            <a class="dd-text-link mt-auto" href="<?php the_permalink(); ?>">
-                                <?php echo esc_html(donut_design_text('ادامه مطلب', 'Read article')); ?>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </article>
-                <?php endwhile; wp_reset_postdata(); ?>
-            <?php else : ?>
-                <div class="dd-card col-span-full px-6 py-16 text-center md:px-10">
-                    <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('یادداشت‌های دونات به‌زودی منتشر می‌شوند.', 'Fresh insights are coming soon.')); ?></h2>
-                    <p class="dd-copy mx-auto mt-4 max-w-xl"><?php echo esc_html(donut_design_text('مقاله‌ها را از بخش نوشته‌ها در پیشخوان وردپرس اضافه کنید.', 'Publish articles from Posts in your WordPress dashboard.')); ?></p>
+    <section class="dd-container insights-feed" aria-label="<?php echo esc_attr(donut_design_text('آخرین یادداشت‌ها', 'Latest articles')); ?>">
+        <?php if ($articles->have_posts()) : ?>
+            <?php
+            $articles->the_post();
+            $featured_categories = get_the_category();
+            ?>
+            <article class="insights-featured dd-card">
+                <a class="insights-featured__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('خواندن: %s', 'Read: %s'), get_the_title())); ?>">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <?php the_post_thumbnail('large', ['loading' => 'eager', 'fetchpriority' => 'high', 'class' => 'insights-image']); ?>
+                    <?php else : ?>
+                        <span class="insights-image-placeholder" aria-hidden="true"><span>✳</span></span>
+                    <?php endif; ?>
+                    <span class="insights-featured__index" aria-hidden="true">01</span>
+                </a>
+                <div class="insights-featured__body">
+                    <div class="insights-article-meta">
+                        <time class="dd-meta" datetime="<?php echo esc_attr(get_the_date(DATE_W3C)); ?>"><?php echo esc_html(get_the_date()); ?></time>
+                        <?php if (!empty($featured_categories)) : ?>
+                            <span class="insights-article-meta__separator" aria-hidden="true"></span>
+                            <span class="dd-meta"><?php echo esc_html($featured_categories[0]->name); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <p class="dd-meta dd-meta--brand"><?php echo esc_html(donut_design_text('یادداشت منتخب', 'FEATURED ARTICLE')); ?></p>
+                    <h2 class="dd-heading-2 insights-featured__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+                    <p class="dd-copy insights-featured__excerpt"><?php echo esc_html(get_the_excerpt() ?: wp_trim_words(wp_strip_all_tags(get_the_content()), 34)); ?></p>
+                    <a class="dd-text-link insights-read-link" href="<?php the_permalink(); ?>"><?php echo esc_html($read_label); ?><span aria-hidden="true">↗</span></a>
                 </div>
-            <?php endif; ?>
-        </div>
+            </article>
+
+            <?php if ($articles->have_posts()) : ?>
+                <div class="insights-list-heading">
+                    <div>
+                        <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('از تازه‌ترین نوشته‌ها', 'MORE TO EXPLORE')); ?></p>
+                        <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('بیشتر بخوانید.', 'Keep exploring.')); ?></h2>
+                    </div>
+                    <span class="dd-meta"><?php echo esc_html(donut_design_text('یادداشت‌ها و دیدگاه‌ها', 'NOTES & PERSPECTIVES')); ?></span>
+                </div>
+
+                <div class="insights-grid">
+                    <?php $index = 2; while ($articles->have_posts()) : $articles->the_post(); ?>
+                        <?php $categories = get_the_category(); ?>
+                        <article class="insights-card dd-card dd-card--interactive">
+                            <a class="insights-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('خواندن: %s', 'Read: %s'), get_the_title())); ?>">
+                                <?php if (has_post_thumbnail()) : ?>
+                                    <?php the_post_thumbnail('medium_large', ['loading' => 'lazy', 'class' => 'insights-image']); ?>
+                                <?php else : ?>
+                                    <span class="insights-image-placeholder" aria-hidden="true"><span>✳</span></span>
+                                <?php endif; ?>
+                                <span class="insights-card__index" aria-hidden="true"><?php echo esc_html(sprintf('%02d', $index)); ?></span>
+                            </a>
+                            <div class="insights-card__body">
+                                <div class="insights-article-meta">
+                                    <time class="dd-meta" datetime="<?php echo esc_attr(get_the_date(DATE_W3C)); ?>"><?php echo esc_html(get_the_date()); ?></time>
+                                    <?php if (!empty($categories)) : ?>
+                                        <span class="insights-article-meta__separator" aria-hidden="true"></span>
+                                        <span class="dd-meta"><?php echo esc_html($categories[0]->name); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <h3 class="dd-heading-3 insights-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                                <p class="dd-copy insights-card__excerpt"><?php echo esc_html(get_the_excerpt() ?: wp_trim_words(wp_strip_all_tags(get_the_content()), 22)); ?></p>
+                                <a class="dd-text-link insights-read-link" href="<?php the_permalink(); ?>"><?php echo esc_html($read_label); ?><span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                    <?php $index++; endwhile; ?>
+                </div>
+            <?php endif; wp_reset_postdata(); ?>
+        <?php else : ?>
+            <div class="insights-empty dd-card">
+                <span class="insights-empty__mark" aria-hidden="true">✳</span>
+                <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('به‌زودی در مجله دونات', 'COMING SOON')); ?></p>
+                <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('یادداشت‌های تازه در راه‌اند.', 'Fresh perspectives are on the way.')); ?></h2>
+                <p class="dd-copy"><?php echo esc_html(donut_design_text('به‌زودی نوشته‌ها و تجربه‌هایمان را اینجا با شما به اشتراک می‌گذاریم.', 'We’ll be sharing our ideas, learnings and perspectives here soon.')); ?></p>
+            </div>
+        <?php endif; ?>
     </section>
 
-    <section class="dd-container pb-20 md:pb-28">
-        <div class="dd-card bg-surface-raised p-7 md:p-12 lg:p-16">
-            <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('برای ساختن آماده‌اید؟', 'Ready to make something?')); ?></p>
-            <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-                <h2 class="dd-heading-2 max-w-3xl"><?php echo esc_html(donut_design_text('چیزی برای ساختن دارید؟', 'Have something to build?')); ?></h2>
-                <a class="dd-button dd-button--primary shrink-0" href="<?php echo esc_url($contact); ?>"><?php echo esc_html(donut_design_text('شروع گفتگو', 'Start a conversation')); ?><span aria-hidden="true">↗</span></a>
+    <section class="dd-container insights-end">
+        <div class="insights-end__panel dd-card">
+            <div>
+                <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('یک ایده در ذهن دارید؟', 'HAVE SOMETHING IN MIND?')); ?></p>
+                <h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('بیایید درباره‌اش حرف بزنیم.', 'Let’s turn a thought into a conversation.')); ?></h2>
             </div>
+            <a class="dd-button dd-button--primary" href="<?php echo esc_url($project_url); ?>"><?php echo esc_html(donut_design_text('شروع یک پروژه', 'Start a project')); ?><span aria-hidden="true">↗</span></a>
         </div>
     </section>
 

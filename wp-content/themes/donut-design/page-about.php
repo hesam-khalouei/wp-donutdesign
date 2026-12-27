@@ -136,51 +136,55 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             <div class="about-hero__art" aria-hidden="true">
                 <svg class="about-hero__artwork" viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="about-orange-face" x1="210" y1="120" x2="520" y2="430" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFB18A"/>
+                        <linearGradient id="about-orb-orange" x1="185" y1="110" x2="520" y2="420" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFB28B"/>
                             <stop offset=".42" stop-color="#F47742"/>
-                            <stop offset="1" stop-color="#C8461D"/>
+                            <stop offset="1" stop-color="#B83D1B"/>
                         </linearGradient>
-                        <linearGradient id="about-orange-side" x1="470" y1="170" x2="630" y2="390" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F88955"/>
-                            <stop offset="1" stop-color="#7E2B18"/>
+                        <linearGradient id="about-orb-light" x1="350" y1="55" x2="600" y2="310" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFF1E8"/>
+                            <stop offset=".5" stop-color="#F7A078"/>
+                            <stop offset="1" stop-color="#D9582B"/>
                         </linearGradient>
-                        <linearGradient id="about-glass-face" x1="115" y1="65" x2="390" y2="390" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F7F5F0" stop-opacity=".24"/>
-                            <stop offset="1" stop-color="#F7F5F0" stop-opacity=".015"/>
+                        <linearGradient id="about-orb-dark" x1="250" y1="330" x2="540" y2="485" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#34332F"/>
+                            <stop offset="1" stop-color="#171816"/>
                         </linearGradient>
-                        <linearGradient id="about-shadow" x1="220" y1="410" x2="600" y2="490" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F16224" stop-opacity=".25"/>
+                        <radialGradient id="about-orb-glow" cx="0" cy="0" r="1" gradientTransform="matrix(250 0 0 170 390 270)" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F16224" stop-opacity=".24"/>
                             <stop offset="1" stop-color="#F16224" stop-opacity="0"/>
-                        </linearGradient>
-                        <filter id="about-soft-shadow" x="100" y="40" width="620" height="470" filterUnits="userSpaceOnUse">
-                            <feGaussianBlur stdDeviation="26"/>
+                        </radialGradient>
+                        <filter id="about-orb-blur" x="80" y="40" width="650" height="460" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="30"/>
+                        </filter>
+                        <filter id="about-orb-shadow" x="120" y="20" width="600" height="520" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="18"/>
                         </filter>
                     </defs>
 
-                    <path d="M170 420L390 120L690 330L460 475L170 420Z" fill="url(#about-shadow)" filter="url(#about-soft-shadow)"/>
+                    <ellipse cx="410" cy="286" rx="270" ry="180" fill="url(#about-orb-glow)" filter="url(#about-orb-blur)"/>
+                    <ellipse cx="425" cy="438" rx="190" ry="30" fill="#000000" fill-opacity=".32" filter="url(#about-orb-shadow)"/>
 
-                    <path d="M95 155L335 55L650 225L410 325L95 155Z" fill="url(#about-glass-face)" stroke="#F7F5F0" stroke-opacity=".3" stroke-width="1.5"/>
-                    <path d="M95 155V355L410 510V325L95 155Z" fill="#F7F5F0" fill-opacity=".045" stroke="#F7F5F0" stroke-opacity=".2" stroke-width="1.5"/>
-                    <path d="M410 325L650 225V425L410 510V325Z" fill="#F7F5F0" fill-opacity=".025" stroke="#F7F5F0" stroke-opacity=".18" stroke-width="1.5"/>
+                    <path d="M167 287C113 238 145 148 228 123C289 104 347 134 370 184C391 230 367 286 320 310C269 337 204 321 167 287Z" fill="url(#about-orb-dark)" stroke="#F7F5F0" stroke-opacity=".14" stroke-width="2"/>
+                    <path d="M206 252C178 216 199 167 241 154C280 142 318 163 328 199C338 234 315 268 281 279C252 289 225 276 206 252Z" fill="#F16224" fill-opacity=".86"/>
 
-                    <path d="M215 170L405 91L555 173L365 252L215 170Z" fill="#F7F5F0" fill-opacity=".16" stroke="#F7F5F0" stroke-opacity=".28"/>
-                    <path d="M365 252L555 173V355L365 434V252Z" fill="url(#about-orange-face)"/>
-                    <path d="M555 173L610 204V382L555 355V173Z" fill="url(#about-orange-side)"/>
-                    <path d="M215 170L365 252V434L215 352V170Z" fill="#E95B27"/>
-                    <path d="M215 352L365 434L555 355" stroke="#FFC09D" stroke-opacity=".78" stroke-width="2"/>
+                    <path d="M302 348C238 312 250 226 319 177C386 130 481 145 526 208C566 264 544 340 488 381C432 422 355 402 302 348Z" fill="url(#about-orb-orange)"/>
+                    <path d="M345 316C317 283 331 232 371 211C411 190 459 204 477 240C495 276 477 317 441 336C405 354 369 344 345 316Z" fill="#F7F5F0" fill-opacity=".12"/>
+                    <path d="M324 222C352 177 416 159 464 180" stroke="#FFD0B6" stroke-opacity=".62" stroke-width="5" stroke-linecap="round"/>
 
-                    <path d="M145 105L340 24L710 224" stroke="#F16224" stroke-opacity=".6" stroke-width="1.5"/>
-                    <path d="M45 405L270 515" stroke="#F7F5F0" stroke-opacity=".22" stroke-width="1.5"/>
-                    <path d="M480 65L700 180" stroke="#F7F5F0" stroke-opacity=".2" stroke-width="1.5"/>
+                    <path d="M429 125C456 79 516 62 559 87C602 111 610 169 581 205C552 241 495 245 458 215C421 185 407 162 429 125Z" fill="url(#about-orb-light)"/>
+                    <path d="M466 105C490 87 522 87 543 103" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="4" stroke-linecap="round"/>
 
-                    <path d="M130 270L250 330" stroke="#F7F5F0" stroke-opacity=".32" stroke-width="1.5"/>
-                    <path d="M130 300L250 360" stroke="#F7F5F0" stroke-opacity=".18" stroke-width="1.5"/>
-                    <path d="M585 445L680 405" stroke="#F16224" stroke-opacity=".7" stroke-width="2"/>
-                    <circle cx="680" cy="405" r="4" fill="#F16224"/>
+                    <path d="M420 350C458 315 520 317 553 352C585 386 573 438 534 459C495 480 438 466 413 431C393 403 397 372 420 350Z" fill="url(#about-orb-dark)" stroke="#F7F5F0" stroke-opacity=".16" stroke-width="2"/>
+                    <path d="M445 371C468 350 505 353 521 375" stroke="#F16224" stroke-opacity=".82" stroke-width="5" stroke-linecap="round"/>
+
+                    <path d="M112 384C182 432 271 454 348 443" stroke="#F16224" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M520 68C590 87 641 134 663 194" stroke="#F7F5F0" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="650" cy="315" r="8" fill="#F16224"/>
+                    <circle cx="650" cy="315" r="17" stroke="#F16224" stroke-opacity=".28" stroke-width="1.5"/>
                 </svg>
                 <span class="about-hero__art-index">01 <i></i> 03</span>
-            </div>      </div>
+            </div>      </div>      </div>
         </div>
     </section>
 

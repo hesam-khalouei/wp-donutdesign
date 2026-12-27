@@ -30,7 +30,7 @@ function donut_design_primary_nav_link_attributes($atts, $item, $args, $depth) {
 }
 add_filter('nav_menu_link_attributes', 'donut_design_primary_nav_link_attributes', 10, 4);
 
-add_filter('wp_nav_menu_items', 'donut_design_add_contact_to_primary_menu', 20, 2);
+add_filter('wp_nav_menu_items', 'donut_design_add_contact_to_primary_menu', 999, 2);
 function donut_design_add_contact_to_primary_menu($items, $args) {
     $location = is_object($args)
         ? ($args->theme_location ?? '')
@@ -40,17 +40,23 @@ function donut_design_add_contact_to_primary_menu($items, $args) {
         ? ($args->menu_class ?? '')
         : (is_array($args) ? ($args['menu_class'] ?? '') : '');
 
-    // Support the registered primary menu and the theme's primary-nav markup.
     if ($location !== 'primary' && strpos((string) $menu_class, 'nav-list') === false) {
         return $items;
     }
 
-    // Avoid duplicates by visible menu label, not URL (a stale hidden item may share the URL).
-    if (preg_match('/>\\s*(Contact|تماس با ما|تماس)\\s*</u', $items)) {
+    $contact_url = donut_design_page_url('contact');
+
+    // Detect an existing Contact item by its URL or by visible localized label.
+    if (strpos((string) $items, esc_url($contact_url)) !== false) {
         return $items;
     }
 
-    $contact_url = donut_design_page_url('contact');
+    $plain_items = html_entity_decode(wp_strip_all_tags((string) $items), ENT_QUOTES, get_bloginfo('charset'));
+    $plain_items = preg_replace('/\\s+/u', ' ', trim($plain_items));
+    if (preg_match('/(?:^|\\s)(Contact|تماس با ما|تماس)(?:\\s|$)/u', $plain_items)) {
+        return $items;
+    }
+
     $current_class = is_page('contact') ? ' class="dd-nav-link current-menu-item"' : ' class="dd-nav-link"';
 
     $items .= '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .

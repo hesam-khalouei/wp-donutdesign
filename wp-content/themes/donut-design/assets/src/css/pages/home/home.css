@@ -746,6 +746,8 @@ body.is-light #v3 {
 
 /* Hero calls-to-action must sit above both decorative particle canvases. */
 .v3-hero {
+  position: relative;
+  z-index: 4;
   isolation: isolate;
 }
 

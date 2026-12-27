@@ -25,14 +25,15 @@ Write-Host "`n[4/5] Marking preview theme distinctly in WordPress..." -Foregroun
 $previewStyle = Join-Path $preview "style.css"
 if (-not (Test-Path $previewStyle)) { throw "Preview style.css not found: $previewStyle" }
 $styleText = Get-Content $previewStyle -Raw
-$styleText = $styleText -replace '(?m)^Theme Name:.*$', 'Theme Name: Donut Design — Audit Preview'
-Set-Content -Path $previewStyle -Value $styleText -Encoding UTF8
+$styleText = $styleText -replace '(?m)^Theme Name:.*$', 'Theme Name: Donut Design - Audit Preview'
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText($previewStyle, $styleText, $utf8NoBom)
 
 Write-Host "`n[5/5] Verifying preview files..." -ForegroundColor Cyan
 $previewHeader = Get-Content (Join-Path $preview "header.php") -Raw
 $previewFooter = Get-Content (Join-Path $preview "footer.php") -Raw
 if ($previewHeader -notmatch "contact") { Write-Warning "Contact text not found in preview header.php" }
-if ($previewFooter -notmatch "footer_contact") { Write-Warning "Contact link variable not found in preview footer.php" }
+if ($previewFooter -notmatch "footer_contact") { Write-Warning "Footer contact link variable not found in preview footer.php" }
 Write-Host "Sync finished. Source commit: $commit" -ForegroundColor Green
-Write-Host "In WordPress Appearance > Themes, activate 'Donut Design — Audit Preview' (folder: donut-design-audit-preview)." -ForegroundColor Yellow
+Write-Host "In WordPress Appearance > Themes, activate Donut Design - Audit Preview. Folder: donut-design-audit-preview." -ForegroundColor Yellow
 Write-Host "Then open http://donutdesign-sync.local/en/ and hard refresh with Ctrl+Shift+R." -ForegroundColor Yellow

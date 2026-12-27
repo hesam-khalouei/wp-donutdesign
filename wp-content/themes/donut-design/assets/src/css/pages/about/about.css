@@ -345,3 +345,138 @@ html.is-light .about-page {
     0 24px 70px color-mix(in srgb, var(--dd-canvas) 55%, transparent),
     0 0 55px color-mix(in srgb, var(--dd-accent) 14%, transparent);
 }
+
+
+/* =========================================================
+   HOME-INSPIRED DONUT / PARTICLE HERO ART
+   Shares the homepage's ring motif, fine particle field, glow,
+   depth and orange accent; avoids the unrelated orbit-logo look.
+========================================================= */
+.about-hero__art {
+  aspect-ratio: 1.08 / 1;
+  max-width: 560px;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  perspective: 1000px;
+}
+
+.about-hero__art-grid {
+  position: absolute;
+  inset: 5%;
+  opacity: .16;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--dd-text) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--dd-text) 14%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+.about-hero__particle-field {
+  position: absolute;
+  inset: 0;
+}
+.about-hero__particle-field i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dd-text);
+  opacity: .52;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--dd-text) 50%, transparent);
+}
+.about-hero__particle-field i:nth-child(1) { inset: 17% 23%; }
+.about-hero__particle-field i:nth-child(2) { inset: 28% 78%; width: 3px; height: 3px; }
+.about-hero__particle-field i:nth-child(3) { inset: 70% 18%; }
+.about-hero__particle-field i:nth-child(4) { inset: 82% 61%; width: 2px; height: 2px; }
+.about-hero__particle-field i:nth-child(5) { inset: 12% 58%; }
+.about-hero__particle-field i:nth-child(6) { inset: 52% 89%; }
+.about-hero__particle-field i:nth-child(7) { inset: 63% 73%; background: var(--dd-accent); }
+.about-hero__particle-field i:nth-child(8) { inset: 39% 12%; width: 2px; height: 2px; }
+.about-hero__particle-field i:nth-child(9) { inset: 87% 35%; background: var(--dd-accent); }
+.about-hero__particle-field i:nth-child(10) { inset: 22% 43%; width: 2px; height: 2px; }
+
+.about-hero__donut {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  transform: rotateX(58deg) rotateZ(-24deg);
+  background:
+    radial-gradient(ellipse at 38% 30%, #ffb18b 0%, var(--dd-accent) 24%, #a92c12 62%, #40140e 100%);
+  box-shadow:
+    inset -18px -24px 34px #180805a8,
+    inset 10px 12px 24px #ffc5a35c,
+    0 0 28px color-mix(in srgb, var(--dd-accent) 34%, transparent),
+    0 35px 75px color-mix(in srgb, var(--dd-canvas) 75%, transparent);
+}
+.about-hero__donut-core {
+  position: absolute;
+  inset: 29%;
+  border-radius: 50%;
+  background: var(--dd-canvas);
+  box-shadow: inset 0 8px 18px #0008, 0 0 18px #0005;
+}
+.about-hero__donut-highlight {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #ffc09a70;
+  border-radius: 50%;
+  transform: translateY(-5%);
+}
+.about-hero__orbit {
+  width: 76%;
+  height: 32%;
+  border-color: color-mix(in srgb, var(--dd-text) 24%, transparent);
+  transform: translate(-50%, -50%) rotate(-24deg);
+  left: 50%;
+  top: 50%;
+}
+.about-hero__orbit--outer {
+  width: 94%;
+  height: 48%;
+  border-color: color-mix(in srgb, var(--dd-accent) 48%, transparent);
+  transform: translate(-50%, -50%) rotate(18deg);
+}
+.about-hero__orbit--inner {
+  width: 62%;
+  height: 23%;
+  transform: translate(-50%, -50%) rotate(68deg);
+}
+.about-hero__tag {
+  padding: .55rem .75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dd-surface) 82%, transparent);
+  border-color: color-mix(in srgb, var(--dd-text) 20%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--dd-canvas) 50%, transparent);
+  letter-spacing: .08em;
+}
+.about-hero__tag--strategy { inset-block-start: 13%; inset-inline-start: 5%; }
+.about-hero__tag--design { inset-block-start: 46%; inset-inline-end: 1%; }
+.about-hero__tag--technology { inset-block-end: 12%; inset-inline-start: 13%; }
+.about-hero__art-caption {
+  inset-block-end: 2%;
+  inset-inline-end: 2%;
+  font-size: .58rem;
+  letter-spacing: .12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero__donut { animation: about-donut-float 8s ease-in-out infinite; }
+  .about-hero__particle-field i:nth-child(3n) { animation: about-particle-pulse 4s ease-in-out infinite; }
+}
+@keyframes about-donut-float {
+  0%, 100% { transform: rotateX(58deg) rotateZ(-24deg) translateY(0); }
+  50% { transform: rotateX(58deg) rotateZ(-18deg) translateY(-8px); }
+}
+@keyframes about-particle-pulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: .85; transform: scale(1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__donut, .about-hero__particle-field i { animation: none !important; }
+}

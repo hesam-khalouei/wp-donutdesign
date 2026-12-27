@@ -30,6 +30,29 @@ function donut_design_primary_nav_link_attributes($atts, $item, $args, $depth) {
 }
 add_filter('nav_menu_link_attributes', 'donut_design_primary_nav_link_attributes', 10, 4);
 
+add_filter('wp_nav_menu_items', 'donut_design_add_contact_to_primary_menu', 20, 2);
+function donut_design_add_contact_to_primary_menu($items, $args) {
+    if (($args->theme_location ?? '') !== 'primary') {
+        return $items;
+    }
+
+    $contact_url = donut_design_page_url('contact');
+
+    // Avoid adding a duplicate if Contact is already configured in WordPress menus.
+    if (strpos($items, esc_url($contact_url)) !== false) {
+        return $items;
+    }
+
+    $current_class = is_page('contact') ? ' class="dd-nav-link current-menu-item"' : ' class="dd-nav-link"';
+
+    $items .= '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .
+        esc_html(donut_design_text('تماس', 'Contact')) .
+        '</a></li>';
+
+    return $items;
+}
+
+
 
 function donut_design_text($fa, $en) {
     $lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';

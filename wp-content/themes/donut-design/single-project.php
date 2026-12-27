@@ -38,21 +38,22 @@ while (have_posts()) :
                     <h1 class="project-detail-title"><?php the_title(); ?></h1>
                     <?php if (has_excerpt()) : ?><p class="project-detail-intro"><?php echo esc_html(get_the_excerpt()); ?></p><?php endif; ?>
                 </div>
-                <aside class="project-facts" aria-label="<?php echo esc_attr(donut_design_text('اطلاعات پروژه', 'Project overview')); ?>">
-                    <?php foreach ([
-                        'client' => ['fa' => 'مشتری', 'en' => 'CLIENT', 'value' => $client],
-                        'year' => ['fa' => 'سال', 'en' => 'YEAR', 'value' => $year],
-                        'role' => ['fa' => 'نقش دونات', 'en' => 'OUR ROLE', 'value' => $role],
-                    ] as $fact) : if (!$fact['value']) continue; ?>
-                        <div class="project-fact"><span><?php echo esc_html(donut_design_text($fact['fa'], $fact['en'])); ?></span><strong><?php echo esc_html($fact['value']); ?></strong></div>
-                    <?php endforeach; ?>
-                    <?php if ($live_url) : ?><a class="project-live-link" href="<?php echo esc_url($live_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده پروژه زنده', 'Visit live project')); ?><span aria-hidden="true">↗</span></a><?php endif; ?>
-                </aside>
             </div>
         </div>
     </section>
 
     <section class="dd-container project-cover-section">
+            <aside class="project-facts" aria-label="<?php echo esc_attr(donut_design_text('اطلاعات پروژه', 'Project overview')); ?>">
+                <?php foreach ([
+                    'client' => ['fa' => 'مشتری', 'en' => 'CLIENT', 'value' => $client],
+                    'year' => ['fa' => 'سال', 'en' => 'YEAR', 'value' => $year],
+                    'role' => ['fa' => 'نقش دونات', 'en' => 'OUR ROLE', 'value' => $role],
+                ] as $fact) : if (!$fact['value']) continue; ?>
+                    <div class="project-fact"><span><?php echo esc_html(donut_design_text($fact['fa'], $fact['en'])); ?></span><strong><?php echo esc_html($fact['value']); ?></strong></div>
+                <?php endforeach; ?>
+                <?php if ($live_url) : ?><a class="project-live-link" href="<?php echo esc_url($live_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('مشاهده پروژه زنده', 'Visit live project')); ?><span aria-hidden="true">↗</span></a><?php endif; ?>
+            </aside>
+
         <?php if (has_post_thumbnail()) : ?>
             <figure class="project-cover"><?php the_post_thumbnail('full', ['class' => 'project-cover__image', 'loading' => 'eager', 'fetchpriority' => 'high']); ?></figure>
         <?php else : ?>

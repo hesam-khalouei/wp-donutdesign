@@ -3,9 +3,8 @@
 get_header();
 
 $contact_url = get_permalink();
-$status      = isset($_GET['status'])
-    ? sanitize_key(wp_unslash($_GET['status']))
-    : '';
+$contact_error = isset($_GET['error']) ? sanitize_key(wp_unslash($_GET['error'])) : '';
+$contact_sent  = isset($_GET['sent']) ? sanitize_key(wp_unslash($_GET['sent'])) : '';
 ?>
 
 <main id="main-content" class="inner-page contact-page">
@@ -130,11 +129,11 @@ $status      = isset($_GET['status'])
                         </p>
                     </div>
 
-                    <?php if ($status === 'error') : ?>
+                    <?php if ($contact_error !== '') : ?>
                         <div class="dd-alert dd-alert--error" role="alert">
                             <?php echo esc_html(donut_design_text('ارسال پیام انجام نشد. اطلاعات را بررسی و دوباره تلاش کنید.', 'Your message could not be sent. Please check your details and try again.')); ?>
                         </div>
-                    <?php elseif ($status === 'sent') : ?>
+                    <?php elseif ($contact_sent === '1') : ?>
                         <div class="dd-alert dd-alert--success" role="status">
                             <?php echo esc_html(donut_design_text('پیام شما ارسال شد. ممنون که با ما تماس گرفتید.', 'Your message has been sent. Thanks for reaching out.')); ?>
                         </div>

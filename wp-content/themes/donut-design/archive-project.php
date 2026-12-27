@@ -13,11 +13,17 @@ $active_category = isset($_GET['project_category_filter'])
     ? sanitize_title(wp_unslash($_GET['project_category_filter']))
     : '';
 
-$project_terms = get_terms([
+$terms_args = [
     'taxonomy'   => 'project_category',
     'hide_empty' => true,
-    'lang'       => $lang,
-]);
+];
+
+// Only apply a language constraint when this taxonomy is configured as translatable in Polylang.
+if (function_exists('pll_is_translated_taxonomy') && pll_is_translated_taxonomy('project_category')) {
+    $terms_args['lang'] = $lang;
+}
+
+$project_terms = get_terms($terms_args);
 
 $project_query_args = [
     'post_type'           => 'project',
@@ -27,7 +33,9 @@ $project_query_args = [
     'ignore_sticky_posts' => true,
 ];
 
-if (function_exists('pll_current_language')) {
+// Apply Polylang filtering only when Projects is enabled for translation.
+// If the CPT is not configured in Polylang, querying with a language slug can hide every project.
+if (function_exists('pll_is_translated_post_type') && pll_is_translated_post_type('project')) {
     $project_query_args['lang'] = $lang;
 }
 
@@ -40,6 +48,15 @@ if ($active_category) {
 }
 
 $projects_query = new WP_Query($project_query_args);
+
+// Legacy projects may exist before the Project post type was enabled in Polylang.
+// If the language-filtered query is empty, fall back to all published Projects
+// so the archive never appears broken while language assignments are incomplete.
+if (!$projects_query->have_posts() && isset($project_query_args['lang'])) {
+    unset($project_query_args['lang']);
+    $projects_query = new WP_Query($project_query_args);
+}
+
 $project_count = (int) $projects_query->found_posts;
 $pagination_args = [
     'total'     => max(1, (int) $projects_query->max_num_pages),

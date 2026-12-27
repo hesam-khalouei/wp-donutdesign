@@ -311,3 +311,17 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
     text-align:center!important;
   }
 }
+
+
+/* Keep the cover at its full section width; center only the facts panel. */
+.project-cover-section{align-items:stretch!important}
+.project-cover-section>.project-facts{
+  align-self:center!important;
+  width:min(900px,100%)!important;
+}
+.project-cover-section>.project-cover,
+.project-cover-section>.project-cover--placeholder,
+.project-cover-section>.project-cover img{
+  width:100%;
+  max-width:none;
+}

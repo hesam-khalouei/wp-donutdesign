@@ -5,7 +5,7 @@
  */
 ?>
 
-<article <?php post_class('service-card dd-card dd-card--interactive reveal'); ?>>
+<article <?php post_class('service-card dd-card dd-card--interactive'); ?>>
 
     <a class="service-card-link dd-card-link flex h-full flex-col" href="<?php the_permalink(); ?>">
 

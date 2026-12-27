@@ -27,7 +27,7 @@ $contact = function_exists('donut_design_page_url')
 
 <main id="main-content" class="dd-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
 
-    <header class="dd-container pt-28 pb-16 md:pt-40 md:pb-20">
+    <header class="dd-container dd-page-intro pb-16 md:pb-20">
         <div class="max-w-4xl">
             <p class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('یادداشت‌ها و ایده‌ها', 'Thoughts and ideas')); ?></p>
             <h1 class="dd-display max-w-[16ch]"><?php echo wp_kses_post(donut_design_text('فکرهایی برای<br><span class="text-brand">فردای بهتر.</span>', 'Ideas for<br><span class="text-brand">a better tomorrow.</span>')); ?></h1>

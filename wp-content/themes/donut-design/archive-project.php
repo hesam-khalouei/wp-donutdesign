@@ -3,7 +3,7 @@
 
 <main id="main-content" class="inner-page">
 
-    <section class="page-hero py-section-y">
+    <section class="page-hero dd-page-intro py-section-y">
         <div class="dd-container">
             <span class="dd-section-eyebrow">
                 <?php echo esc_html(donut_design_text('نمونه‌کارها', 'SELECTED WORK')); ?>

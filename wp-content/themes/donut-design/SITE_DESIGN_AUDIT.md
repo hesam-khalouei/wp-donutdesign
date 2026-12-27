@@ -39,7 +39,7 @@ Measured from the current branch source during this pass:
 
 | File | Lines | `!important` | Inline style blocks | Inline style attributes |
 |---|---:|---:|---:|---:|
-| `assets/src/css/main.css` | 1,633 | 7 | 0 | 0 |
+| `assets/src/css/main.css` | 1,647 | 7 | 0 | 0 |
 | `assets/src/css/pages/home/home.css` | 745 | 7 | 0 | 0 |
 | `assets/src/css/components.css` | 565 | 1 | 0 | 0 |
 | `footer.php` | 523 | 0 | 0 | 0 |
@@ -65,8 +65,8 @@ The single inline style attribute in `front-page.php` carries a per-card CSS cus
 
 ## Current validation status
 
-- Latest source-code revision: `036e563c268fd8761b3c4651203fac64a1284dcb` (subsequent commits in this pass only updated the audit/design-system documentation).
-- GitHub Actions push and pull-request runs completed successfully: Vite production build and PHP lint both passed (runs `51958876932` and `51958881408`).
+- Latest code revision: `41564f9af6b0cf9541ec23e52514ec5640277654`; latest audit documentation revision: `530e0ba7c79d0f8448bfd920e5a0ce656605c809`.
+- GitHub Actions completed successfully for the latest code revision `41564f9af6b0cf9541ec23e52514ec5640277654`: Vite production build and PHP lint passed.
 - Static checks passed: balanced CSS/JS braces; all 19 theme templates have explicit button types, no duplicate button types, no empty `href="#"` links and no inline `<style>` blocks. Dynamic headings without utility classes occur only inside `.dd-prose` content regions.
 - Rendered LocalWP visual verification remains outstanding. The connected browser was unavailable in this session, so no pixel-level or browser-visual verification is claimed.
 - PR remains draft/open and must not be merged until rendered validation also passes.

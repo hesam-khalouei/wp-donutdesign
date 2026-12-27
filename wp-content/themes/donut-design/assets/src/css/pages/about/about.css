@@ -1,0 +1,289 @@
+/* Donut Design — About page composition and original decorative artwork.
+   Shared typography, controls, cards and semantic colors remain in components.css. */
+
+.about-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+
+.about-hero__copy {
+  min-width: 0;
+}
+
+.about-hero__title {
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.about-hero__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  justify-self: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 48% 45%, color-mix(in srgb, var(--dd-accent) 11%, transparent), transparent 58%),
+    radial-gradient(circle at center, var(--dd-surface-raised), var(--dd-canvas) 68%);
+}
+
+.about-hero__orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--dd-text) 15%, transparent);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.about-hero__orbit--outer {
+  width: 88%;
+  height: 48%;
+  border-color: color-mix(in srgb, var(--dd-accent) 44%, var(--dd-border));
+}
+
+.about-hero__orbit--middle {
+  width: 72%;
+  height: 62%;
+  transform: rotate(38deg);
+}
+
+.about-hero__orbit--inner {
+  width: 56%;
+  height: 78%;
+  transform: rotate(72deg);
+}
+
+.about-hero__core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 42%, var(--dd-border));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dd-surface) 85%, transparent);
+  box-shadow: 0 20px 70px color-mix(in srgb, var(--dd-accent) 18%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.about-hero__core span {
+  color: var(--dd-accent);
+  font: 800 clamp(3rem, 7vw, 5.5rem)/1 var(--font-display);
+  letter-spacing: -0.1em;
+}
+
+.about-hero__tag {
+  position: absolute;
+  z-index: 2;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--dd-border);
+  border-radius: var(--radius-control);
+  background: var(--dd-surface);
+  color: var(--dd-text-muted);
+  font: 600 0.65rem/1.2 var(--font-en);
+  letter-spacing: 0.12em;
+  box-shadow: var(--dd-elevation);
+}
+
+.about-hero__tag--strategy {
+  inset-block-start: 17%;
+  inset-inline-start: 12%;
+}
+
+.about-hero__tag--design {
+  inset-block-start: 48%;
+  inset-inline-end: 6%;
+}
+
+.about-hero__tag--technology {
+  inset-block-end: 17%;
+  inset-inline-start: 22%;
+}
+
+.about-hero__art-caption {
+  position: absolute;
+  inset-block-end: 7%;
+  inset-inline-end: 8%;
+  color: var(--dd-text-subtle);
+  font: 500 0.6rem/1.4 var(--font-en);
+  letter-spacing: 0.18em;
+}
+
+.about-studio-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--dd-accent) 7%, transparent), transparent 36%),
+    var(--dd-surface);
+}
+
+.about-studio-panel__intro,
+.about-studio-panel__body {
+  min-width: 0;
+}
+
+.about-studio-panel__body {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+
+.about-studio-panel__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--dd-border);
+}
+
+.about-studio-panel__note-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 38%, var(--dd-border));
+  border-radius: 50%;
+  color: var(--dd-accent);
+  font: 400 1.5rem/1 var(--font-en);
+}
+
+.about-studio-panel__note .dd-copy {
+  margin: 0;
+}
+
+.about-specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-specialty-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+.about-specialty-card__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding-inline: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 35%, var(--dd-border));
+  border-radius: var(--radius-control);
+  color: var(--dd-accent);
+}
+
+.about-specialty-card h3 {
+  max-width: 18ch;
+}
+
+.about-specialty-card__line {
+  width: 100%;
+  height: 1px;
+  margin-block-start: auto;
+  background: linear-gradient(90deg, var(--dd-accent), color-mix(in srgb, var(--dd-accent) 0%, transparent));
+  opacity: 0.65;
+}
+
+.about-principle-card {
+  min-width: 0;
+}
+
+.about-principle-card__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--dd-accent) 9%, var(--dd-surface));
+  color: var(--dd-accent);
+}
+
+.about-end-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-end-panel::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -8rem;
+  inset-inline-end: -8rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 20%, transparent);
+  border-radius: 50%;
+  content: '';
+  box-shadow:
+    0 0 0 2.5rem color-mix(in srgb, var(--dd-accent) 3%, transparent),
+    0 0 0 5rem color-mix(in srgb, var(--dd-accent) 2%, transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .about-hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .about-hero__copy {
+    max-width: 52rem;
+  }
+
+  .about-hero__art {
+    width: min(100%, 440px);
+  }
+
+  .about-studio-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .about-specialties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero__art {
+    width: min(100%, 360px);
+  }
+
+  .about-specialties-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-specialty-card {
+    gap: 1rem;
+  }
+
+  .about-end-panel::after {
+    inset-block-start: -5rem;
+    inset-inline-end: -9rem;
+    width: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__orbit {
+    transform: none;
+  }
+}

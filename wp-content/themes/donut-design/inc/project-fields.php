@@ -50,18 +50,6 @@ function donut_design_render_project_fields($post) {
             'label' => 'لینک پروژه',
             'type'  => 'url',
         ],
-        'project_challenge' => [
-            'label' => 'چالش پروژه',
-            'type'  => 'textarea',
-        ],
-        'project_solution' => [
-            'label' => 'راهکار ما',
-            'type'  => 'textarea',
-        ],
-        'project_result' => [
-            'label' => 'نتایج پروژه',
-            'type'  => 'textarea',
-        ],
     ];
 
     echo '<div style="display:grid;gap:20px;padding:12px 0;">';
@@ -257,9 +245,6 @@ function donut_design_save_project_fields($post_id) {
         'project_year'      => 'sanitize_text_field',
         'project_role'      => 'sanitize_textarea_field',
         'project_live_url'  => 'esc_url_raw',
-        'project_challenge' => 'sanitize_textarea_field',
-        'project_solution'  => 'sanitize_textarea_field',
-        'project_result'    => 'sanitize_textarea_field',
     ];
 
     foreach ($fields as $key => $sanitize_callback) {
@@ -326,7 +311,7 @@ function donut_design_render_case_study_sections($post) {
                 </div>
                 <p style="margin:0 0 12px;">
                     <label style="display:block;font-weight:600;margin-bottom:6px;">عنوان بخش</label>
-                    <input type="text" class="widefat" name="project_case_sections[<?php echo esc_attr($index); ?>][title]" value="<?php echo esc_attr($title); ?>" placeholder="مثلاً: استراتژی و رویکرد">
+                    <input type="text" class="widefat" name="project_case_sections[<?php echo esc_attr($index); ?>][title]" value="<?php echo esc_attr($title); ?>" placeholder="مثلاً: استراتژی و رویکرد" required>
                 </p>
                 <p style="margin:0 0 12px;">
                     <label style="display:block;font-weight:600;margin-bottom:6px;">توضیحات</label>
@@ -357,8 +342,8 @@ function donut_design_render_case_study_sections($post) {
                     <strong class="donut-case-section-number">بخش</strong>
                     <button type="button" class="button-link-delete donut-remove-case-section">حذف این بخش</button>
                 </div>
-                <p style="margin:0 0 12px;"><label style="display:block;font-weight:600;margin-bottom:6px;">عنوان بخش</label><input type="text" class="widefat" data-field="title" placeholder="مثلاً: استراتژی و رویکرد"></p>
-                <p style="margin:0 0 12px;"><label style="display:block;font-weight:600;margin-bottom:6px;">توضیحات</label><textarea class="widefat" rows="5" data-field="body" placeholder="شرح این مرحله از پروژه..."></textarea></p>
+                <p style="margin:0 0 12px;"><label style="display:block;font-weight:600;margin-bottom:6px;">عنوان بخش</label><input type="text" class="widefat" data-field="title" placeholder="مثلاً: استراتژی و رویکرد" required></p>
+                <p style="margin:0 0 12px;"><label style="display:block;font-weight:600;margin-bottom:6px;">توضیحات</label><textarea class="widefat" rows="5" data-field="body" placeholder="شرح این مرحله از پروژه..." required></textarea></p>
                 <input type="hidden" class="donut-case-section-image-id" data-field="image" value="">
                 <div class="donut-case-section-image-preview" style="margin:0 0 10px;"></div>
                 <button type="button" class="button donut-choose-case-section-image">انتخاب تصویر برای این بخش</button>
@@ -392,7 +377,7 @@ function donut_design_save_case_study_sections($post_id) {
         $body = isset($section['body']) ? sanitize_textarea_field($section['body']) : '';
         $image_id = isset($section['image']) ? absint($section['image']) : 0;
         if ($image_id && (get_post_type($image_id) !== 'attachment' || !wp_attachment_is_image($image_id))) $image_id = 0;
-        if ($title === '' && $body === '' && !$image_id) continue;
+        if ($title === '' || $body === '') continue;
         $clean_sections[] = ['title' => $title, 'body' => $body, 'image' => $image_id];
     }
 

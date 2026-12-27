@@ -846,25 +846,30 @@ html[dir='rtl'] .cta-panel h2 em {
 }
 .lightbox {
   position: fixed;
-  z-index: 1000;
+  z-index: 2000;
   inset: 0;
   display: none;
+  width: 100vw;
+  height: 100dvh;
   place-items: center;
-  padding: 30px;
-  background: rgba(0, 0, 0, 0.9);
+  box-sizing: border-box;
+  padding: clamp(3.5rem, 6vh, 5rem) 2vw 2vh;
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(14px);
 }
-.lightbox.is-open {
-  display: grid;
-}
+.lightbox.is-open { display: grid; }
 .lightbox img {
-  max-width: min(1100px, 94vw);
-  max-height: 88vh;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 91vh;
   object-fit: contain;
 }
 .lightbox-close {
   position: absolute;
-  top: 20px;
-  inset-inline-end: 25px;
+  top: max(16px, env(safe-area-inset-top));
+  inset-inline-end: max(16px, env(safe-area-inset-right));
   z-index: 1;
 }
 .lightbox .lightbox-close {
@@ -1915,3 +1920,5 @@ html[dir=rtl] .services-approach-note{font-family:var(--font-fa);letter-spacing:
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media(max-width:640px){.lightbox{padding:4rem 1rem 1.25rem}.lightbox img{max-width:100%;max-height:88vh}.lightbox .lightbox-close{top:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right))}}

@@ -116,7 +116,7 @@ while (have_posts()) :
     <section class="project-gallery-section dd-section"><div class="dd-container">
         <div class="project-section-heading"><div><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('جزئیات و اجرا', 'IN THE DETAILS')); ?></span><h2 class="dd-heading-2"><?php echo esc_html(donut_design_text('نگاهی نزدیک‌تر.', 'A closer look.')); ?></h2></div><span class="project-gallery-count"><?php echo esc_html(sprintf('%02d', count($gallery))); ?> <?php echo esc_html(donut_design_text('تصویر', 'IMAGES')); ?></span></div>
         <div class="project-gallery"><?php foreach ($gallery as $i => $gallery_image) : $image_id = $gallery_image['id']; ?>
-            <button class="project-gallery-item dd-media-trigger" type="button" data-lightbox-src="<?php echo esc_url($gallery_image['full_url']); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('نمایش تصویر %d در اندازه بزرگ', 'View image %d'), $i + 1)); ?>"><?php echo wp_get_attachment_image($image_id, 'large', false, ['loading' => 'lazy']); ?><span class="project-gallery-item__zoom" aria-hidden="true">↗</span></button>
+            <button class="project-gallery-item dd-media-trigger" type="button" data-lightbox-src="<?php echo esc_url($gallery_image['full_url']); ?>" data-lightbox-alt="<?php echo esc_attr(get_post_meta($image_id, '_wp_attachment_image_alt', true) ?: get_the_title($id)); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('نمایش تصویر %d در اندازه بزرگ', 'View image %d'), $i + 1)); ?>"><?php echo wp_get_attachment_image($image_id, 'large', false, ['loading' => 'lazy']); ?><span class="project-gallery-item__zoom" aria-hidden="true">↗</span></button>
         <?php endforeach; ?></div>
     </div></section>
     <?php endif; ?>

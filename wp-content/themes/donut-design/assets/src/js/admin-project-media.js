@@ -1,13 +1,13 @@
 jQuery(function ($) {
   // End-of-case-study gallery: multi-select, append, remove individually and reorder.
-  let galleryFrame;
+  let galleryFrame = null;
   const galleryInput = $('#donut-project-gallery');
   const galleryPreview = $('#donut-project-gallery-preview');
   const galleryCount = $('#donut-project-gallery-count');
 
   function updateGalleryIds() {
     const ids = [];
-    galleryPreview.find('[data-id]').each(function (index) {
+    galleryPreview.children('[data-id]').each(function (index) {
       ids.push(String($(this).attr('data-id')));
       $(this).find('.donut-gallery-order').text(index + 1);
     });
@@ -17,38 +17,27 @@ jQuery(function ($) {
 
   function appendGalleryImage(image) {
     const id = String(image.id);
-    if (galleryPreview.find('[data-id="' + id + '"]').length) return;
-    const thumbnail = image.sizes?.thumbnail?.url || image.url;
-    const item = $('<div>', { 'data-id': id, css: { position: 'relative', width: '116px', cursor: 'move' } });
-    $('<span>', {
-      class: 'donut-gallery-order',
-      text: galleryPreview.find('[data-id]').length + 1,
-      css: { display: 'grid', placeItems: 'center', position: 'absolute', zIndex: 1, top: '5px', left: '5px', width: '24px', height: '24px', borderRadius: '50%', background: '#1d2327', color: '#fff', fontSize: '12px', fontWeight: 700 }
-    }).appendTo(item);
-    $('<button>', {
-      type: 'button', class: 'donut-gallery-remove', 'aria-label': 'حذف این تصویر', text: '×',
-      css: { position: 'absolute', zIndex: 2, top: '4px', right: '4px', width: '24px', height: '24px', padding: 0, border: 0, borderRadius: '50%', background: '#fff', color: '#b32d2e', fontSize: '18px', lineHeight: 1, cursor: 'pointer' }
-    }).appendTo(item);
-    $('<img>', {
-      src: thumbnail, alt: '',
-      css: { display: 'block', width: '116px', height: '116px', objectFit: 'cover', border: '1px solid #dcdcde', borderRadius: '10px' }
-    }).appendTo(item);
+    if (!id || galleryPreview.find('[data-id="' + id + '"]').length) return;
+    const thumbnail = image.sizes && image.sizes.thumbnail ? image.sizes.thumbnail.url : image.url;
+    const item = $('<div class="donut-gallery-admin-item" data-id="' + id + '"></div>');
+    $('<span class="donut-gallery-order"></span>').text(galleryPreview.children('[data-id]').length + 1).appendTo(item);
+    $('<button type="button" class="donut-gallery-remove" aria-label="حذف این تصویر">×</button>').appendTo(item);
+    $('<img alt="">').attr('src', thumbnail).appendTo(item);
     galleryPreview.append(item);
   }
 
-  if (galleryPreview.length) {
-    galleryPreview.sortable({ items: '[data-id]', cursor: 'move', update: updateGalleryIds });
-    updateGalleryIds();
-  }
-
-  $('#donut-select-gallery').on('click', function (event) {
-    event.preventDefault();
+  function openProjectGalleryFrame() {
+    if (!window.wp || !wp.media) {
+      window.alert('کتابخانه رسانه وردپرس بارگذاری نشده است. صفحه را تازه‌سازی کن و دوباره تلاش کن.');
+      return;
+    }
     if (!galleryFrame) {
       galleryFrame = wp.media({
+        frame: 'select',
         title: 'انتخاب چند تصویر برای گالری پروژه',
         button: { text: 'افزودن تصاویر انتخاب‌شده' },
-        multiple: true,
-        library: { type: 'image' }
+        library: { type: 'image' },
+        multiple: true
       });
       galleryFrame.on('select', function () {
         galleryFrame.state().get('selection').each(function (attachment) {
@@ -59,23 +48,29 @@ jQuery(function ($) {
     }
     const selection = galleryFrame.state().get('selection');
     selection.reset();
-    galleryPreview.find('[data-id]').each(function () {
+    galleryPreview.children('[data-id]').each(function () {
       const attachment = wp.media.attachment($(this).attr('data-id'));
-      attachment.fetch();
       selection.add(attachment);
+      attachment.fetch();
     });
     galleryFrame.open();
-  });
+  }
 
+  if (galleryPreview.length) {
+    galleryPreview.sortable({ items: '> [data-id]', cursor: 'move', update: updateGalleryIds });
+    updateGalleryIds();
+  }
+  $(document).on('click', '#donut-select-gallery', function (event) {
+    event.preventDefault();
+    openProjectGalleryFrame();
+  });
   galleryPreview.on('click', '.donut-gallery-remove', function (event) {
     event.preventDefault();
     $(this).closest('[data-id]').remove();
     updateGalleryIds();
   });
-
-  $('#donut-clear-gallery').on('click', function (event) {
+  $(document).on('click', '#donut-clear-gallery', function (event) {
     event.preventDefault();
-    galleryInput.val('');
     galleryPreview.empty();
     updateGalleryIds();
   });

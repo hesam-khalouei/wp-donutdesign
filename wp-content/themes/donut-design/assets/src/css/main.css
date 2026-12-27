@@ -704,7 +704,7 @@ html[dir='rtl'] .cta-panel h2 em {
 .gallery-item {
   border: 0;
   padding: 0;
-  background: var(--surface-2);
+  background: var(--dd-surface-raised);
   cursor: zoom-in;
   overflow: hidden;
 }
@@ -725,7 +725,7 @@ html[dir='rtl'] .cta-panel h2 em {
   max-height: 650px;
 }
 .related-section {
-  background: var(--surface-2);
+  background: var(--dd-surface-raised);
 }
 .service-detail-layout {
   display: grid;
@@ -738,7 +738,7 @@ html[dir='rtl'] .cta-panel h2 em {
   top: 120px;
 }
 .faq-section {
-  background: var(--surface-2);
+  background: var(--dd-surface-raised);
 }
 .faq-layout {
   display: grid;

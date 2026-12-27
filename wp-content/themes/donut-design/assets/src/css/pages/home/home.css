@@ -112,7 +112,9 @@
   position: relative;
   height: 190vh;
   isolation: isolate;
-  background: var(--dd-canvas);
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 116, 72, 0.075), transparent 42%),
+    linear-gradient(180deg, #111210 0%, #171713 100%);
   color: var(--dd-text);
 }
 
@@ -141,7 +143,7 @@
     transparent 38%,
     var(--dd-canvas) 100%
   );
-  opacity: 0.8;
+  opacity: 0.42;
 }
 
 /* Headline sits between the two particle layers. */

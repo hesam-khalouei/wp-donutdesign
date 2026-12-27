@@ -79,3 +79,12 @@ The single inline style attribute in `front-page.php` carries a per-card CSS cus
 - No overlap or clipping across languages, themes and required viewport widths.
 - Build, PHP lint, static accessibility checks and rendered LocalWP review all pass.
 - The PR is merged only after the above conditions are met.
+
+## Follow-up verification — 2026-12-27
+
+- Re-inspected the shared component layer, semantic theme tokens, homepage composition, header/footer and representative About/project/service templates.
+- Found and fixed a theme-token gap: explicit `data-theme="dark"` changed the browser color scheme but did not switch the root semantic palette on internal pages. Added the missing dark values for canvas, surfaces, text, muted text, borders and elevation in `assets/src/css/main.css`. The homepage retains its own scoped semantic palette.
+- Fix commit: `41564f9af6b0cf9541ec23e52514ec5640277654`.
+- GitHub Actions for the fix commit completed successfully: `Donut Design Theme Checks` — success.
+- The connected LocalWP browser tab is currently serving the earlier preview copy (its rendered content does not include the latest audit-branch source). The latest source has not yet been copied/built into the isolated LocalWP preview.
+- No rendered visual or viewport QA is claimed. Final acceptance remains blocked on updating the LocalWP preview and checking the full language/theme/viewport/interaction matrix above.

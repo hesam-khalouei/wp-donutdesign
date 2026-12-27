@@ -64,7 +64,7 @@ while (have_posts()) :
             </aside>
 
         <?php if (has_post_thumbnail()) : ?>
-            <figure class="project-cover"><?php the_post_thumbnail('full', ['class' => 'project-cover__image', 'loading' => 'eager', 'fetchpriority' => 'high']); ?></figure>
+            <figure class="project-cover"><?php the_post_thumbnail('full', ['class' => 'project-cover__image', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-lightbox-src' => wp_get_attachment_image_url(get_post_thumbnail_id($id), 'full'), 'data-lightbox-alt' => get_the_title($id)]); ?></figure>
         <?php else : ?>
             <div class="project-cover project-cover--placeholder" aria-hidden="true"><span class="project-cover__orbit project-cover__orbit--one"></span><span class="project-cover__orbit project-cover__orbit--two"></span><span class="project-cover__mark">d.</span></div>
         <?php endif; ?>
@@ -92,7 +92,7 @@ while (have_posts()) :
                                 <?php if ($section_title !== '') : ?><h3><?php echo esc_html($section_title); ?></h3><?php endif; ?>
                                 <?php if ($section_body !== '') : ?><div class="project-story-block__description"><?php echo wpautop(esc_html($section_body)); ?></div><?php endif; ?>
                                 <?php if ($section_image && wp_attachment_is_image($section_image)) : ?>
-                                    <figure class="project-story-block__image"><?php echo wp_get_attachment_image($section_image, 'large', false, ['loading' => 'lazy']); ?></figure>
+                                    <figure class="project-story-block__image"><?php echo wp_get_attachment_image($section_image, 'large', false, ['loading' => 'lazy', 'data-lightbox-src' => wp_get_attachment_image_url($section_image, 'full'), 'data-lightbox-alt' => get_post_meta($section_image, '_wp_attachment_image_alt', true) ?: get_the_title($id)]); ?></figure>
                                 <?php endif; ?>
                             </div>
                         </article>

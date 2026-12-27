@@ -32,17 +32,25 @@ add_filter('nav_menu_link_attributes', 'donut_design_primary_nav_link_attributes
 
 add_filter('wp_nav_menu_items', 'donut_design_add_contact_to_primary_menu', 20, 2);
 function donut_design_add_contact_to_primary_menu($items, $args) {
-    if (($args->theme_location ?? '') !== 'primary') {
+    $location = is_object($args)
+        ? ($args->theme_location ?? '')
+        : (is_array($args) ? ($args['theme_location'] ?? '') : '');
+
+    $menu_class = is_object($args)
+        ? ($args->menu_class ?? '')
+        : (is_array($args) ? ($args['menu_class'] ?? '') : '');
+
+    // Support the registered primary menu and the theme's primary-nav markup.
+    if ($location !== 'primary' && strpos((string) $menu_class, 'nav-list') === false) {
+        return $items;
+    }
+
+    // Avoid duplicates by visible menu label, not URL (a stale hidden item may share the URL).
+    if (preg_match('/>\\s*(Contact|تماس با ما|تماس)\\s*</u', $items)) {
         return $items;
     }
 
     $contact_url = donut_design_page_url('contact');
-
-    // Avoid adding a duplicate if Contact is already configured in WordPress menus.
-    if (strpos($items, esc_url($contact_url)) !== false) {
-        return $items;
-    }
-
     $current_class = is_page('contact') ? ' class="dd-nav-link current-menu-item"' : ' class="dd-nav-link"';
 
     $items .= '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .
@@ -51,7 +59,6 @@ function donut_design_add_contact_to_primary_menu($items, $args) {
 
     return $items;
 }
-
 
 
 function donut_design_text($fa, $en) {

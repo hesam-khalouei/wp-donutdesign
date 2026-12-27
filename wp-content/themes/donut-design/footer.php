@@ -459,6 +459,10 @@ $footer_project  = donut_design_page_url('start-a-project');
                         <?php echo esc_html(donut_design_text('درباره ما', 'About us')); ?>
                     </a>
 
+                    <a class="dd-footer-link" href="<?php echo esc_url($footer_contact); ?>">
+                        <?php echo esc_html(donut_design_text('تماس با ما', 'Contact')); ?>
+                    </a>
+
                     <a class="dd-footer-link" href="<?php echo esc_url($footer_insights); ?>">
                         <?php echo esc_html(donut_design_text('مطالب', 'Insights')); ?>
                     </a>

@@ -22,97 +22,55 @@
   display: grid;
   place-items: center;
   width: 100%;
-  max-width: 520px;
-  aspect-ratio: 1;
+  max-width: 560px;
+  aspect-ratio: 1.08 / 1;
   justify-self: center;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 50%;
   background:
-    radial-gradient(circle at 48% 45%, color-mix(in srgb, var(--dd-accent) 11%, transparent), transparent 58%),
-    radial-gradient(circle at center, var(--dd-surface-raised), var(--dd-canvas) 68%);
+    linear-gradient(138deg, transparent 0 42%, color-mix(in srgb, var(--dd-accent) 7%, transparent) 42.2%, transparent 72%),
+    radial-gradient(ellipse at 58% 54%, color-mix(in srgb, var(--dd-accent) 10%, transparent), transparent 66%);
 }
 
-.about-hero__orbit {
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--dd-text) 15%, transparent);
-  border-radius: 50%;
-  transform: rotate(-24deg);
-}
-
-.about-hero__orbit--outer {
-  width: 88%;
-  height: 48%;
-  border-color: color-mix(in srgb, var(--dd-accent) 44%, var(--dd-border));
-}
-
-.about-hero__orbit--middle {
-  width: 72%;
-  height: 62%;
-  transform: rotate(38deg);
-}
-
-.about-hero__orbit--inner {
-  width: 56%;
-  height: 78%;
-  transform: rotate(72deg);
-}
-
-.about-hero__core {
+.about-hero__artwork {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 30%;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--dd-accent) 42%, var(--dd-border));
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--dd-surface) 85%, transparent);
-  box-shadow: 0 20px 70px color-mix(in srgb, var(--dd-accent) 18%, transparent);
-  backdrop-filter: blur(12px);
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 28px 34px color-mix(in srgb, var(--dd-canvas) 38%, transparent));
 }
 
-.about-hero__core span {
-  color: var(--dd-accent);
-  font: 800 clamp(3rem, 7vw, 5.5rem)/1 var(--font-display);
-  letter-spacing: -0.1em;
-}
-
-.about-hero__tag {
+.about-hero__art-index {
   position: absolute;
   z-index: 2;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--dd-border);
-  border-radius: var(--radius-control);
-  background: var(--dd-surface);
-  color: var(--dd-text-muted);
-  font: 600 0.65rem/1.2 var(--font-en);
-  letter-spacing: 0.12em;
-  box-shadow: var(--dd-elevation);
-}
-
-.about-hero__tag--strategy {
-  inset-block-start: 17%;
-  inset-inline-start: 12%;
-}
-
-.about-hero__tag--design {
-  inset-block-start: 48%;
-  inset-inline-end: 6%;
-}
-
-.about-hero__tag--technology {
-  inset-block-end: 17%;
-  inset-inline-start: 22%;
-}
-
-.about-hero__art-caption {
-  position: absolute;
-  inset-block-end: 7%;
-  inset-inline-end: 8%;
+  inset-inline-end: 2%;
+  inset-block-end: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--dd-text-subtle);
-  font: 500 0.6rem/1.4 var(--font-en);
-  letter-spacing: 0.18em;
+  font: 600 0.65rem/1 var(--font-en);
+  letter-spacing: 0.16em;
+}
+
+.about-hero__art-index i {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--dd-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero__artwork {
+    animation: about-artwork-drift 10s ease-in-out infinite;
+  }
+}
+
+@keyframes about-artwork-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 .about-studio-panel {
@@ -222,7 +180,7 @@
   }
 
   .about-hero__art {
-    width: min(100%, 440px);
+    width: min(100%, 480px);
   }
 
   .about-studio-panel {
@@ -237,7 +195,7 @@
 
 @media (max-width: 600px) {
   .about-hero__art {
-    width: min(100%, 360px);
+    width: min(100%, 380px);
   }
 
   .about-specialties-grid {
@@ -256,9 +214,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-hero__orbit {
-    transform: none;
-  }
+  .about-hero__artwork { animation: none !important; }
 }
 
 
@@ -267,116 +223,4 @@
 /* Hero starts closer to the floating header; spacing follows the Home rhythm. */
 .about-hero {
   padding-block: var(--dd-page-top-space) clamp(3.5rem, 7vw, 6rem);
-}
-
-/* =========================================================
-   ABOUT HERO ART — QUIET, FOCUSED DONUT MOTIF
-   No particle field, grid texture, floating labels or visual noise.
-========================================================= */
-
-.about-hero__art {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  aspect-ratio: 1.08 / 1;
-  justify-self: center;
-  overflow: visible;
-  border-radius: 0;
-  perspective: 900px;
-  background:
-    radial-gradient(
-      ellipse at 50% 52%,
-      color-mix(in srgb, var(--dd-accent) 7%, transparent),
-      transparent 58%
-    );
-}
-
-.about-hero__donut {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  width: 48%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-24deg);
-  background:
-    radial-gradient(
-      ellipse at 36% 27%,
-      #ffc09d 0%,
-      var(--dd-accent) 25%,
-      #a92c12 64%,
-      #40140e 100%
-    );
-  box-shadow:
-    inset -18px -24px 34px #180805a8,
-    inset 10px 12px 24px #ffc5a35c,
-    0 0 32px color-mix(in srgb, var(--dd-accent) 24%, transparent),
-    0 34px 72px color-mix(in srgb, var(--dd-canvas) 24%, transparent);
-}
-
-.about-hero__donut-core {
-  position: absolute;
-  inset: 29%;
-  border-radius: 50%;
-  background: var(--dd-canvas);
-  box-shadow: inset 0 8px 18px #0008;
-}
-
-.about-hero__donut-highlight {
-  position: absolute;
-  inset: 8%;
-  border: 1px solid #ffc09a70;
-  border-radius: 50%;
-  transform: translateY(-5%);
-}
-
-.about-hero__orbit {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  width: 82%;
-  height: 36%;
-  border: 1px solid color-mix(in srgb, var(--dd-text) 18%, transparent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-24deg);
-  pointer-events: none;
-}
-
-.about-hero__orbit--outer {
-  width: 94%;
-  height: 48%;
-  border-color: color-mix(in srgb, var(--dd-accent) 38%, var(--dd-border));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .about-hero__donut {
-    animation: about-donut-float 9s ease-in-out infinite;
-  }
-}
-
-@keyframes about-donut-float {
-  0%, 100% {
-    transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-24deg);
-  }
-  50% {
-    transform: translate(-50%, calc(-50% - 7px)) rotateX(56deg) rotateZ(-20deg);
-  }
-}
-
-@media (max-width: 900px) {
-  .about-hero__art {
-    width: min(100%, 440px);
-  }
-}
-
-@media (max-width: 600px) {
-  .about-hero__art {
-    width: min(100%, 340px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-hero__donut {
-    animation: none !important;
-  }
 }

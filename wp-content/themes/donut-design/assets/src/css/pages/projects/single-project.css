@@ -338,3 +338,33 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
 @media(max-width:640px){
   .project-story-block__image{margin-block-start:1.25rem;border-radius:1rem}
 }
+
+/* Case-study story — tighter column rhythm and full-width reading area */
+.project-story-layout{
+  grid-template-columns:minmax(13rem,32.5%) minmax(0,1fr);
+  column-gap:clamp(1.5rem,3.5vw,3.5rem);
+}
+.project-story-aside{
+  width:100%;
+  min-width:0;
+}
+.project-story-content,
+.project-story-content.dd-prose{
+  display:block;
+  width:100%;
+  max-width:none!important;
+  min-width:0;
+  justify-self:stretch;
+}
+.project-story-content .project-story-block__body,
+.project-story-content .project-editorial-content{
+  width:100%;
+  max-width:none!important;
+  min-width:0;
+}
+@media(max-width:900px){
+  .project-story-layout{
+    grid-template-columns:minmax(0,1fr);
+    row-gap:2.5rem;
+  }
+}

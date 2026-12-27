@@ -385,3 +385,12 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
 }
 
 @media(min-width:641px){.project-gallery{column-count:2}}
+
+
+/* Case-study imagery — indicate that editorial images open in the fullscreen viewer. */
+.single-project-page .project-cover img,
+.single-project-page .project-story-block__image img,
+.single-project-page .project-editorial-content img{cursor:zoom-in}
+.single-project-page .project-cover img:focus-visible,
+.single-project-page .project-story-block__image img:focus-visible,
+.single-project-page .project-editorial-content img:focus-visible{outline:3px solid var(--dd-accent);outline-offset:4px}

@@ -34,7 +34,7 @@ if (!in_array($donut_theme, ['light', 'dark'], true)) {
                     src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/donut-design-logo.svg'); ?>"
                     alt="Donut Design"
                     width="170"
-                    height="43"
+                    height="68"
                     decoding="async"
                 >
             </a>

@@ -1874,6 +1874,36 @@ html[dir=rtl] .services-approach-note{font-family:var(--font-fa);letter-spacing:
 @media(max-width:600px){.services-hero{padding-block-end:3rem}.services-hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.services-hero-actions{align-items:flex-start;flex-direction:column}.services-hero-art{min-height:370px;max-width:410px;padding:35px 2% 55px 8%;gap:12px}.services-flow-rail{inset-inline-start:calc(8% + 20px)}.services-flow-card{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;min-height:88px;padding:14px}.services-flow-number{width:34px;height:34px}.services-flow-symbol{width:32px;height:32px}.services-flow-card--design{margin-inline-start:5%}.services-flow-card--technology{margin-inline-start:10%}.services-flow-footnote{font-size:.52rem}.services-list-heading{align-items:flex-start}.services-end-section{padding-block:3.5rem}.services-approach-panel{padding:1.5rem;border-radius:var(--radius-card)}}
 @media(prefers-reduced-motion:reduce){.services-flow-card{transition:none!important}}
 
+
+/* Service cards keep a consistent media area even when a service has no thumbnail. */
+.service-card-image--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--dd-accent) 13%, transparent) 0 24%, transparent 25%),
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--dd-accent) 9%, transparent), transparent 62%),
+    var(--dd-surface-raised);
+}
+
+.service-card-placeholder-orb {
+  position: relative;
+  display: block;
+  width: clamp(3.75rem, 7vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.82), transparent 19%),
+    linear-gradient(145deg, color-mix(in srgb, var(--dd-accent) 72%, white), var(--dd-accent) 58%, color-mix(in srgb, var(--dd-accent) 72%, #713018));
+  box-shadow:
+    0 18px 34px color-mix(in srgb, var(--dd-accent) 24%, transparent),
+    inset -8px -10px 18px rgba(80, 28, 12, .18),
+    inset 5px 6px 12px rgba(255,255,255,.22);
+}
+
+.services-flow-symbol {
+  border-radius: 50%;
+}
+
 /* Services archive card count: four items form a balanced 2×2 grid.
    One to three, five, and six items keep the three-column desktop rhythm. */
 @media (min-width: 981px) {

@@ -38,7 +38,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                     ?>
                 </p>
 
-                <a class="dd-button dd-button--primary gap-6" href="<?php echo esc_url($footer_project); ?>">
+                <a class="dd-button dd-button--primary" href="<?php echo esc_url($footer_project); ?>">
                     <span><?php echo esc_html(donut_design_text('درباره پروژه‌تان صحبت کنیم', 'Tell us about your project')); ?></span>
                     <span class="text-xl font-normal" aria-hidden="true">↗</span>
                 </a>

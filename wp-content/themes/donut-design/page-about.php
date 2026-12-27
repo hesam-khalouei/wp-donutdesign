@@ -134,20 +134,11 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             </div>
 
             <div class="about-hero__art" aria-hidden="true">
-                <div class="about-hero__art-grid"></div>
-                <div class="about-hero__particle-field">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
                 <div class="about-hero__donut">
                     <span class="about-hero__donut-core"></span>
                     <span class="about-hero__donut-highlight"></span>
                 </div>
                 <div class="about-hero__orbit about-hero__orbit--outer"></div>
-                <div class="about-hero__orbit about-hero__orbit--inner"></div>
-                <span class="about-hero__tag about-hero__tag--strategy">01 / STRATEGY</span>
-                <span class="about-hero__tag about-hero__tag--design">02 / DESIGN</span>
-                <span class="about-hero__tag about-hero__tag--technology">03 / BUILD</span>
-                <span class="about-hero__art-caption">IDEA → PRODUCT · DONUT DESIGN</span>
             </div>
         </div>
     </section>

@@ -511,27 +511,32 @@ button {
   stroke-linejoin: round;
 }
 
+/* Show the destination appearance, not the currently active one. */
 :root[data-theme='dark'] .icon-sun {
-  display: none;
+  display: block;
 }
 :root[data-theme='dark'] .icon-moon {
-  display: block;
+  display: none;
 }
 :root[data-theme='light'] .icon-sun {
-  display: block;
+  display: none;
 }
 :root[data-theme='light'] .icon-moon {
+  display: block;
+}
+/* System mode defaults to light; show the dark-mode destination icon. */
+:root[data-theme='system'] .icon-sun {
   display: none;
 }
 :root[data-theme='system'] .icon-moon {
-  display: none;
+  display: block;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] .icon-sun {
-    display: none;
+    display: block;
   }
   :root[data-theme='system'] .icon-moon {
-    display: block;
+    display: none;
   }
 }
 .page-hero h1 em,

@@ -46,7 +46,7 @@ function donut_design_add_contact_to_primary_menu($items, $args) {
 
     $contact_url = donut_design_page_url('contact');
 
-    // Detect an existing Contact item by its URL or by visible localized label.
+    // Avoid duplicates when Contact is already part of the assigned WP menu.
     if (strpos((string) $items, esc_url($contact_url)) !== false) {
         return $items;
     }
@@ -58,12 +58,15 @@ function donut_design_add_contact_to_primary_menu($items, $args) {
     }
 
     $current_class = is_page('contact') ? ' class="dd-nav-link current-menu-item"' : ' class="dd-nav-link"';
+    $contact_item = '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .
+        esc_html(donut_design_text('تماس با ما', 'Contact')) . '</a></li>';
 
-    $items .= '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .
-        esc_html(donut_design_text('تماس', 'Contact')) .
-        '</a></li>';
+    // wp_nav_menu_items filters the UL contents: insert before its closing tag.
+    if (preg_match('/<\\/ul>\\s*$/i', trim((string) $items))) {
+        return preg_replace('/<\\/ul>\\s*$/i', $contact_item . '</ul>', (string) $items, 1);
+    }
 
-    return $items;
+    return (string) $items . $contact_item;
 }
 
 

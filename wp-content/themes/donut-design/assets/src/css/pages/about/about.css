@@ -262,59 +262,7 @@
 }
 
 
-/* About shares Home's immersive canvas and restrained art direction. */
-.about-page {
-  --dd-canvas: #07070a;
-  --dd-surface: #14120f;
-  --dd-surface-raised: #100e0b;
-  --dd-text: #f3efe8;
-  --dd-text-muted: #9b968c;
-  --dd-text-subtle: var(--dd-text-muted);
-  --dd-border: #f3efe822;
-  --dd-accent: #ff5a2a;
-  --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-  --dd-on-accent: #fff;
-  --dd-focus: var(--dd-accent);
-  --dd-elevation: 0 24px 70px color-mix(in srgb, var(--dd-canvas) 70%, #000);
-  background: var(--dd-canvas);
-  color: var(--dd-text);
-  transition: background .6s ease, color .6s ease;
-}
-
-:root[data-theme='light'] .about-page,
-html.light-theme .about-page,
-html.theme-light .about-page,
-html.is-light .about-page {
-  --dd-canvas: #f6f2ea;
-  --dd-surface: #fffdf8;
-  --dd-surface-raised: #ece6da;
-  --dd-text: #15120e;
-  --dd-text-muted: #6b6459;
-  --dd-text-subtle: var(--dd-text-muted);
-  --dd-border: #15120e22;
-  --dd-accent: #e0401a;
-  --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-  --dd-on-accent: #fff;
-  --dd-focus: var(--dd-accent);
-  --dd-elevation: 0 24px 70px rgba(54, 39, 22, .10);
-}
-
-@media (prefers-color-scheme: light) {
-  :root[data-theme='system'] .about-page {
-    --dd-canvas: #f6f2ea;
-    --dd-surface: #fffdf8;
-    --dd-surface-raised: #ece6da;
-    --dd-text: #15120e;
-    --dd-text-muted: #6b6459;
-    --dd-text-subtle: var(--dd-text-muted);
-    --dd-border: #15120e22;
-    --dd-accent: #e0401a;
-    --dd-accent-hover: color-mix(in srgb, var(--dd-accent) 84%, #000);
-    --dd-on-accent: #fff;
-    --dd-focus: var(--dd-accent);
-    --dd-elevation: 0 24px 70px rgba(54, 39, 22, .10);
-  }
-}
+/* About uses the shared site canvas and semantic theme tokens. */
 
 /* Hero starts closer to the floating header; spacing follows the Home rhythm. */
 .about-hero {

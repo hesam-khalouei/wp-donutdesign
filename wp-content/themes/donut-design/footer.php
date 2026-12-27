@@ -6,6 +6,8 @@ $footer_about    = donut_design_page_url('about');
 $footer_insights = donut_design_page_url('insights');
 $footer_contact  = donut_design_page_url('contact');
 $footer_project  = donut_design_page_url('start-a-project');
+// On project case studies, keep the global footer CTA distinct from the in-page project CTA.
+$footer_cta_url = is_singular('project') ? $footer_contact : $footer_project;
 ?>
 
 
@@ -38,7 +40,7 @@ $footer_project  = donut_design_page_url('start-a-project');
                     ?>
                 </p>
 
-                <a class="dd-button dd-button--primary" href="<?php echo esc_url($footer_project); ?>">
+                <a class="dd-button dd-button--primary" href="<?php echo esc_url($footer_cta_url); ?>">
                     <span><?php echo esc_html(donut_design_text('درباره پروژه‌تان صحبت کنیم', 'Tell us about your project')); ?></span>
                     <span class="text-xl font-normal" aria-hidden="true">↗</span>
                 </a>

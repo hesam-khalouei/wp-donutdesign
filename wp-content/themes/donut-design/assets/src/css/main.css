@@ -1644,3 +1644,127 @@ html[lang^='fa'] h3 {
   }
 }
 /* Footer artwork uses one canonical layout contract above. */
+
+
+/* =========================================================
+   HEADER — single floating glass surface + scalable language list
+   Shared header uses the site's semantic tokens and control primitives.
+========================================================= */
+.site-header {
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.header-shell {
+  max-width: var(--container-wide, 1440px);
+  padding-inline: var(--page-gutter, 24px);
+}
+
+.header-inner {
+  background: color-mix(in srgb, var(--dd-surface) 78%, transparent);
+  border-color: color-mix(in srgb, var(--dd-border) 82%, transparent);
+  box-shadow: var(--dd-elevation, 0 12px 40px rgba(0, 0, 0, .08));
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+}
+
+.dd-language-switcher {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.dd-language-switcher ul,
+.dd-language-switcher .pll-switcher,
+.dd-language-switcher > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-language-switcher li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-language-switcher li::before,
+.dd-language-switcher li::marker,
+.dd-language-switcher ul::before,
+.dd-language-switcher ul::after {
+  content: none !important;
+  display: none !important;
+}
+
+.dd-language-switcher a,
+.dd-language-switcher span {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control, 999px);
+  color: var(--dd-text-muted);
+  font-size: var(--text-caption, 12px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.dd-language-switcher a:hover {
+  color: var(--dd-accent);
+  background: var(--dd-surface-raised);
+  border-color: var(--dd-border);
+}
+
+.dd-language-switcher .current-lang a,
+.dd-language-switcher a[aria-current='page'] {
+  color: var(--dd-text);
+  background: color-mix(in srgb, var(--dd-accent) 12%, var(--dd-surface));
+  border-color: color-mix(in srgb, var(--dd-accent) 30%, var(--dd-border));
+}
+
+.dd-language-switcher a:focus-visible {
+  outline: 2px solid var(--dd-focus);
+  outline-offset: 3px;
+}
+
+.custom-logo {
+  display: block;
+  max-width: 170px;
+  max-height: 43px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .header-shell {
+    padding-inline: var(--page-gutter, 20px);
+  }
+  .dd-language-switcher {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-shell {
+    padding-inline: 12px;
+  }
+  .custom-logo {
+    max-width: 120px;
+    max-height: 34px;
+  }
+}

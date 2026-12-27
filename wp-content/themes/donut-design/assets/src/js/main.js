@@ -37,7 +37,7 @@ function initTheme() {
 }
 
 function initNavigation() {
-  $('.dd-language-switcher a').forEach((link) => link.addEventListener('click', () => {
+  $$('.dd-language-switcher a').forEach((link) => link.addEventListener('click', () => {
     document.cookie = 'donut_lang_choice=manual; path=/; max-age=31536000; SameSite=Lax';
   }));
   const toggle = $('[data-menu-toggle]');

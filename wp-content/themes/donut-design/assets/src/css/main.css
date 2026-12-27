@@ -1387,28 +1387,10 @@ html[lang^='fa'] h3 {
   background: var(--dd-surface-raised);
   color: var(--dd-text);
 }
+/* Footer content uses shared component colors; only its layout is page-specific. */
 .footer-main .dd-copy {
   max-width: 340px;
   margin: 0;
-  color: var(--dd-text-muted);
-}
-.footer-main .dd-meta {
-  color: var(--dd-text-subtle);
-}
-.footer-main .dd-footer-link {
-  color: var(--dd-text-muted);
-}
-.footer-main .dd-footer-link:hover {
-  color: var(--dd-accent);
-}
-.footer-main .dd-icon-button {
-  color: var(--dd-text);
-  border-color: var(--dd-border);
-}
-.footer-main .dd-icon-button:hover {
-  color: var(--dd-accent);
-  border-color: var(--dd-accent);
-  background: color-mix(in srgb, var(--dd-accent) 9%, var(--dd-surface-raised));
 }
 
 .footer-top {
@@ -1423,11 +1405,11 @@ html[lang^='fa'] h3 {
 }
 
 .brand-footer {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
   margin-bottom: 18px;
-}
-
-.brand-footer .brand-name {
-  color: var(--dd-text);
 }
 
 .footer-location {
@@ -1741,11 +1723,20 @@ html[lang^='fa'] h3 {
   outline-offset: 3px;
 }
 
-.custom-logo {
+/* The typography-inclusive SVG has a 2.51:1 intrinsic ratio. */
+.site-header .custom-logo {
   display: block;
-  max-width: 170px;
-  max-height: 43px;
-  width: auto;
+  width: 150px;
+  max-width: 100%;
+  max-height: 60px;
+  height: auto;
+  object-fit: contain;
+}
+
+.site-footer .custom-logo {
+  display: block;
+  width: 170px;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
 }
@@ -1759,12 +1750,22 @@ html[lang^='fa'] h3 {
   }
 }
 
+@media (max-width: 900px) {
+  .site-header .custom-logo {
+    width: 128px;
+    max-height: 52px;
+  }
+}
+
 @media (max-width: 390px) {
   .header-shell {
     padding-inline: 12px;
   }
-  .custom-logo {
-    max-width: 120px;
-    max-height: 34px;
+  .site-header .custom-logo {
+    width: 112px;
+    max-height: 46px;
+  }
+  .site-footer .custom-logo {
+    width: 150px;
   }
 }

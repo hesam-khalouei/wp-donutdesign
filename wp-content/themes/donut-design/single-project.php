@@ -111,11 +111,81 @@ while (have_posts()) :
     </div></section>
     <?php endif; ?>
 
-    <section class="project-next-section dd-section"><div class="dd-container"><div class="project-next-panel">
-        <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('پروژه بعدی می‌تواند مال شما باشد', 'YOUR PROJECT COULD BE NEXT')); ?></span>
-        <h2><?php echo esc_html(donut_design_text('ایده‌ای در ذهن دارید؟', 'Have something in mind?')); ?></h2>
-        <p><?php echo esc_html(donut_design_text('بیایید درباره مسئله، هدف و مسیری که می‌توانیم با هم بسازیم صحبت کنیم.', 'Let’s talk about the challenge, the ambition and what we could create together.')); ?></p>
-        <a class="dd-button dd-button--primary" href="<?php echo esc_url(donut_design_page_url('contact')); ?>"><?php echo esc_html(donut_design_text('شروع یک پروژه', 'Start a project')); ?> ↗</a>
-    </div></div></section>
+    <?php
+    // Find the next published project in the current language, then wrap to the
+    // nearest previous project when this is the latest item.
+    $next_project_args = [
+        'post_type' => 'project',
+        'post_status' => 'publish',
+        'posts_per_page' => 1,
+        'post__not_in' => [$id],
+        'orderby' => 'date',
+        'order' => 'ASC',
+        'date_query' => [[
+            'after' => get_post_field('post_date', $id),
+            'inclusive' => false,
+        ]],
+        'no_found_rows' => true,
+        'ignore_sticky_posts' => true,
+    ];
+    if (function_exists('pll_current_language')) {
+        $current_language = pll_current_language('slug');
+        if ($current_language) $next_project_args['lang'] = $current_language;
+    }
+    $next_project_query = new WP_Query($next_project_args);
+
+    if (!$next_project_query->have_posts()) {
+        unset($next_project_args['date_query']);
+        $next_project_args['date_query'] = [[
+            'before' => get_post_field('post_date', $id),
+            'inclusive' => false,
+        ]];
+        $next_project_args['order'] = 'DESC';
+        $next_project_query = new WP_Query($next_project_args);
+    }
+
+    if ($next_project_query->have_posts()) :
+        $next_project_query->the_post();
+        $next_project_id = get_the_ID();
+        $next_project_terms = get_the_terms($next_project_id, 'project_category');
+        if (is_wp_error($next_project_terms) || !is_array($next_project_terms)) $next_project_terms = [];
+    ?>
+    <section class="project-next-section dd-section" aria-labelledby="project-next-title">
+        <div class="dd-container">
+            <div class="project-next-heading">
+                <div>
+                    <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('ادامه مسیر', 'KEEP EXPLORING')); ?></span>
+                    <h2 id="project-next-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('پروژه بعدی', 'Next project')); ?></h2>
+                </div>
+                <span class="project-next-count"><?php echo esc_html(donut_design_text('یک نگاه دیگر به کارهای ما', 'ANOTHER PROJECT TO EXPLORE')); ?></span>
+            </div>
+
+            <a class="project-next-card" href="<?php the_permalink(); ?>">
+                <span class="project-next-card__media">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <?php the_post_thumbnail('large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title())]); ?>
+                    <?php else : ?>
+                        <span class="project-next-card__placeholder" aria-hidden="true"><span>d.</span></span>
+                    <?php endif; ?>
+                </span>
+                <span class="project-next-card__content">
+                    <?php if ($next_project_terms) : ?>
+                        <span class="project-next-card__categories">
+                            <?php foreach (array_slice($next_project_terms, 0, 2) as $next_term) : ?>
+                                <span><?php echo esc_html($next_term->name); ?></span>
+                            <?php endforeach; ?>
+                        </span>
+                    <?php endif; ?>
+                    <span class="project-next-card__title"><?php the_title(); ?></span>
+                    <?php if (has_excerpt()) : ?><span class="project-next-card__excerpt"><?php echo esc_html(get_the_excerpt()); ?></span><?php endif; ?>
+                    <span class="project-next-card__link"><?php echo esc_html(donut_design_text('مشاهده مطالعه موردی', 'Explore case study')); ?><span aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+        </div>
+    </section>
+    <?php
+        wp_reset_postdata();
+    endif;
+    ?>
 </main>
 <?php endwhile; get_footer();

@@ -1866,3 +1866,11 @@ html[dir=rtl] .services-approach-note{font-family:var(--font-fa);letter-spacing:
 @media(max-width:900px){.services-hero-layout{grid-template-columns:1fr;gap:1rem}.services-hero-copy{max-width:760px}.services-hero-art{max-width:500px;width:100%;margin-top:1rem}.services-approach-panel{grid-template-columns:1fr;gap:1.75rem}}
 @media(max-width:600px){.services-hero{padding-block:3.75rem 3rem}.services-hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}.services-hero-actions{align-items:flex-start;flex-direction:column}.services-hero-art{min-height:370px;max-width:410px;padding:35px 2% 55px 8%;gap:12px}.services-flow-rail{inset-inline-start:calc(8% + 20px)}.services-flow-card{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;min-height:88px;padding:14px}.services-flow-number{width:34px;height:34px}.services-flow-symbol{width:32px;height:32px}.services-flow-card--design{margin-inline-start:5%}.services-flow-card--technology{margin-inline-start:10%}.services-flow-footnote{font-size:.52rem}.services-list-heading{align-items:flex-start}.services-end-section{padding-block:3.5rem}.services-approach-panel{padding:1.5rem;border-radius:var(--radius-card)}}
 @media(prefers-reduced-motion:reduce){.services-flow-card{transition:none!important}}
+
+/* Services archive card count: four items form a balanced 2×2 grid.
+   One to three, five, and six items keep the three-column desktop rhythm. */
+@media (min-width: 981px) {
+  .services-list-section .service-grid-large:has(> .service-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

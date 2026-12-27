@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Service card template.
@@ -20,20 +19,20 @@
             </div>
         <?php endif; ?>
 
-        <div class="service-card-content flex flex-1 flex-col p-6 md:p-7">  
-<h3 class="dd-heading-3 mb-2"><?php the_title(); ?></h3>
+        <div class="service-card-content flex flex-1 flex-col p-6 md:p-7">
+            <h3 class="dd-heading-3 mb-2"><?php the_title(); ?></h3>
 
             <p class="dd-copy mt-2 max-w-[34ch]">
-            <?php
-            $description = get_post_meta(get_the_ID(), '_service_short_description', true);
+                <?php
+                $description = get_post_meta(get_the_ID(), '_service_short_description', true);
 
-            if (empty($description)) {
-                $description = get_the_excerpt();
-            }
+                if (empty($description)) {
+                    $description = get_the_excerpt();
+                }
 
-            echo esc_html($description);
-            ?>
-        </p>
+                echo esc_html($description);
+                ?>
+            </p>
         </div>
 
     </a>

@@ -59,7 +59,6 @@ html[dir="rtl"] .projects-hero__rule {
   margin-block-end: 2rem;
 }
 .projects-feed__heading .dd-section-eyebrow { margin-block-end: .7rem; }
-.projects-feed__count { padding-block-end: .45rem; }
 .projects-filters {
   display: flex;
   flex-wrap: wrap;
@@ -244,7 +243,6 @@ html[dir="rtl"] .projects-card:hover .projects-card__open { transform: translate
   .projects-hero__bottom { align-items: start; flex-direction: column; gap: 1.25rem; }
   .projects-total { align-items: center; }
   .projects-feed__heading { align-items: start; flex-direction: column; gap: .65rem; }
-  .projects-feed__count { padding: 0; }
   .projects-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--spacing-page-x)); padding-inline: var(--spacing-page-x); padding-block: .2rem .65rem; scrollbar-width: thin; }
   .projects-filters .dd-filter { flex: 0 0 auto; }
   .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }

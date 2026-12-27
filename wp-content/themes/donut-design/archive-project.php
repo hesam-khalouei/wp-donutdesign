@@ -81,7 +81,6 @@ if ($active_category) {
                     <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('از نگاه نزدیک‌تر', 'A CLOSER LOOK')); ?></span>
                     <h2 id="projects-feed-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('کارهایی که ساخته‌ایم.', 'What we have made.')); ?></h2>
                 </div>
-                <span class="dd-meta projects-feed__count"><?php echo esc_html(sprintf('%02d', $project_count)); ?> <?php echo esc_html(donut_design_text('پروژه', 'PROJECTS')); ?></span>
             </div>
 
             <?php if (!is_wp_error($project_terms) && !empty($project_terms)) : ?>

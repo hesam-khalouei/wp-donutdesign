@@ -9,7 +9,7 @@ $contact_url = $contact_id ? get_permalink($contact_id) : ($contact_page ? get_p
 $service_count = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_query']->found_posts : 0;
 ?>
 <main id="main-content" class="inner-page services-archive">
-<section class="services-hero" aria-labelledby="services-title">
+<section class="services-hero dd-page-intro" aria-labelledby="services-title">
  <div class="dd-container services-hero-layout">
   <div class="services-hero-copy">
    <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('توانمندی‌های دونات','WHAT WE DO')); ?></span>

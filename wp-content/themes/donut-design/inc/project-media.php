@@ -149,12 +149,14 @@ function donut_design_project_media_scripts($hook) {
 
     wp_enqueue_media();
 
+    $script_path = get_theme_file_path('/assets/src/js/admin-project-media.js');
+
     wp_enqueue_script(
-         'donut-project-media',
-    get_theme_file_uri('/assets/src/js/admin-project-media.js'),
-    ['jquery', 'jquery-ui-sortable'],
-    '1.1.0',
-    true
+        'donut-project-media',
+        get_theme_file_uri('/assets/src/js/admin-project-media.js'),
+        ['jquery', 'jquery-ui-sortable'],
+        file_exists($script_path) ? filemtime($script_path) : '1.2.0',
+        true
     );
 }
 

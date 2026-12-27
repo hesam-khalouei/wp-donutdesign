@@ -1,4 +1,4 @@
-/* Donut Design — About page composition and original decorative artwork.
+/* Donut Design — About page composition and rounded sculptural artwork.
    Shared typography, controls, cards and semantic colors remain in components.css. */
 
 .about-hero__layout {
@@ -38,26 +38,6 @@
   height: 100%;
   overflow: visible;
   filter: drop-shadow(0 22px 26px color-mix(in srgb, var(--dd-canvas) 30%, transparent));
-}
-
-.about-hero__art-index {
-  position: absolute;
-  z-index: 2;
-  inset-inline-end: 2%;
-  inset-block-end: 5%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--dd-text-subtle);
-  font: 600 0.65rem/1 var(--font-en);
-  letter-spacing: 0.16em;
-}
-
-.about-hero__art-index i {
-  display: block;
-  width: 2.25rem;
-  height: 1px;
-  background: var(--dd-accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {

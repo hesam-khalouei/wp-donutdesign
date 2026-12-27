@@ -414,25 +414,16 @@ $footer_project  = donut_design_page_url('start-a-project');
                 <!-- Brand -->
                 <div class="footer-brand-block">
 
-                    <a class="brand brand-footer" href="<?php echo esc_url($footer_home); ?>">
-                        <?php
-                        $custom_logo_id = get_theme_mod('custom_logo');
-
-                        if ($custom_logo_id) :
-                            echo wp_get_attachment_image(
-                                $custom_logo_id,
-                                'full',
-                                false,
-                                [
-                                    'class' => 'custom-logo',
-                                    'alt'   => 'Donut Design',
-                                ]
-                            );
-                        else :
-                        ?>
-                            <span class="brand-mark" aria-hidden="true">D</span>
-                            <span class="brand-name">donut<span>design</span></span>
-                        <?php endif; ?>
+                    <a class="brand brand-footer" href="<?php echo esc_url($footer_home); ?>" aria-label="<?php echo esc_attr(donut_design_text('خانه دونات دیزاین', 'Donut Design home')); ?>">
+                        <img
+                            class="custom-logo"
+                            src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/donut-design-logo.svg'); ?>"
+                            alt="Donut Design"
+                            width="170"
+                            height="68"
+                            loading="lazy"
+                            decoding="async"
+                        >
                     </a>
 
                     <p class="dd-copy">

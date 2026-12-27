@@ -52,58 +52,25 @@ function donut_design_render_project_media($post) {
 
     <div class="donut-project-media">
 
-        <p>
-            <strong>تصاویر پروژه</strong>
-        </p>
-
-        <input
-            type="hidden"
-            id="donut-project-gallery"
-            name="project_gallery"
-            value="<?php echo esc_attr(implode(',', $gallery_ids)); ?>"
-        >
-
-        <div id="donut-project-gallery-preview"
-             style="display:flex;flex-wrap:wrap;gap:12px;margin:15px 0;">
-
-            <?php foreach ($gallery_ids as $image_id) :
-
-                $image_url = wp_get_attachment_image_url(
-                    $image_id,
-                    'thumbnail'
-                );
-
-                if (!$image_url) {
-                    continue;
-                }
+        <p><strong>گالری تصاویر پروژه</strong></p>
+        <p class="description">می‌توانی چندین تصویر را هم‌زمان انتخاب کنی. برای افزودن تصاویر بیشتر، دوباره «افزودن تصویر» را بزن. ترتیب نمایش سایت دقیقاً مطابق ترتیب این فهرست است؛ تصاویر را با کشیدن جابه‌جا کن.</p>
+        <input type="hidden" id="donut-project-gallery" name="project_gallery" value="<?php echo esc_attr(implode(',', array_map('absint', $gallery_ids))); ?>">
+        <p id="donut-project-gallery-count" class="description" aria-live="polite" style="font-weight:600;margin:12px 0;"><?php echo esc_html(sprintf('%d تصویر انتخاب شده', count($gallery_ids))); ?></p>
+        <div id="donut-project-gallery-preview" style="display:flex;flex-wrap:wrap;gap:14px;margin:15px 0;">
+            <?php $gallery_order = 0; foreach ($gallery_ids as $image_id) :
+                $image_url = wp_get_attachment_image_url($image_id, 'thumbnail');
+                if (!$image_url) continue;
+                $gallery_order++;
             ?>
-
-                <div data-id="<?php echo esc_attr($image_id); ?>">
-                    <img
-                        src="<?php echo esc_url($image_url); ?>"
-                        style="width:110px;height:110px;object-fit:cover;border-radius:6px;"
-                    >
+                <div data-id="<?php echo esc_attr($image_id); ?>" style="position:relative;width:116px;cursor:move;">
+                    <span class="donut-gallery-order" style="display:grid;place-items:center;position:absolute;z-index:1;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:#1d2327;color:#fff;font-size:12px;font-weight:700;"><?php echo esc_html($gallery_order); ?></span>
+                    <button type="button" class="donut-gallery-remove" aria-label="حذف این تصویر" style="position:absolute;z-index:2;top:4px;right:4px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#fff;color:#b32d2e;font-size:18px;line-height:1;cursor:pointer;">×</button>
+                    <img src="<?php echo esc_url($image_url); ?>" alt="" style="display:block;width:116px;height:116px;object-fit:cover;border:1px solid #dcdcde;border-radius:10px;">
                 </div>
-
             <?php endforeach; ?>
-
         </div>
-
-        <button
-            type="button"
-            class="button button-primary"
-            id="donut-select-gallery"
-        >
-            انتخاب تصاویر
-        </button>
-
-        <button
-            type="button"
-            class="button"
-            id="donut-clear-gallery"
-        >
-            حذف تصاویر
-        </button>
+        <button type="button" class="button button-primary" id="donut-select-gallery">افزودن تصویر / انتخاب چند تصویر</button>
+        <button type="button" class="button" id="donut-clear-gallery">حذف همه تصاویر</button>
 
         <hr style="margin:25px 0;">
 

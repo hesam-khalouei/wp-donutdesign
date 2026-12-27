@@ -1,50 +1,83 @@
 jQuery(function ($) {
-  // Existing end-of-case-study gallery.
+  // End-of-case-study gallery: multi-select, append, remove individually and reorder.
   let galleryFrame;
   const galleryInput = $('#donut-project-gallery');
   const galleryPreview = $('#donut-project-gallery-preview');
+  const galleryCount = $('#donut-project-gallery-count');
 
   function updateGalleryIds() {
     const ids = [];
-    galleryPreview.find('[data-id]').each(function () {
-      ids.push($(this).attr('data-id'));
+    galleryPreview.find('[data-id]').each(function (index) {
+      ids.push(String($(this).attr('data-id')));
+      $(this).find('.donut-gallery-order').text(index + 1);
     });
     galleryInput.val(ids.join(','));
+    galleryCount.text(ids.length + ' تصویر انتخاب شده');
+  }
+
+  function appendGalleryImage(image) {
+    const id = String(image.id);
+    if (galleryPreview.find('[data-id="' + id + '"]').length) return;
+    const thumbnail = image.sizes?.thumbnail?.url || image.url;
+    const item = $('<div>', { 'data-id': id, css: { position: 'relative', width: '116px', cursor: 'move' } });
+    $('<span>', {
+      class: 'donut-gallery-order',
+      text: galleryPreview.find('[data-id]').length + 1,
+      css: { display: 'grid', placeItems: 'center', position: 'absolute', zIndex: 1, top: '5px', left: '5px', width: '24px', height: '24px', borderRadius: '50%', background: '#1d2327', color: '#fff', fontSize: '12px', fontWeight: 700 }
+    }).appendTo(item);
+    $('<button>', {
+      type: 'button', class: 'donut-gallery-remove', 'aria-label': 'حذف این تصویر', text: '×',
+      css: { position: 'absolute', zIndex: 2, top: '4px', right: '4px', width: '24px', height: '24px', padding: 0, border: 0, borderRadius: '50%', background: '#fff', color: '#b32d2e', fontSize: '18px', lineHeight: 1, cursor: 'pointer' }
+    }).appendTo(item);
+    $('<img>', {
+      src: thumbnail, alt: '',
+      css: { display: 'block', width: '116px', height: '116px', objectFit: 'cover', border: '1px solid #dcdcde', borderRadius: '10px' }
+    }).appendTo(item);
+    galleryPreview.append(item);
   }
 
   if (galleryPreview.length) {
     galleryPreview.sortable({ items: '[data-id]', cursor: 'move', update: updateGalleryIds });
+    updateGalleryIds();
   }
 
   $('#donut-select-gallery').on('click', function (event) {
     event.preventDefault();
-    if (galleryFrame) {
-      galleryFrame.open();
-      return;
-    }
-    galleryFrame = wp.media({
-      title: 'انتخاب تصاویر پروژه',
-      button: { text: 'افزودن به گالری' },
-      multiple: true,
-      library: { type: 'image' },
-    });
-    galleryFrame.on('select', function () {
-      const selection = galleryFrame.state().get('selection');
-      galleryPreview.empty();
-      selection.each(function (attachment) {
-        const image = attachment.toJSON();
-        const thumbnail = image.sizes?.thumbnail?.url || image.url;
-        galleryPreview.append('<div data-id="' + image.id + '" style="cursor:move;"><img src="' + thumbnail + '" style="width:110px;height:110px;object-fit:cover;border-radius:8px;"></div>');
+    if (!galleryFrame) {
+      galleryFrame = wp.media({
+        title: 'انتخاب چند تصویر برای گالری پروژه',
+        button: { text: 'افزودن تصاویر انتخاب‌شده' },
+        multiple: true,
+        library: { type: 'image' }
       });
-      updateGalleryIds();
+      galleryFrame.on('select', function () {
+        galleryFrame.state().get('selection').each(function (attachment) {
+          appendGalleryImage(attachment.toJSON());
+        });
+        updateGalleryIds();
+      });
+    }
+    const selection = galleryFrame.state().get('selection');
+    selection.reset();
+    galleryPreview.find('[data-id]').each(function () {
+      const attachment = wp.media.attachment($(this).attr('data-id'));
+      attachment.fetch();
+      selection.add(attachment);
     });
     galleryFrame.open();
+  });
+
+  galleryPreview.on('click', '.donut-gallery-remove', function (event) {
+    event.preventDefault();
+    $(this).closest('[data-id]').remove();
+    updateGalleryIds();
   });
 
   $('#donut-clear-gallery').on('click', function (event) {
     event.preventDefault();
     galleryInput.val('');
     galleryPreview.empty();
+    updateGalleryIds();
   });
 
   // Flexible case-study section builder.

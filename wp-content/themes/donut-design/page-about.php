@@ -136,55 +136,76 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             <div class="about-hero__art" aria-hidden="true">
                 <svg class="about-hero__artwork" viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="about-orb-orange" x1="185" y1="110" x2="520" y2="420" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFB28B"/>
-                            <stop offset=".42" stop-color="#F47742"/>
-                            <stop offset="1" stop-color="#B83D1B"/>
-                        </linearGradient>
-                        <linearGradient id="about-orb-light" x1="350" y1="55" x2="600" y2="310" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFF1E8"/>
-                            <stop offset=".5" stop-color="#F7A078"/>
-                            <stop offset="1" stop-color="#D9582B"/>
-                        </linearGradient>
-                        <linearGradient id="about-orb-dark" x1="250" y1="330" x2="540" y2="485" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#34332F"/>
-                            <stop offset="1" stop-color="#171816"/>
-                        </linearGradient>
-                        <radialGradient id="about-orb-glow" cx="0" cy="0" r="1" gradientTransform="matrix(250 0 0 170 390 270)" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F16224" stop-opacity=".24"/>
-                            <stop offset="1" stop-color="#F16224" stop-opacity="0"/>
+                        <radialGradient id="about-space" cx="0" cy="0" r="1" gradientTransform="matrix(360 0 0 245 390 260)" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#54220F" stop-opacity=".58"/>
+                            <stop offset=".62" stop-color="#21130D" stop-opacity=".48"/>
+                            <stop offset="1" stop-color="#111210" stop-opacity="0"/>
                         </radialGradient>
-                        <filter id="about-orb-blur" x="80" y="40" width="650" height="460" filterUnits="userSpaceOnUse">
-                            <feGaussianBlur stdDeviation="30"/>
+                        <linearGradient id="about-donut-skin" x1="185" y1="125" x2="525" y2="420" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFB16E"/>
+                            <stop offset=".22" stop-color="#FF7A27"/>
+                            <stop offset=".58" stop-color="#F05A12"/>
+                            <stop offset=".82" stop-color="#B83C0C"/>
+                            <stop offset="1" stop-color="#6F260D"/>
+                        </linearGradient>
+                        <linearGradient id="about-donut-highlight" x1="210" y1="120" x2="470" y2="320" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFD0A0" stop-opacity=".95"/>
+                            <stop offset=".42" stop-color="#FF9A4D" stop-opacity=".32"/>
+                            <stop offset="1" stop-color="#FF6A20" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="about-donut-shade" x1="310" y1="300" x2="510" y2="440" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8D2B0A" stop-opacity="0"/>
+                            <stop offset="1" stop-color="#3D160A" stop-opacity=".8"/>
+                        </linearGradient>
+                        <radialGradient id="about-metal" cx="0" cy="0" r="1" gradientTransform="matrix(48 52 -48 44 345 164)" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFF1E2"/>
+                            <stop offset=".18" stop-color="#A9A19A"/>
+                            <stop offset=".42" stop-color="#393633"/>
+                            <stop offset=".72" stop-color="#090A0A"/>
+                            <stop offset="1" stop-color="#5B453A"/>
+                        </radialGradient>
+                        <radialGradient id="about-orange-sphere" cx="0" cy="0" r="1" gradientTransform="matrix(35 38 -34 31 650 374)" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFB16E"/>
+                            <stop offset=".3" stop-color="#F66A1D"/>
+                            <stop offset=".72" stop-color="#B83C0C"/>
+                            <stop offset="1" stop-color="#4B1B0C"/>
+                        </radialGradient>
+                        <filter id="about-donut-shadow" x="90" y="70" width="600" height="430" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="25"/>
                         </filter>
-                        <filter id="about-orb-shadow" x="120" y="20" width="600" height="520" filterUnits="userSpaceOnUse">
-                            <feGaussianBlur stdDeviation="18"/>
+                        <filter id="about-sphere-shadow" x="280" y="105" width="120" height="120" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="10"/>
                         </filter>
                     </defs>
 
-                    <ellipse cx="410" cy="286" rx="270" ry="180" fill="url(#about-orb-glow)" filter="url(#about-orb-blur)"/>
-                    <ellipse cx="425" cy="438" rx="190" ry="30" fill="#000000" fill-opacity=".32" filter="url(#about-orb-shadow)"/>
+                    <ellipse cx="390" cy="264" rx="355" ry="245" fill="url(#about-space)"/>
+                    <ellipse cx="390" cy="438" rx="245" ry="32" fill="#000000" fill-opacity=".7" filter="url(#about-donut-shadow)"/>
 
-                    <path d="M167 287C113 238 145 148 228 123C289 104 347 134 370 184C391 230 367 286 320 310C269 337 204 321 167 287Z" fill="url(#about-orb-dark)" stroke="#F7F5F0" stroke-opacity=".14" stroke-width="2"/>
-                    <path d="M206 252C178 216 199 167 241 154C280 142 318 163 328 199C338 234 315 268 281 279C252 289 225 276 206 252Z" fill="#F16224" fill-opacity=".86"/>
+                    <g transform="rotate(-17 380 270)">
+                        <ellipse cx="380" cy="270" rx="225" ry="148" fill="#090A0A" fill-opacity=".65"/>
+                        <ellipse cx="380" cy="258" rx="218" ry="142" fill="url(#about-donut-skin)"/>
+                        <ellipse cx="380" cy="258" rx="112" ry="66" fill="#100E0D"/>
+                        <ellipse cx="380" cy="258" rx="111" ry="65" stroke="#FFB06D" stroke-opacity=".38" stroke-width="3"/>
+                        <path d="M168 242C179 168 260 116 347 116C417 116 479 145 520 195" stroke="url(#about-donut-highlight)" stroke-width="22" stroke-linecap="round"/>
+                        <path d="M206 350C266 394 381 411 470 365C507 346 533 311 544 278" stroke="url(#about-donut-shade)" stroke-width="32" stroke-linecap="round"/>
+                        <path d="M167 266C172 349 263 400 373 400C474 400 548 345 590 282" stroke="#FF9A50" stroke-opacity=".25" stroke-width="2"/>
+                    </g>
 
-                    <path d="M302 348C238 312 250 226 319 177C386 130 481 145 526 208C566 264 544 340 488 381C432 422 355 402 302 348Z" fill="url(#about-orb-orange)"/>
-                    <path d="M345 316C317 283 331 232 371 211C411 190 459 204 477 240C495 276 477 317 441 336C405 354 369 344 345 316Z" fill="#F7F5F0" fill-opacity=".12"/>
-                    <path d="M324 222C352 177 416 159 464 180" stroke="#FFD0B6" stroke-opacity=".62" stroke-width="5" stroke-linecap="round"/>
+                    <g transform="rotate(-17 380 270)">
+                        <ellipse cx="380" cy="270" rx="318" ry="205" stroke="#D6B6A2" stroke-opacity=".5" stroke-width="1.6"/>
+                        <path d="M70 270C70 157 208 65 380 65C552 65 690 157 690 270" stroke="#F0C5AA" stroke-opacity=".42" stroke-width="1.8"/>
+                        <path d="M70 270C70 383 208 475 380 475C552 475 690 383 690 270" stroke="#F0C5AA" stroke-opacity=".7" stroke-width="2.2"/>
+                    </g>
 
-                    <path d="M429 125C456 79 516 62 559 87C602 111 610 169 581 205C552 241 495 245 458 215C421 185 407 162 429 125Z" fill="url(#about-orb-light)"/>
-                    <path d="M466 105C490 87 522 87 543 103" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="345" cy="164" r="47" fill="#000000" fill-opacity=".55" filter="url(#about-sphere-shadow)"/>
+                    <circle cx="345" cy="164" r="43" fill="url(#about-metal)"/>
+                    <path d="M321 137C332 124 354 120 371 131" stroke="#FFF4E8" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
 
-                    <path d="M420 350C458 315 520 317 553 352C585 386 573 438 534 459C495 480 438 466 413 431C393 403 397 372 420 350Z" fill="url(#about-orb-dark)" stroke="#F7F5F0" stroke-opacity=".16" stroke-width="2"/>
-                    <path d="M445 371C468 350 505 353 521 375" stroke="#F16224" stroke-opacity=".82" stroke-width="5" stroke-linecap="round"/>
-
-                    <path d="M112 384C182 432 271 454 348 443" stroke="#F16224" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M520 68C590 87 641 134 663 194" stroke="#F7F5F0" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="650" cy="315" r="8" fill="#F16224"/>
-                    <circle cx="650" cy="315" r="17" stroke="#F16224" stroke-opacity=".28" stroke-width="1.5"/>
+                    <circle cx="650" cy="374" r="38" fill="url(#about-orange-sphere)"/>
+                    <path d="M631 355C641 344 657 341 670 348" stroke="#FFB16E" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="650" cy="418" rx="34" ry="8" fill="#000000" fill-opacity=".3" filter="url(#about-sphere-shadow)"/>
                 </svg>
-                <span class="about-hero__art-index">01 <i></i> 03</span>
-            </div>      </div>      </div>
+            </div>      </div>      </div>      </div>
         </div>
     </section>
 

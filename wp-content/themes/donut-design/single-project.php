@@ -12,6 +12,9 @@ while (have_posts()) :
     $role = get_post_meta($id, '_project_role', true);
     $live_url = get_post_meta($id, '_project_live_url', true);
     $challenge = get_post_meta($id, '_project_challenge', true);
+    $case_sections = get_post_meta($id, '_project_case_sections', true);
+    $case_sections = is_array($case_sections) ? array_values(array_filter($case_sections, 'is_array')) : [];
+
     $solution = get_post_meta($id, '_project_solution', true);
     $outcome = get_post_meta($id, '_project_result', true);
     $video_url = get_post_meta($id, '_project_video_url', true);
@@ -65,18 +68,38 @@ while (have_posts()) :
         <?php if ($video_embed) : echo $video_embed; else : ?><a class="dd-button dd-button--secondary" href="<?php echo esc_url($video_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(donut_design_text('تماشای ویدئوی پروژه', 'Watch project video')); ?> ↗</a><?php endif; ?>
     </div></section><?php endif; ?>
 
-    <?php if ($challenge || $solution || $outcome || $content) : ?>
+    <?php if ($case_sections || $challenge || $solution || $outcome || $content) : ?>
     <section class="project-story-section dd-section">
         <div class="dd-container project-story-layout">
             <aside class="project-story-aside"><span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('از مسئله تا نتیجه', 'THE THINKING')); ?></span><h2><?php echo esc_html(donut_design_text('پشت هر تصمیم، یک دلیل.', 'Every decision has a reason.')); ?></h2><p><?php echo esc_html(donut_design_text('نگاهی به مسیر شکل‌گیری این تجربه؛ از مسئله‌ای که باید حل می‌شد تا راهکاری که ساخته شد.', 'A closer look at the thinking behind the work, from the challenge to the solution.')); ?></p></aside>
             <div class="project-story-content dd-prose">
-                <?php $index = 0; foreach ([
-                    ['value' => $challenge, 'fa' => 'چالش', 'en' => 'The challenge'],
-                    ['value' => $solution, 'fa' => 'راهکار', 'en' => 'The solution'],
-                    ['value' => $outcome, 'fa' => 'نتیجه', 'en' => 'The outcome'],
-                ] as $story) : if (!$story['value']) continue; $index++; ?>
-                    <section class="project-story-block"><span class="project-story-index"><?php echo esc_html(sprintf('%02d', $index)); ?></span><div><h3><?php echo esc_html(donut_design_text($story['fa'], $story['en'])); ?></h3><?php echo wpautop(esc_html($story['value'])); ?></div></section>
-                <?php endforeach; ?>
+                <?php if ($case_sections) : ?>
+                    <?php foreach ($case_sections as $index => $section) :
+                        $section_title = isset($section['title']) ? trim($section['title']) : '';
+                        $section_body = isset($section['body']) ? trim($section['body']) : '';
+                        $section_image = isset($section['image']) ? absint($section['image']) : 0;
+                        if ($section_title === '' && $section_body === '' && !$section_image) continue;
+                    ?>
+                        <article class="project-story-block project-story-block--custom">
+                            <span class="project-story-index"><?php echo esc_html(sprintf('%02d', $index + 1)); ?></span>
+                            <div class="project-story-block__body">
+                                <?php if ($section_title !== '') : ?><h3><?php echo esc_html($section_title); ?></h3><?php endif; ?>
+                                <?php if ($section_body !== '') : ?><div class="project-story-block__description"><?php echo wpautop(esc_html($section_body)); ?></div><?php endif; ?>
+                                <?php if ($section_image && wp_attachment_is_image($section_image)) : ?>
+                                    <figure class="project-story-block__image"><?php echo wp_get_attachment_image($section_image, 'large', false, ['loading' => 'lazy']); ?></figure>
+                                <?php endif; ?>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                <?php else : ?>
+                    <?php $index = 0; foreach ([
+                        ['value' => $challenge, 'fa' => 'چالش', 'en' => 'The challenge'],
+                        ['value' => $solution, 'fa' => 'راهکار', 'en' => 'The solution'],
+                        ['value' => $outcome, 'fa' => 'نتیجه', 'en' => 'The outcome'],
+                    ] as $story) : if (!$story['value']) continue; $index++; ?>
+                        <section class="project-story-block"><span class="project-story-index"><?php echo esc_html(sprintf('%02d', $index)); ?></span><div><h3><?php echo esc_html(donut_design_text($story['fa'], $story['en'])); ?></h3><?php echo wpautop(esc_html($story['value'])); ?></div></section>
+                    <?php endforeach; ?>
+                <?php endif; ?>
                 <?php if ($content) : ?><div class="project-editorial-content"><?php the_content(); ?></div><?php endif; ?>
             </div>
         </div>

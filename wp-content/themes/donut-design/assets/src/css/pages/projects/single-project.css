@@ -325,3 +325,16 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
   width:100%;
   max-width:none;
 }
+
+
+/* Flexible case-study story blocks with optional supporting imagery */
+.project-story-block--custom{align-items:start}
+.project-story-block__body{min-width:0}
+.project-story-block__description{color:var(--dd-text-muted);font-size:1rem;line-height:2}
+.project-story-block__description p{margin:0 0 1rem}
+.project-story-block__description p:last-child{margin-block-end:0}
+.project-story-block__image{overflow:hidden;margin:1.75rem 0 0;border:1px solid var(--dd-border);border-radius:var(--radius-card);background:var(--dd-surface-raised)}
+.project-story-block__image img{display:block;width:100%;height:auto;max-height:780px;object-fit:cover}
+@media(max-width:640px){
+  .project-story-block__image{margin-block-start:1.25rem;border-radius:1rem}
+}

@@ -6,7 +6,7 @@ if (is_wp_error($project_terms) || !is_array($project_terms)) {
 $client = get_post_meta(get_the_ID(), '_project_client', true);
 $year = get_post_meta(get_the_ID(), '_project_year', true);
 ?>
-<article <?php post_class('projects-card dd-card reveal'); ?>>
+<article <?php post_class('projects-card dd-card'); ?>>
     <a class="projects-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
         <?php if (has_post_thumbnail()) : ?>
             <?php the_post_thumbnail('large', ['class' => 'projects-card__image', 'loading' => 'lazy']); ?>

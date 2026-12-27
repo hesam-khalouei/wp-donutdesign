@@ -121,7 +121,7 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
 <main id="main-content" class="dd-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
 
     <!-- About hero: editorial headline paired with a bespoke studio mark. -->
-    <section class="about-hero dd-container pt-24 pb-20 md:pt-36 md:pb-28">
+    <section class="about-hero dd-container">
         <div class="about-hero__layout">
             <div class="about-hero__copy">
                 <p class="dd-section-eyebrow"><?php echo esc_html($s['eyebrow']); ?></p>

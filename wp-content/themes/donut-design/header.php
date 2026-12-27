@@ -29,24 +29,14 @@ if (!in_array($donut_theme, ['light', 'dark'], true)) {
 
             <!-- Brand -->
             <a class="brand" href="<?php echo esc_url(donut_design_home_url()); ?>" aria-label="Donut Design — Home">
-                <?php
-                $custom_logo_id = get_theme_mod('custom_logo');
-
-                if ($custom_logo_id) :
-                    echo wp_get_attachment_image(
-                        $custom_logo_id,
-                        'full',
-                        false,
-                        [
-                            'class' => 'custom-logo',
-                            'alt'   => 'Donut Design',
-                        ]
-                    );
-                else :
-                ?>
-                    <span class="brand-mark" aria-hidden="true">D</span>
-                    <span class="brand-name">donut<span>design</span></span>
-                <?php endif; ?>
+                <img
+                    class="custom-logo"
+                    src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/donut-design-logo.svg'); ?>"
+                    alt="Donut Design"
+                    width="170"
+                    height="43"
+                    decoding="async"
+                >
             </a>
 
             <!-- Mobile menu toggle -->
@@ -130,8 +120,8 @@ if (!in_array($donut_theme, ['light', 'dark'], true)) {
                         <?php
                         pll_the_languages([
                             'show_flags'       => 0,
-                            'show_names'       => 0,
-                            'display_names_as' => 'slug',
+                            'show_names'       => 1,
+                            'display_names_as' => 'name',
                             'hide_if_empty'    => 0,
                         ]);
                         ?>

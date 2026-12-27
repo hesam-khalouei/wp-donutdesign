@@ -368,3 +368,18 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
     row-gap:2.5rem;
   }
 }
+
+/* Project story aside — let every text element use the full aside width */
+.project-story-aside>*{
+  display:block;
+  width:100%;
+  max-width:none!important;
+  min-width:0;
+  box-sizing:border-box;
+}
+.project-story-aside .dd-section-eyebrow,
+.project-story-aside h2,
+.project-story-aside p{
+  width:100%;
+  max-width:none!important;
+}

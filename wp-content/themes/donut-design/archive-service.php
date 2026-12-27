@@ -20,16 +20,12 @@ $service_count = isset($GLOBALS['wp_query']->found_posts) ? (int) $GLOBALS['wp_q
     <span class="dd-meta services-hero-note"><?php echo esc_html(donut_design_text('همکاری مستقل، متناسب با نیاز هر پروژه','Independent studio · tailored to each project')); ?></span>
    </div>
   </div>
-  <div class="services-hero-art">
-   <img
-    src="<?php echo esc_url(get_theme_file_uri('assets/src/images/services/services-orbit.webp')); ?>"
-    alt=""
-    aria-hidden="true"
-    width="760"
-    height="496"
-    fetchpriority="high"
-    decoding="async"
-   >
+  <div class="services-hero-art" aria-label="<?php echo esc_attr(donut_design_text('سه مرحله‌ی پیوسته از شناخت مسئله تا ساخت راه‌حل','Three connected stages from understanding the challenge to building the solution')); ?>">
+   <div class="services-flow-rail" aria-hidden="true"></div>
+   <div class="services-flow-card services-flow-card--strategy"><span class="services-flow-number">01</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('استراتژی','STRATEGY')); ?></strong><small><?php echo esc_html(donut_design_text('شناخت و جهت‌دهی','DISCOVER & DEFINE')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">↗</span></div>
+   <div class="services-flow-card services-flow-card--design"><span class="services-flow-number">02</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('طراحی','DESIGN')); ?></strong><small><?php echo esc_html(donut_design_text('ایده‌پردازی و تجربه','IDEATE & DESIGN')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">✳</span></div>
+   <div class="services-flow-card services-flow-card--technology"><span class="services-flow-number">03</span><span class="services-flow-copy"><strong><?php echo esc_html(donut_design_text('فناوری','TECHNOLOGY')); ?></strong><small><?php echo esc_html(donut_design_text('ساخت و بهبود','BUILD & EVOLVE')); ?></small></span><span class="services-flow-symbol" aria-hidden="true">⌘</span></div>
+   <div class="services-flow-footnote"><span class="services-flow-footnote-line"></span><span><?php echo esc_html(donut_design_text('یک مسیر منسجم، با تخصص‌های درست','ONE CONNECTED PROCESS · THE RIGHT EXPERTISE')); ?></span></div>
   </div>
  </div>
 </section>

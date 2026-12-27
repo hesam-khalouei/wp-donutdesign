@@ -8,29 +8,33 @@
 .contact-hero {
   position: relative;
   isolation: isolate;
-  padding-block: var(--dd-page-top-space) clamp(4rem, 8vw, 7rem);
+  padding-block: var(--dd-page-top-space) clamp(4.5rem, 9vw, 7.5rem);
   background:
-    radial-gradient(ellipse at 82% 35%, color-mix(in srgb, var(--dd-accent) 9%, transparent), transparent 36%),
+    radial-gradient(ellipse at 50% 22%, color-mix(in srgb, var(--dd-accent) 7%, transparent), transparent 42%),
     var(--dd-canvas);
 }
-.contact-hero__inner { max-width: var(--container-content); }
+.contact-hero__inner {
+  max-width: var(--container-content);
+  margin-inline: auto;
+  text-align: center;
+}
 .contact-hero__title {
-  max-width: 17ch;
-  margin-block: 1.4rem 0;
+  max-width: 22ch;
+  margin: 1.4rem auto 0;
   line-height: 1.12;
   text-wrap: balance;
 }
 .contact-hero__title em { color: var(--dd-accent); font-style: normal; }
 .contact-hero__description {
   max-width: 58ch;
-  margin-top: 1.8rem;
+  margin: 1.8rem auto 0;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
 }
 .contact-hero__note {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: 2rem;
+  margin: 2rem auto 0;
   color: var(--dd-text-muted);
   font-size: var(--text-small);
 }

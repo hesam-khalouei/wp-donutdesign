@@ -353,6 +353,20 @@
   --tracking-normal: 0;
 }
 
+/* Explicit dark theme for every page outside the homepage's scoped palette. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3efe8;
+  --ink-soft: #c1bbb1;
+  --paper: #171615;
+  --surface: #211f1d;
+  --surface-2: #2b2825;
+  --line: rgba(243, 239, 232, 0.14);
+  --muted: #a49d93;
+  --header-bg: rgba(23, 22, 21, 0.88);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
 :root[data-theme='system'] {
   color-scheme: light dark;
 }

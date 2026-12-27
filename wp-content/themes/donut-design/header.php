@@ -28,7 +28,7 @@ if (!in_array($donut_theme, ['light', 'dark'], true)) {
         <div class="header-inner">
 
             <!-- Brand -->
-            <a class="brand" href="<?php echo esc_url(donut_design_home_url()); ?>" aria-label="Donut Design — Home">
+            <a class="brand" href="<?php echo esc_url(donut_design_home_url()); ?>" aria-label="<?php echo esc_attr(donut_design_text('خانه دونات دیزاین', 'Donut Design home')); ?>">
                 <img
                     class="custom-logo"
                     src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/donut-design-logo.svg'); ?>"

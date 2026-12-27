@@ -494,14 +494,45 @@ button {
 .skip-link:focus {
   transform: translateY(0);
 }
+/* Theme-toggle glyphs inherit the semantic foreground color:
+   dark theme = light icon, light theme = dark icon. */
+.dd-icon-button.theme-toggle {
+  color: var(--dd-text);
+}
+
+.dd-icon-button.theme-toggle svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 :root[data-theme='dark'] .icon-sun {
   display: none;
 }
 :root[data-theme='dark'] .icon-moon {
   display: block;
 }
+:root[data-theme='light'] .icon-sun {
+  display: block;
+}
+:root[data-theme='light'] .icon-moon {
+  display: none;
+}
 :root[data-theme='system'] .icon-moon {
   display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .icon-sun {
+    display: none;
+  }
+  :root[data-theme='system'] .icon-moon {
+    display: block;
+  }
 }
 .page-hero h1 em,
 .single-hero h1 em,

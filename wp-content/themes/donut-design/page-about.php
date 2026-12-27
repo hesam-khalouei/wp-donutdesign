@@ -108,63 +108,90 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
 
 <main id="main-content" class="dd-page <?php echo $is_rtl ? 'is-rtl' : 'is-ltr'; ?>" dir="<?php echo $is_rtl ? 'rtl' : 'ltr'; ?>" lang="<?php echo esc_attr($lang); ?>">
 
-    <section class="dd-container pt-28 pb-20 md:pt-40 md:pb-28">
-        <div class="max-w-5xl">
-            <p class="dd-section-eyebrow"><?php echo esc_html($s['eyebrow']); ?></p>
-            <h1 class="dd-display max-w-[16ch]"><?php echo esc_html($s['title']); ?></h1>
-            <p class="dd-copy mt-7 max-w-3xl text-lg md:mt-9 md:text-xl"><?php echo esc_html($s['intro']); ?></p>
-            <div class="mt-9 flex flex-wrap items-center gap-3 md:mt-11">
-                <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html($s['primary']); ?><span aria-hidden="true">↗</span></a>
-                <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>"><?php echo esc_html($s['secondary']); ?></a>
+    <!-- About hero: editorial headline paired with a bespoke studio mark. -->
+    <section class="about-hero dd-container pt-24 pb-20 md:pt-36 md:pb-28">
+        <div class="about-hero__layout">
+            <div class="about-hero__copy">
+                <p class="dd-section-eyebrow"><?php echo esc_html($s['eyebrow']); ?></p>
+                <h1 class="dd-display about-hero__title"><?php echo esc_html($s['title']); ?></h1>
+                <p class="dd-copy mt-7 max-w-3xl text-lg md:mt-9 md:text-xl"><?php echo esc_html($s['intro']); ?></p>
+                <div class="mt-9 flex flex-wrap items-center gap-3 md:mt-11">
+                    <a class="dd-button dd-button--primary" href="<?php echo esc_url($contact_url); ?>"><?php echo esc_html($s['primary']); ?><span aria-hidden="true">↗</span></a>
+                    <a class="dd-button dd-button--secondary" href="<?php echo esc_url($projects_url); ?>"><?php echo esc_html($s['secondary']); ?></a>
+                </div>
+            </div>
+
+            <div class="about-hero__art" aria-hidden="true">
+                <div class="about-hero__orbit about-hero__orbit--outer"></div>
+                <div class="about-hero__orbit about-hero__orbit--middle"></div>
+                <div class="about-hero__orbit about-hero__orbit--inner"></div>
+                <div class="about-hero__core"><span>D</span></div>
+                <span class="about-hero__tag about-hero__tag--strategy">STRATEGY</span>
+                <span class="about-hero__tag about-hero__tag--design">DESIGN</span>
+                <span class="about-hero__tag about-hero__tag--technology">TECHNOLOGY</span>
+                <span class="about-hero__art-caption">THINK / SHAPE / BUILD</span>
             </div>
         </div>
     </section>
 
-    <section class="dd-section">
+    <!-- Studio model is deliberately a full-width editorial panel, not a narrow sidebar. -->
+    <section class="dd-section about-studio-section">
         <div class="dd-container">
-            <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-                <div>
+            <div class="about-studio-panel dd-card">
+                <div class="about-studio-panel__intro">
                     <p class="dd-section-eyebrow"><?php echo esc_html($s['approach_kicker']); ?></p>
-                    <h2 class="dd-heading-2 max-w-[16ch]"><?php echo esc_html($s['approach_title']); ?></h2>
-                    <p class="dd-copy mt-6 max-w-xl"><?php echo esc_html($s['approach_copy']); ?></p>
-                    <div class="mt-9 flex aspect-square max-w-72 items-center justify-center rounded-full border border-border bg-surface-raised p-5">
-                        <div class="flex size-full items-center justify-center rounded-full border border-brand/40 bg-canvas p-5">
-                            <div class="flex size-full flex-col items-center justify-center rounded-full bg-surface text-center">
-                                <span class="font-display text-5xl font-bold tracking-tight text-brand">D</span>
-                                <span class="dd-meta mt-2">DESIGN / THINK / MAKE</span>
-                            </div>
-                        </div>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['approach_title']); ?></h2>
+                </div>
+                <div class="about-studio-panel__body">
+                    <p class="dd-copy text-lg"><?php echo esc_html($s['approach_copy']); ?></p>
+                    <div class="about-studio-panel__note">
+                        <span class="about-studio-panel__note-mark" aria-hidden="true">+</span>
+                        <p class="dd-copy"><?php echo esc_html($s['studio_note']); ?></p>
                     </div>
                 </div>
-
-                <div class="grid gap-4">
-                    <?php foreach ($s['specialties'] as $item) : ?>
-                        <article class="dd-card grid gap-3 p-6 md:grid-cols-[4rem_1fr] md:gap-6 md:p-8">
-                            <span class="dd-meta text-brand"><?php echo esc_html($item[0]); ?></span>
-                            <div class="min-w-0">
-                                <h3 class="dd-heading-3"><?php echo esc_html($item[1]); ?></h3>
-                                <p class="dd-copy mt-3"><?php echo esc_html($item[2]); ?></p>
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
             </div>
         </div>
     </section>
 
-    <section class="dd-section">
+    <!-- Three connected disciplines describe the studio's integrated offer. -->
+    <section class="dd-section about-specialties-section">
         <div class="dd-container">
-            <div class="mb-10 max-w-3xl md:mb-14">
-                <p class="dd-section-eyebrow"><?php echo esc_html($s['principles_kicker']); ?></p>
-                <h2 class="dd-heading-2"><?php echo esc_html($s['principles_title']); ?></h2>
+            <div class="dd-section-heading">
+                <div class="max-w-3xl">
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['specialties_kicker']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['specialties_title']); ?></h2>
+                    <p class="dd-copy mt-5 max-w-2xl"><?php echo esc_html($s['specialties_intro']); ?></p>
+                </div>
+            </div>
+            <div class="about-specialties-grid">
+                <?php foreach ($s['specialties'] as $item) : ?>
+                    <article class="dd-card about-specialty-card">
+                        <span class="about-specialty-card__number dd-meta text-brand"><?php echo esc_html($item[0]); ?></span>
+                        <h3 class="dd-heading-3"><?php echo esc_html($item[1]); ?></h3>
+                        <p class="dd-copy"><?php echo esc_html($item[2]); ?></p>
+                        <span class="about-specialty-card__line" aria-hidden="true"></span>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles stay content-led and use the shared card component. -->
+    <section class="dd-section about-principles-section">
+        <div class="dd-container">
+            <div class="dd-section-heading">
+                <div class="max-w-3xl">
+                    <p class="dd-section-eyebrow"><?php echo esc_html($s['principles_kicker']); ?></p>
+                    <h2 class="dd-heading-2"><?php echo esc_html($s['principles_title']); ?></h2>
+                </div>
             </div>
 
             <div class="grid gap-4 md:grid-cols-2">
                 <?php foreach ($s['principles'] as $index => $principle) : ?>
-                    <article class="dd-card p-6 md:p-8">
-                        <span class="dd-meta text-brand"><?php echo esc_html(sprintf('%02d', $index + 1)); ?></span>
-                        <h3 class="dd-heading-3 mt-5"><?php echo esc_html($principle[0]); ?></h3>
-                        <p class="dd-copy mt-3"><?php echo esc_html($principle[1]); ?></p>
+                    <article class="dd-card about-principle-card p-6 md:p-8">
+                        <span class="about-principle-card__number dd-meta text-brand"><?php echo esc_html($principle[0]); ?></span>
+                        <h3 class="dd-heading-3 mt-5"><?php echo esc_html($principle[1]); ?></h3>
+                        <p class="dd-copy mt-3"><?php echo esc_html($principle[2]); ?></p>
                     </article>
                 <?php endforeach; ?>
             </div>
@@ -172,7 +199,7 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
     </section>
 
     <section class="dd-container pb-20 pt-10 md:pb-28">
-        <div class="dd-card overflow-hidden bg-surface-raised p-7 md:p-12 lg:p-16">
+        <div class="dd-card about-end-panel bg-surface-raised p-7 md:p-12 lg:p-16">
             <p class="dd-section-eyebrow"><?php echo esc_html($s['end_kicker']); ?></p>
             <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
                 <div class="max-w-3xl">
@@ -183,7 +210,6 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             </div>
         </div>
     </section>
-
 </main>
 
 <?php get_footer(); ?>

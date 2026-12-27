@@ -178,7 +178,7 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             <div class="about-specialties-grid">
                 <?php foreach ($s['specialties'] as $item) : ?>
                     <article class="dd-card about-specialty-card">
-                        <span class="about-specialty-card__number dd-meta text-brand"><?php echo esc_html($item[0]); ?></span>
+                        <span class="about-specialty-card__number dd-meta dd-meta--brand"><?php echo esc_html($item[0]); ?></span>
                         <h3 class="dd-heading-3"><?php echo esc_html($item[1]); ?></h3>
                         <p class="dd-copy"><?php echo esc_html($item[2]); ?></p>
                         <span class="about-specialty-card__line" aria-hidden="true"></span>
@@ -201,7 +201,7 @@ $projects_url = get_post_type_archive_link('project') ?: home_url('/');
             <div class="grid gap-4 md:grid-cols-2">
                 <?php foreach ($s['principles'] as $index => $principle) : ?>
                     <article class="dd-card about-principle-card p-6 md:p-8">
-                        <span class="about-principle-card__number dd-meta text-brand"><?php echo esc_html($principle[0]); ?></span>
+                        <span class="about-principle-card__number dd-meta dd-meta--brand"><?php echo esc_html($principle[0]); ?></span>
                         <h3 class="dd-heading-3 mt-5"><?php echo esc_html($principle[1]); ?></h3>
                         <p class="dd-copy mt-3"><?php echo esc_html($principle[2]); ?></p>
                     </article>

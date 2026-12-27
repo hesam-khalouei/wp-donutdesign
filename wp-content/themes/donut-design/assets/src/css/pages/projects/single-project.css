@@ -263,3 +263,51 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
   .project-fact strong{max-width:65%;white-space:normal;overflow-wrap:anywhere}
   .project-facts .project-live-link{grid-column:auto;margin-block-start:.7rem}
 }
+
+
+/* Hard-center the complete facts group and every fact at every breakpoint */
+.project-cover-section{display:flex;flex-direction:column;align-items:center}
+.project-cover-section>.project-facts{
+  display:grid!important;
+  justify-self:center;
+  align-self:center;
+  width:min(900px,100%)!important;
+  margin-inline:auto!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+.project-cover-section>.project-facts .project-fact{
+  display:flex;
+  flex-direction:column;
+  align-items:center!important;
+  justify-content:center;
+  justify-items:center;
+  text-align:center!important;
+}
+.project-cover-section>.project-facts .project-fact span,
+.project-cover-section>.project-facts .project-fact strong{
+  width:100%;
+  text-align:center!important;
+}
+.project-cover-section>.project-facts .project-live-link{
+  justify-self:center;
+  align-self:center;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+@media(max-width:480px){
+  .project-cover-section>.project-facts .project-fact{
+    flex-direction:column;
+    align-items:center!important;
+    justify-content:center;
+    gap:.3rem;
+    padding:.75rem .15rem;
+    text-align:center!important;
+  }
+  .project-cover-section>.project-facts .project-fact span,
+  .project-cover-section>.project-facts .project-fact strong{
+    max-width:100%;
+    text-align:center!important;
+  }
+}

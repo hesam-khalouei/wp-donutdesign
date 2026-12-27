@@ -121,28 +121,9 @@ html[dir="rtl"] .contact-email:hover span { transform: translate(-3px, -3px); }
   font-size: var(--text-small);
   font-weight: 600;
 }
-.contact-form .dd-field {
-  width: 100%;
-  min-width: 0;
-  min-height: 54px;
-  padding: .85rem 1rem;
-  border: 1px solid var(--dd-border);
-  border-radius: var(--radius-surface);
-  background: var(--dd-surface);
-  color: var(--dd-text);
-  font-size: 1rem;
-  line-height: 1.6;
-  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-}
-.contact-form .dd-field:hover { border-color: color-mix(in srgb, var(--dd-accent) 45%, var(--dd-border)); }
-.contact-form .dd-field:focus {
-  outline: none;
-  border-color: var(--dd-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dd-accent) 13%, transparent);
-}
-.contact-form .dd-field::placeholder { color: var(--dd-text-subtle); opacity: .8; }
-.contact-form select.dd-field { cursor: pointer; }
-.contact-message-field { min-height: 160px; resize: vertical; }
+/* Field appearance and interaction states come from the shared Tailwind
+   .dd-field component in components.css. Keep only textarea-specific sizing here. */
+.contact-message-field { min-height: 10rem; resize: vertical; }
 .contact-form-footer {
   display: flex;
   align-items: flex-end;
@@ -171,7 +152,9 @@ html[dir="rtl"] .contact-email:hover span { transform: translate(-3px, -3px); }
   background: color-mix(in srgb, #27865b 9%, var(--dd-surface));
   color: var(--dd-text);
 }
-.contact-form .dd-field:invalid:not(:placeholder-shown) {
+/* Native required fields remain visually neutral until the user interacts.
+   Validation feedback is applied only after interaction, not on initial page load. */
+.contact-form .dd-field:user-invalid {
   border-color: color-mix(in srgb, #c94d43 70%, var(--dd-border));
 }
 .hp-field {
@@ -183,10 +166,6 @@ html[dir="rtl"] .contact-email:hover span { transform: translate(-3px, -3px); }
   white-space: nowrap !important;
   inset-inline-start: -10000px !important;
 }
-html[dir="rtl"] .contact-form .dd-field { text-align: right; }
-html[dir="ltr"] .contact-form .dd-field { text-align: left; }
-html[dir="rtl"] .contact-form select.dd-field { direction: rtl; }
-html[dir="ltr"] .contact-form select.dd-field { direction: ltr; }
 
 @media (max-width: 900px) {
   .contact-layout { grid-template-columns: 1fr; gap: 3.5rem; }

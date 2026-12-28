@@ -50,8 +50,47 @@ function donut_design_seo_description() {
                 if (!$service_description) $service_description = get_post_meta($post->ID, '_service_subtitle', true);
                 if ($service_description) return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags($service_description)));
             }
-            $raw_description = has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($post->post_content)), 30, '…');
-            return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags($raw_description)));
+            if (has_excerpt($post)) {
+                return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags(get_the_excerpt($post))));
+            }
+
+            $description_source = wp_strip_all_tags(strip_shortcodes($post->post_content));
+
+            // Project case-study content lives in structured post meta, not necessarily post_content.
+            if (get_post_type($post) === 'project') {
+                $case_sections = get_post_meta($post->ID, '_project_case_sections', true);
+                if (is_array($case_sections)) {
+                    $section_text = [];
+                    foreach ($case_sections as $section) {
+                        if (!is_array($section)) continue;
+                        $section_title = isset($section['title']) ? sanitize_text_field($section['title']) : '';
+                        $section_body = isset($section['body']) ? sanitize_textarea_field($section['body']) : '';
+                        if ($section_title !== '') $section_text[] = $section_title;
+                        if ($section_body !== '') $section_text[] = $section_body;
+                    }
+                    $description_source = trim(implode(' ', $section_text) . ' ' . $description_source);
+                }
+
+                $project_role = get_post_meta($post->ID, '_project_role', true);
+                if ($project_role) $description_source = trim($project_role . ' ' . $description_source);
+            }
+
+            $description_source = trim(preg_replace('/\\s+/u', ' ', $description_source));
+            if ($description_source !== '') {
+                return wp_trim_words($description_source, 30, '…');
+            }
+
+            if (get_post_type($post) === 'project') {
+                return sprintf(
+                    donut_design_text('مطالعه موردی پروژه %s؛ نمونه‌ای از رویکرد دونات دیزاین در طراحی و فناوری.', 'Explore the %s case study and Donut Design’s approach to design and technology.'),
+                    get_the_title($post)
+                );
+            }
+
+            return donut_design_text(
+                'جزئیات این مطلب را در وب‌سایت دونات دیزاین بخوانید.',
+                'Read more about this content on the Donut Design website.'
+            );
         }
     }
     if (is_search()) return donut_design_text('نتایج جست‌وجو در وب‌سایت دونات دیزاین.','Search results on the Donut Design website.');

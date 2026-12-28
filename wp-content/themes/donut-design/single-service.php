@@ -266,18 +266,74 @@ while (have_posts()) :
         </section>
     <?php endif; ?>
 
-    <section class="service-final-cta" aria-labelledby="service-final-cta-title">
+    <?php
+    // Find the next published service in the current language; wrap to the previous one.
+    $next_service_args = [
+        'post_type' => 'service',
+        'post_status' => 'publish',
+        'posts_per_page' => 1,
+        'post__not_in' => [$service_id],
+        'orderby' => 'date',
+        'order' => 'ASC',
+        'date_query' => [[
+            'after' => get_post_field('post_date', $service_id),
+            'inclusive' => false,
+        ]],
+        'no_found_rows' => true,
+        'ignore_sticky_posts' => true,
+    ];
+    if (function_exists('pll_current_language')) {
+        $current_language = pll_current_language('slug');
+        if ($current_language) $next_service_args['lang'] = $current_language;
+    }
+    $next_service_query = new WP_Query($next_service_args);
+    if (!$next_service_query->have_posts()) {
+        $next_service_args['date_query'] = [[
+            'before' => get_post_field('post_date', $service_id),
+            'inclusive' => false,
+        ]];
+        $next_service_args['order'] = 'DESC';
+        $next_service_query = new WP_Query($next_service_args);
+    }
+    if ($next_service_query->have_posts()) :
+        $next_service_query->the_post();
+        $next_service_id = get_the_ID();
+        $next_service_terms = get_the_terms($next_service_id, 'service_category');
+        if (is_wp_error($next_service_terms) || !is_array($next_service_terms)) $next_service_terms = [];
+    ?>
+    <section class="service-next-section dd-section" aria-labelledby="service-next-title">
         <div class="dd-container">
-            <div class="service-final-cta__panel">
+            <div class="project-next-heading">
                 <div>
-                    <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('قدم بعدی', 'YOUR NEXT STEP')); ?></span>
-                    <h2 id="service-final-cta-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('آماده‌اید این ایده را به یک پروژه تبدیل کنیم؟', 'Ready to turn your idea into a project?')); ?></h2>
-                    <p class="dd-copy"><?php echo esc_html(donut_design_text('در یک گفت‌وگوی کوتاه، نیازها و قدم بعدی را روشن می‌کنیم.', 'Let’s clarify your goals and identify the right next step together.')); ?></p>
+                    <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('ادامه مسیر', 'KEEP EXPLORING')); ?></span>
+                    <h2 id="service-next-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('خدمت بعدی', 'Next service')); ?></h2>
                 </div>
-                <a class="dd-button dd-button--primary dd-button--lg" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفت‌وگو', 'Start a conversation')); ?> <span aria-hidden="true">↗</span></a>
+                <span class="project-next-count"><?php echo esc_html(donut_design_text('یک نگاه دیگر به توانمندی‌های دونات', 'ANOTHER SERVICE TO EXPLORE')); ?></span>
             </div>
+            <a class="project-next-card service-next-card" href="<?php the_permalink(); ?>">
+                <span class="project-next-card__media">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <?php the_post_thumbnail('large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title())]); ?>
+                    <?php else : ?>
+                        <span class="project-next-card__placeholder" aria-hidden="true"><span>d.</span></span>
+                    <?php endif; ?>
+                </span>
+                <span class="project-next-card__content">
+                    <?php if ($next_service_terms) : ?>
+                        <span class="project-next-card__categories">
+                            <?php foreach (array_slice($next_service_terms, 0, 2) as $next_term) : ?>
+                                <span><?php echo esc_html($next_term->name); ?></span>
+                            <?php endforeach; ?>
+                        </span>
+                    <?php endif; ?>
+                    <span class="project-next-card__title"><?php the_title(); ?></span>
+                    <?php if (has_excerpt()) : ?><span class="project-next-card__excerpt"><?php echo esc_html(get_the_excerpt()); ?></span><?php endif; ?>
+                    <span class="project-next-card__link"><?php echo esc_html(donut_design_text('مشاهده جزئیات خدمت', 'Explore service')); ?><span aria-hidden="true">↗</span></span>
+                </span>
+            </a>
         </div>
     </section>
+    <?php wp_reset_postdata(); endif; ?>
 
 </main>
 <script type="application/ld+json"><?php echo wp_json_encode($service_schema, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>

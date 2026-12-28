@@ -248,6 +248,7 @@
 @import './pages/insights/insights.css';
 @import './pages/projects/projects.css';
 @import './pages/projects/single-project.css';
+@import './pages/services/single-service.css';
 @source '../../../**/*.php';
 @source '../../../**/*.js';
 

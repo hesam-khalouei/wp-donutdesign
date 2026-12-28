@@ -396,3 +396,35 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
 .single-project-page .project-cover img:focus-visible,
 .single-project-page .project-story-block__image img:focus-visible,
 .single-project-page .project-editorial-content img:focus-visible{outline:3px solid var(--dd-accent);outline-offset:4px}
+
+
+/* Project facts — no enclosing box or fact borders; separate the three facts with dividers. */
+.project-cover-section>.project-facts{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding-inline:0!important;
+}
+.project-cover-section>.project-facts:before{display:none!important}
+.project-cover-section>.project-facts .project-fact{
+  border:0!important;
+  position:relative;
+}
+.project-cover-section>.project-facts .project-fact:not(:last-of-type):after{
+  position:absolute;
+  inset-block:15%;
+  inset-inline-end:0;
+  width:1px;
+  background:var(--dd-border);
+  content:"";
+}
+@media(max-width:480px){
+  .project-cover-section>.project-facts .project-fact:not(:last-of-type):after{
+    inset-inline:12%;
+    inset-block:auto;
+    inset-block-end:0;
+    width:auto;
+    height:1px;
+  }
+}

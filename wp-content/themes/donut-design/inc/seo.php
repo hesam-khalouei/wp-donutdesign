@@ -1,0 +1,127 @@
+<?php
+/**
+ * Donut Design SEO layer: unique descriptions, social previews and truthful JSON-LD.
+ * WordPress core handles title tags, canonical URLs and XML sitemaps.
+ * Polylang handles language alternates. SEO plugins own output when installed.
+ */
+if (!defined('ABSPATH')) { exit; }
+
+function donut_design_has_seo_plugin() {
+    return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION')
+        || function_exists('aioseo') || function_exists('wpseo_init') || function_exists('rank_math');
+}
+remove_action('wp_head', 'donut_design_document_description', 2);
+
+function donut_design_seo_description() {
+    if (is_front_page()) return donut_design_text(
+        'دونات دیزاین؛ استودیوی طراحی و فناوری برای ساخت هویت برند، تجربه‌های دیجیتال و محصولات متمایز.',
+        'Donut Design is a design and technology studio creating brand identities, digital products and distinctive digital experiences.'
+    );
+    if (is_page()) {
+        $key = get_post_meta(get_queried_object_id(), '_donut_seed_page_key', true);
+        $map = [
+            'about' => donut_design_text('با دونات دیزاین آشنا شوید؛ استودیوی طراحی و فناوری در حوزه هویت برند، طراحی محصول و تجربه‌های دیجیتال.','Meet Donut Design, an independent studio working across brand identity, product design and digital experiences.'),
+            'contact' => donut_design_text('برای همکاری، مشاوره یا مطرح‌کردن ایده‌تان با دونات دیزاین در تماس باشید.','Contact Donut Design to discuss a project, collaboration or consultation.'),
+            'start-a-project' => donut_design_text('پروژه بعدی‌تان را با دونات دیزاین شروع کنید؛ نیاز و ایده‌تان را برای بررسی همکاری مطرح کنید.','Start your next project with Donut Design. Share your goals and project brief to explore working together.'),
+            'insights' => donut_design_text('یادداشت‌ها و دیدگاه‌های دونات درباره طراحی، هویت برند، محصول دیجیتال و فناوری.','Read Donut Design insights on design, brand identity, digital products and technology.')
+        ];
+        if (isset($map[$key])) return $map[$key];
+    }
+    if (is_post_type_archive('project')) return donut_design_text('نمونه‌کارهای دونات دیزاین در هویت برند، طراحی وب‌سایت، محصول دیجیتال و تجربه کاربری را ببینید.','Explore Donut Design case studies in brand identity, website design, digital products and user experience.');
+    if (is_post_type_archive('service')) return donut_design_text('خدمات دونات دیزاین در استراتژی، هویت برند، طراحی محصول دیجیتال، وب‌سایت و توسعه را بررسی کنید.','Explore Donut Design services across strategy, brand identity, digital product design, websites and development.');
+    if (is_tax()) {
+        $term = get_queried_object();
+        if ($term instanceof WP_Term) return wp_strip_all_tags(term_description($term->term_id, $term->taxonomy)) ?: sprintf(donut_design_text('مطالب و نمونه‌کارهای مرتبط با %s در دونات دیزاین.','Explore Donut Design content and work related to %s.'), $term->name);
+    }
+    if (is_singular()) {
+        $post = get_queried_object();
+        if ($post instanceof WP_Post) return trim(preg_replace('/\s+/u',' ',has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($post->post_content)),30,'…')));
+    }
+    if (is_search()) return donut_design_text('نتایج جست‌وجو در وب‌سایت دونات دیزاین.','Search results on the Donut Design website.');
+    if (is_404()) return donut_design_text('صفحه موردنظر پیدا نشد. به وب‌سایت دونات دیزاین بازگردید.','The requested page could not be found on Donut Design.');
+    if (is_home() || is_archive()) return wp_strip_all_tags(get_the_archive_description()) ?: donut_design_text('نوشته‌ها و دیدگاه‌های دونات دیزاین درباره طراحی، برند، محصول و فناوری.','Donut Design articles and perspectives on design, brands, products and technology.');
+    return '';
+}
+
+function donut_design_seo_image() {
+    if (is_singular() && has_post_thumbnail()) {
+        $url = get_the_post_thumbnail_url(get_queried_object_id(),'full');
+        if ($url) return $url;
+    }
+    $logo_id = get_theme_mod('custom_logo');
+    if ($logo_id && ($url = wp_get_attachment_image_url($logo_id,'full'))) return $url;
+    return get_theme_file_uri('/assets/images/donut-design-logo.svg');
+}
+function donut_design_seo_url() {
+    if (is_singular()) return get_permalink(get_queried_object_id());
+    if (is_front_page()) return donut_design_home_url();
+    if (is_post_type_archive('project')) return get_post_type_archive_link('project');
+    if (is_post_type_archive('service')) return get_post_type_archive_link('service');
+    if (is_tax()) return get_term_link(get_queried_object());
+    if (is_search()) return get_search_link(get_search_query());
+    if (is_archive() || is_home()) return get_pagenum_link(max(1,(int)get_query_var('paged')));
+    return home_url('/');
+}
+
+function donut_design_seo_meta_output() {
+    if (donut_design_has_seo_plugin() || is_admin() || is_feed()) return;
+    $description = donut_design_seo_description();
+    $url = donut_design_seo_url();
+    $title = wp_get_document_title();
+    $image = donut_design_seo_image();
+    $locale = function_exists('pll_current_language') && pll_current_language('slug') === 'en' ? 'en_US' : 'fa_IR';
+    if (is_search() || is_404()) echo '<meta name="robots" content="noindex,follow">'."\n";
+    if ($description !== '') echo '<meta name="description" content="'.esc_attr($description).'">'."\n";
+    echo '<meta property="og:type" content="'.(is_singular('post')?'article':'website').'">'."\n";
+    echo '<meta property="og:locale" content="'.esc_attr($locale).'">'."\n";
+    echo '<meta property="og:site_name" content="Donut Design">'."\n";
+    echo '<meta property="og:title" content="'.esc_attr($title).'">'."\n";
+    if ($description !== '') echo '<meta property="og:description" content="'.esc_attr($description).'">'."\n";
+    echo '<meta property="og:url" content="'.esc_url($url).'">'."\n";
+    echo '<meta property="og:image" content="'.esc_url($image).'">'."\n";
+    echo '<meta name="twitter:card" content="summary_large_image">'."\n";
+    echo '<meta name="twitter:title" content="'.esc_attr($title).'">'."\n";
+    if ($description !== '') echo '<meta name="twitter:description" content="'.esc_attr($description).'">'."\n";
+    echo '<meta name="twitter:image" content="'.esc_url($image).'">'."\n";
+}
+add_action('wp_head','donut_design_seo_meta_output',3);
+
+function donut_design_seo_schema_output() {
+    if (donut_design_has_seo_plugin() || is_admin() || is_feed() || is_404() || is_search()) return;
+    $site = trailingslashit(home_url('/'));
+    $url = donut_design_seo_url();
+    $lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
+    $graph = [
+        ['@type'=>'Organization','@id'=>$site.'#organization','name'=>'Donut Design','url'=>$site,
+            'logo'=>['@type'=>'ImageObject','url'=>get_theme_file_uri('/assets/images/donut-design-logo.svg')],
+            'description'=>donut_design_text('استودیوی مستقل طراحی و فناوری؛ از هویت برند تا تجربه و محصول دیجیتال.','Independent design and technology studio working from brand identity to digital experiences and products.')],
+        ['@type'=>'WebSite','@id'=>$site.'#website','url'=>$site,'name'=>'Donut Design','publisher'=>['@id'=>$site.'#organization'],'inLanguage'=>$lang],
+        ['@type'=>'WebPage','@id'=>$url.'#webpage','url'=>$url,'name'=>wp_get_document_title(),'description'=>donut_design_seo_description(),
+            'isPartOf'=>['@id'=>$site.'#website'],'about'=>['@id'=>$site.'#organization'],'inLanguage'=>$lang,
+            'primaryImageOfPage'=>['@type'=>'ImageObject','url'=>donut_design_seo_image()]]
+    ];
+    if (is_singular()) {
+        $post = get_queried_object();
+        if ($post instanceof WP_Post) {
+            $type = get_post_type($post);
+            $schema_type = $type === 'project' ? 'CreativeWork' : ($type === 'service' ? 'Service' : 'Article');
+            $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'url'=>$url,
+                'description'=>donut_design_seo_description(),'image'=>donut_design_seo_image(),
+                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization']];
+            if ($type === 'post') {
+                $item['datePublished'] = get_the_date(DATE_W3C,$post);
+                $item['dateModified'] = get_the_modified_date(DATE_W3C,$post);
+                $item['author'] = ['@type'=>'Person','name'=>get_the_author_meta('display_name',$post->post_author)];
+            }
+            if ($type === 'project') {
+                $client = get_post_meta($post->ID,'_project_client',true);
+                $year = get_post_meta($post->ID,'_project_year',true);
+                if ($client !== '') $item['creator'] = ['@type'=>'Organization','name'=>$client];
+                if ($year !== '') $item['dateCreated'] = sanitize_text_field($year);
+            }
+            $graph[] = $item;
+        }
+    }
+    echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>$graph],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>'."\n";
+}
+add_action('wp_head','donut_design_seo_schema_output',4);

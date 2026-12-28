@@ -723,3 +723,11 @@ body[data-theme="light"] .v3-hero-copy p,
   color: var(--dd-text);
   text-shadow: none;
 }
+
+
+/* Light theme — keep secondary hero CTA hover on the light surface token. */
+html[data-theme="light"] .v3-hero,
+body[data-theme="light"] .v3-hero,
+.theme-light .v3-hero {
+  --dd-surface-raised: var(--surface-2, #efede7);
+}

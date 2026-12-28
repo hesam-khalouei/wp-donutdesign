@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) { exit; }
 
 function donut_design_has_seo_plugin() {
     return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION')
-        || function_exists('aioseo') || function_exists('wpseo_init') || function_exists('rank_math');
+        || defined('AIOSEO_VERSION') || function_exists('aioseo') || function_exists('wpseo_init') || function_exists('rank_math');
 }
 remove_action('wp_head', 'donut_design_document_description', 2);
 

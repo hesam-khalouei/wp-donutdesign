@@ -236,6 +236,9 @@ function donut_design_seo_schema_output() {
                 $year = get_post_meta($post->ID,'_project_year',true);
                 if ($year !== '') $item['dateCreated'] = sanitize_text_field($year);
             }
+
+            // Connect the page node to its primary content entity in the graph.
+            $graph[2]['mainEntity'] = ['@id' => $url . '#content'];
             $graph[] = $item;
             }
         }

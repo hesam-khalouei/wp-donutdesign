@@ -18,7 +18,9 @@ function donut_design_seo_description() {
         'Donut Design is a design and technology studio creating brand identities, digital products and distinctive digital experiences.'
     );
     if (is_page()) {
-        $key = get_post_meta(get_queried_object_id(), '_donut_seed_page_key', true);
+        $page_id = get_queried_object_id();
+        $key = get_post_meta($page_id, '_donut_seed_page_key', true);
+        if (!$key) $key = get_post_field('post_name', $page_id);
         $map = [
             'about' => donut_design_text('با دونات دیزاین آشنا شوید؛ استودیوی طراحی و فناوری در حوزه هویت برند، طراحی محصول و تجربه‌های دیجیتال.','Meet Donut Design, an independent studio working across brand identity, product design and digital experiences.'),
             'contact' => donut_design_text('برای همکاری، مشاوره یا مطرح‌کردن ایده‌تان با دونات دیزاین در تماس باشید.','Contact Donut Design to discuss a project, collaboration or consultation.'),
@@ -27,7 +29,11 @@ function donut_design_seo_description() {
         ];
         if (isset($map[$key])) return $map[$key];
         $page = get_queried_object();
-        if ($page instanceof WP_Post && has_excerpt($page)) return get_the_excerpt($page);
+        if ($page instanceof WP_Post) {
+            if (has_excerpt($page)) return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags(get_the_excerpt($page))));
+            $page_content = wp_strip_all_tags(strip_shortcodes($page->post_content));
+            if (trim($page_content) !== '') return wp_trim_words(trim(preg_replace('/\\s+/u', ' ', $page_content)), 28, '…');
+        }
         return donut_design_text('دونات دیزاین؛ استودیوی طراحی و فناوری برای هویت برند، تجربه‌های دیجیتال و محصولات متمایز.','Donut Design is an independent design and technology studio for brand identity, digital experiences and products.');
     }
     if (is_post_type_archive('project')) return donut_design_text('نمونه‌کارهای دونات دیزاین در هویت برند، طراحی وب‌سایت، محصول دیجیتال و تجربه کاربری را ببینید.','Explore Donut Design case studies in brand identity, website design, digital products and user experience.');
@@ -58,11 +64,16 @@ function donut_design_seo_image() {
 function donut_design_seo_url() {
     if (is_singular()) return get_permalink(get_queried_object_id());
     if (is_front_page()) return donut_design_home_url();
-    if (is_post_type_archive('project')) return get_post_type_archive_link('project');
+    if (is_post_type_archive('project')) {
+        $archive_url = get_post_type_archive_link('project');
+        $project_page = isset($_GET['project_page']) ? max(1, absint($_GET['project_page'])) : 1;
+        return $project_page > 1 ? add_query_arg('project_page', $project_page, $archive_url) : $archive_url;
+    }
     if (is_post_type_archive('service')) return get_post_type_archive_link('service');
     if (is_tax()) { $term_url = get_term_link(get_queried_object()); return is_wp_error($term_url) ? home_url('/') : $term_url; }
     if (is_search()) return get_search_link(get_search_query());
-    if (is_archive() || is_home()) return get_pagenum_link(max(1,(int)get_query_var('paged')));
+    if (is_archive() || is_home()) return get_pagenum_link(max(1, (int) get_query_var('paged')));
+    if (is_page() && (int) get_query_var('page') > 1) return get_pagenum_link((int) get_query_var('page'));
     return home_url('/');
 }
 

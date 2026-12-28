@@ -329,8 +329,36 @@ add_action('wp_head','donut_design_seo_meta_output',3);
 
 /** Supply missing descriptions to common SEO plugins without duplicating their tags. */
 function donut_design_seo_plugin_description_fallback($description) {
-    if (is_string($description) && trim($description) !== '') return $description;
-    return donut_design_seo_normalize_description(donut_design_seo_description());
+    $description = is_string($description) ? trim(wp_strip_all_tags($description)) : '';
+
+    if ($description === '') {
+        return donut_design_seo_normalize_description(donut_design_seo_description());
+    }
+
+    $length = function_exists('mb_strlen') ? mb_strlen($description, 'UTF-8') : strlen($description);
+    if ($length < 105) {
+        $language = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
+        $is_english = $language === 'en';
+        $addition = '';
+
+        if (is_singular('project')) {
+            $addition = $is_english
+                ? ' Discover the challenge, design decisions and outcome in this Donut Design case study.'
+                : ' در این مطالعه موردی، مسئله، تصمیم‌های طراحی و نتیجه کار دونات دیزاین را ببینید.';
+        } elseif (is_singular('service')) {
+            $addition = $is_english
+                ? ' Explore the approach, scope and deliverables from Donut Design.'
+                : ' با رویکرد، محدوده کار و خروجی‌های این خدمت در دونات دیزاین آشنا شوید.';
+        } elseif (is_tax()) {
+            $addition = $is_english
+                ? ' Explore related work, services and insights from Donut Design.'
+                : ' نمونه‌کارها، خدمات و دیدگاه‌های مرتبط را در دونات دیزاین ببینید.';
+        }
+
+        if ($addition !== '') $description .= $addition;
+    }
+
+    return donut_design_seo_normalize_description($description);
 }
 add_filter('wpseo_metadesc', 'donut_design_seo_plugin_description_fallback', 20);
 add_filter('rank_math/frontend/description', 'donut_design_seo_plugin_description_fallback', 20);

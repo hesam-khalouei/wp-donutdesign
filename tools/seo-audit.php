@@ -141,9 +141,9 @@ foreach ($sitemapUrls as $url) {
         }
     }
     if (!$page['title']) audit_issue($issues, 'error', 'missing_title', 'Missing document title.', $url);
-    elseif (audit_length($page['title']) < 15 || mb_strlen($page['title']) > 65) audit_issue($issues, 'warning', 'title_length', 'Title length is '.mb_strlen($page['title']).' characters; review clarity and SERP display.', $url);
+    elseif (audit_length($page['title']) < 15 || audit_length($page['title']) > 65) audit_issue($issues, 'warning', 'title_length', 'Title length is '.audit_length($page['title']).' characters; review clarity and SERP display.', $url);
     if (!$page['description']) audit_issue($issues, 'error', 'missing_description', 'Missing meta description.', $url);
-    elseif (audit_length($page['description']) < 70 || mb_strlen($page['description']) > 170) audit_issue($issues, 'warning', 'description_length', 'Meta description length is '.mb_strlen($page['description']).' characters; review snippet quality.', $url);
+    elseif (audit_length($page['description']) < 70 || audit_length($page['description']) > 170) audit_issue($issues, 'warning', 'description_length', 'Meta description length is '.audit_length($page['description']).' characters; review snippet quality.', $url);
     if (!$page['canonical']) audit_issue($issues, 'error', 'missing_canonical', 'Missing canonical link.', $url);
     elseif (strpos($page['canonical'], $base) !== 0) audit_issue($issues, 'warning', 'canonical_external', 'Canonical points outside the audited site; verify it is intentional.', $url);
     if (count($page['h1']) !== 1) audit_issue($issues, 'warning', 'h1_count', 'Found '.count($page['h1']).' H1 elements; expected one clear primary heading.', $url);

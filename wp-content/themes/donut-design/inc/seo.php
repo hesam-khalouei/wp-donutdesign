@@ -381,6 +381,26 @@ function donut_design_seo_robots_policy($robots) {
 }
 add_filter('wp_robots', 'donut_design_seo_robots_policy', 20);
 
+/** Preserve the same noindex policy when Yoast or Rank Math owns robots output. */
+function donut_design_seo_plugin_robots($robots) {
+    $should_noindex = is_author()
+        || is_category('uncategorized')
+        || is_tag('uncategorized')
+        || (is_singular('post') && get_post_field('post_name', get_queried_object_id()) === 'hello-world');
+
+    if (!$should_noindex) return $robots;
+
+    if (is_array($robots)) {
+        $robots['index'] = 'noindex';
+        $robots['follow'] = 'follow';
+        return $robots;
+    }
+
+    return 'noindex, follow';
+}
+add_filter('wpseo_robots', 'donut_design_seo_plugin_robots', 20);
+add_filter('rank_math/frontend/robots', 'donut_design_seo_plugin_robots', 20);
+
 /** Remove the stock Hello World post from the core post sitemap without deleting it. */
 function donut_design_seo_sitemap_post_args($args, $post_type) {
     if ($post_type !== 'post') return $args;

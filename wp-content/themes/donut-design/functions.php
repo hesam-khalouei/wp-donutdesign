@@ -240,4 +240,5 @@ function donut_design_create_starter_pages() {
 add_action('admin_init', 'donut_design_create_starter_pages');
 
 
+require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/project-admin-columns.php';

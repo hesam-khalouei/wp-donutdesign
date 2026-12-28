@@ -228,28 +228,19 @@ while (have_posts()) :
                     </div>
                     <a class="dd-text-link" href="<?php echo esc_url(get_post_type_archive_link('project')); ?>"><?php echo esc_html(donut_design_text('همه پروژه‌ها', 'View all projects')); ?> ↗</a>
                 </div>
-                <div class="project-grid service-related-project-grid">
-                    <?php foreach ($related as $project_id) :
-                        $project_terms = get_the_terms($project_id, 'project_category');
-                        $project_client = get_post_meta($project_id, '_project_client', true);
-                    ?>
-                        <article class="project-card dd-card dd-card--interactive overflow-hidden">
-                            <a class="project-image dd-card-media dd-card-link aspect-[1.42] rounded-control" href="<?php echo esc_url(get_permalink($project_id)); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('مشاهده مطالعه موردی %s', 'View case study: %s'), get_the_title($project_id))); ?>">
+                <div class="project-related-grid service-related-project-grid">
+                    <?php foreach ($related as $project_id) : ?>
+                        <a class="project-related-card dd-card" href="<?php echo esc_url(get_permalink($project_id)); ?>">
+                            <span class="project-related-card__media">
                                 <?php if (has_post_thumbnail($project_id)) : ?>
                                     <?php echo get_the_post_thumbnail($project_id, 'medium_large', ['loading' => 'lazy', 'alt' => esc_attr(get_the_title($project_id))]); ?>
                                 <?php else : ?>
-                                    <span class="image-placeholder" aria-hidden="true"><b>d.</b></span>
+                                    <span class="project-related-card__symbol" aria-hidden="true">✳</span>
                                 <?php endif; ?>
-                                <span class="image-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <div class="service-related-project__body">
-                                <?php if ($project_terms && !is_wp_error($project_terms)) : ?>
-                                    <div class="projects-card__categories"><?php foreach (array_slice($project_terms, 0, 2) as $term) : ?><span><?php echo esc_html($term->name); ?></span><?php endforeach; ?></div>
-                                <?php endif; ?>
-                                <h3 class="dd-heading-3"><a href="<?php echo esc_url(get_permalink($project_id)); ?>"><?php echo esc_html(get_the_title($project_id)); ?></a></h3>
-                                <?php if ($project_client) : ?><p class="dd-meta"><?php echo esc_html($project_client); ?></p><?php endif; ?>
-                            </div>
-                        </article>
+                            </span>
+                            <span class="project-related-card__title"><?php echo esc_html(get_the_title($project_id)); ?></span>
+                            <span class="project-related-card__arrow" aria-hidden="true">↗</span>
+                        </a>
                     <?php endforeach; ?>
                 </div>
             </div>

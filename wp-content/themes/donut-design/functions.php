@@ -515,3 +515,4 @@ add_filter('wp_nav_menu_objects', 'donut_design_normalize_legacy_menu_page_urls'
 
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/project-admin-columns.php';
+require_once get_template_directory() . '/inc/page-bulk-actions.php';

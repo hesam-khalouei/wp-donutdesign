@@ -44,7 +44,15 @@ function donut_design_seo_description() {
     }
     if (is_singular()) {
         $post = get_queried_object();
-        if ($post instanceof WP_Post) return trim(preg_replace('/\s+/u',' ',has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($post->post_content)),30,'…')));
+        if ($post instanceof WP_Post) {
+            if (get_post_type($post) === 'service') {
+                $service_description = get_post_meta($post->ID, '_service_short_description', true);
+                if (!$service_description) $service_description = get_post_meta($post->ID, '_service_subtitle', true);
+                if ($service_description) return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags($service_description)));
+            }
+            $raw_description = has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($post->post_content)), 30, '…');
+            return trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags($raw_description)));
+        }
     }
     if (is_search()) return donut_design_text('نتایج جست‌وجو در وب‌سایت دونات دیزاین.','Search results on the Donut Design website.');
     if (is_404()) return donut_design_text('صفحه موردنظر پیدا نشد. به وب‌سایت دونات دیزاین بازگردید.','The requested page could not be found on Donut Design.');

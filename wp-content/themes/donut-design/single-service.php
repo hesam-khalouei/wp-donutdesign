@@ -104,10 +104,12 @@ while (have_posts()) :
                     </div>
                 </div>
 
+
+            </div>
                 <div class="service-detail-hero__visual" aria-hidden="true">
                     <?php if (has_post_thumbnail($service_id)) : ?>
                         <div class="service-detail-hero__image">
-                            <?php the_post_thumbnail('large', ['loading' => 'eager', 'alt' => '']); ?>
+                            <?php the_post_thumbnail('full', ['loading' => 'eager', 'alt' => '']); ?>
                         </div>
                     <?php else : ?>
                         <div class="service-detail-hero__art">
@@ -119,7 +121,6 @@ while (have_posts()) :
                     <?php endif; ?>
                     <span class="service-detail-hero__visual-caption"><?php echo esc_html(donut_design_text('استراتژی · طراحی · اجرا', 'STRATEGY · DESIGN · DELIVERY')); ?></span>
                 </div>
-            </div>
         </div>
     </section>
 
@@ -128,7 +129,7 @@ while (have_posts()) :
             <div class="dd-container service-overview__layout">
                 <div class="service-overview__heading">
                     <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('درک مسئله', 'THE OPPORTUNITY')); ?></span>
-                    <h2 id="service-overview-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('از مسئله‌ای روشن، راه‌حل بهتری ساخته می‌شود.', 'Better outcomes start with a clearer problem.')); ?></h2>
+                    <h2 id="service-overview-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('این خدمت چه مسئله‌ای را پوشش می‌دهد؟', 'What this service is designed to address')); ?></h2>
                 </div>
                 <div class="service-overview__body dd-prose"><?php echo $content_html; ?></div>
             </div>
@@ -144,7 +145,7 @@ while (have_posts()) :
                         <h2 id="service-value-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('چه چیزی را بهتر می‌کنیم؟', 'What this service helps improve')); ?></h2>
                     </div>
                 </div>
-                <div class="service-value-grid">
+                <div class="service-value-grid <?php echo ($benefits && $scope) ? 'service-value-grid--split' : 'service-value-grid--single'; ?>">
                     <?php if ($benefits) : ?>
                         <article class="service-info-panel service-info-panel--value">
                             <h3><?php echo esc_html(donut_design_text('ارزش برای کسب‌وکار', 'Business value')); ?></h3>
@@ -279,8 +280,8 @@ while (have_posts()) :
             <div class="service-final-cta__panel">
                 <div>
                     <span class="dd-section-eyebrow"><?php echo esc_html(donut_design_text('قدم بعدی', 'YOUR NEXT STEP')); ?></span>
-                    <h2 id="service-final-cta-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('بیایید درباره مسئله شما صحبت کنیم.', 'Let’s talk about the challenge you’re facing.')); ?></h2>
-                    <p class="dd-copy"><?php echo esc_html(donut_design_text('با شناخت نیاز و هدف شما، مسیر مناسب همکاری را مشخص می‌کنیم.', 'We’ll understand your needs and goals, then shape the right way to work together.')); ?></p>
+                    <h2 id="service-final-cta-title" class="dd-heading-2"><?php echo esc_html(donut_design_text('آماده‌اید این ایده را به یک پروژه تبدیل کنیم؟', 'Ready to turn your idea into a project?')); ?></h2>
+                    <p class="dd-copy"><?php echo esc_html(donut_design_text('در یک گفت‌وگوی کوتاه، نیازها و قدم بعدی را روشن می‌کنیم.', 'Let’s clarify your goals and identify the right next step together.')); ?></p>
                 </div>
                 <a class="dd-button dd-button--primary dd-button--lg" href="<?php echo esc_url(donut_design_page_url('start-a-project')); ?>"><?php echo esc_html(donut_design_text('شروع گفت‌وگو', 'Start a conversation')); ?> <span aria-hidden="true">↗</span></a>
             </div>

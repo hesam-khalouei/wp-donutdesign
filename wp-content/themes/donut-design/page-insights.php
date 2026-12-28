@@ -105,7 +105,7 @@ $read_label = donut_design_text('ادامه مطلب', 'Read article');
                         <article class="insights-card dd-card dd-card--interactive">
                             <a class="insights-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(sprintf(donut_design_text('خواندن: %s', 'Read: %s'), get_the_title())); ?>">
                                 <?php if (has_post_thumbnail()) : ?>
-                                    <?php the_post_thumbnail('medium_large', ['loading' => 'lazy', 'class' => 'insights-image']); ?>
+                                    <?php the_post_thumbnail('medium_large', ['loading' => 'lazy', 'class' => 'insights-image', 'alt' => esc_attr(get_the_title())]); ?>
                                 <?php else : ?>
                                     <span class="insights-image-placeholder" aria-hidden="true"><span>✳</span></span>
                                 <?php endif; ?>

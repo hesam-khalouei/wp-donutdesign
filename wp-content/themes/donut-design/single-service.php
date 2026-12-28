@@ -93,7 +93,7 @@ while (have_posts()) :
                 <div class="service-detail-hero__visual" aria-hidden="true">
                     <?php if (has_post_thumbnail($service_id)) : ?>
                         <div class="service-detail-hero__image">
-                            <?php the_post_thumbnail('full', ['loading' => 'eager', 'alt' => '']); ?>
+                            <?php the_post_thumbnail('full', ['loading' => 'eager', 'fetchpriority' => 'high', 'alt' => esc_attr(get_the_title())]); ?>
                         </div>
                     <?php else : ?>
                         <div class="service-detail-hero__art">

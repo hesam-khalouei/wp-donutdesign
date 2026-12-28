@@ -581,9 +581,11 @@ export function initHomeParticleEngine(root, getIsDark) {
                HERO PHASES
             ================================================= */
 
-            // Keep the signature donut visible immediately on first load.
-            // Previously the recognizable brand artwork appeared only after scrolling.
-            const heroMorph = 1;
+            // Begin with the galaxy spiral, then morph into the signature donut
+            // as the visitor scrolls through the hero section.
+            const heroMorph = smooth(
+                clamp(heroProgress / 0.38, 0, 1)
+            );
 
             /*
              * Hero particles stay visible until the next section

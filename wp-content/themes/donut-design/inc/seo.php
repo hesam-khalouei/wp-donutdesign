@@ -327,6 +327,63 @@ function donut_design_seo_meta_output() {
 }
 add_action('wp_head','donut_design_seo_meta_output',3);
 
+/**
+ * Guarantee non-empty description tags when an SEO plugin leaves translated
+ * metadata blank. Existing non-empty plugin values are preserved.
+ */
+function donut_design_seo_ensure_head_description($html, $attribute, $key, $description) {
+    if ($description === '') return $html;
+
+    $found = false;
+    $html = preg_replace_callback('/<meta\\b[^>]*>/i', function($match) use (&$found, $attribute, $key, $description) {
+        $tag = $match[0];
+        $selector = '/\\b' . preg_quote($attribute, '/') . '\\s*=\\s*(["\\\'])' . preg_quote($key, '/') . '\\1/i';
+        if (!preg_match($selector, $tag)) return $tag;
+
+        if (!$found) {
+            $found = true;
+            if (preg_match('/\\bcontent\\s*=\\s*(["\\\'])(.*?)\\1/is', $tag, $content)
+                && trim(html_entity_decode($content[2], ENT_QUOTES | ENT_HTML5, 'UTF-8')) !== '') {
+                return $tag;
+            }
+            return '<meta ' . $attribute . '="' . esc_attr($key) . '" content="' . esc_attr($description) . '">';
+        }
+
+        return $tag;
+    }, $html);
+
+    if (!$found) {
+        $tag = '<meta ' . $attribute . '="' . esc_attr($key) . '" content="' . esc_attr($description) . '">' . "\\n";
+        if (stripos($html, '</head>') !== false) {
+            $html = preg_replace('/<\\/head>/i', $tag . '</head>', $html, 1);
+        } else {
+            $html .= $tag;
+        }
+    }
+
+    return $html;
+}
+
+function donut_design_seo_begin_head_capture() {
+    if (is_admin() || is_feed()) return;
+    ob_start();
+}
+add_action('wp_head', 'donut_design_seo_begin_head_capture', -9999);
+
+function donut_design_seo_finish_head_capture() {
+    if (is_admin() || is_feed() || ob_get_level() < 1) return;
+
+    $html = ob_get_clean();
+    $description = donut_design_seo_normalize_description(donut_design_seo_description());
+    if ($description !== '') {
+        $html = donut_design_seo_ensure_head_description($html, 'name', 'description', $description);
+        $html = donut_design_seo_ensure_head_description($html, 'property', 'og:description', $description);
+        $html = donut_design_seo_ensure_head_description($html, 'name', 'twitter:description', $description);
+    }
+    echo $html;
+}
+add_action('wp_head', 'donut_design_seo_finish_head_capture', PHP_INT_MAX);
+
 /** Supply missing descriptions to common SEO plugins without duplicating their tags. */
 function donut_design_seo_plugin_description_fallback($description) {
     $description = is_string($description) ? trim(wp_strip_all_tags($description)) : '';
@@ -404,10 +461,14 @@ add_filter('rank_math/frontend/robots', 'donut_design_seo_plugin_robots', 20);
 /** Remove the stock Hello World post from the core post sitemap without deleting it. */
 function donut_design_seo_sitemap_post_args($args, $post_type) {
     if ($post_type !== 'post') return $args;
-    $args['post_name__not_in'] = array_values(array_unique(array_merge(
-        isset($args['post_name__not_in']) ? (array) $args['post_name__not_in'] : [],
-        ['hello-world']
-    )));
+
+    // WP_Query supports post__not_in by numeric post ID; post_name__not_in is not a valid query var.
+    $hello_world = get_page_by_path('hello-world', OBJECT, 'post');
+    if ($hello_world instanceof WP_Post) {
+        $excluded = isset($args['post__not_in']) ? (array) $args['post__not_in'] : [];
+        $args['post__not_in'] = array_values(array_unique(array_merge($excluded, [(int) $hello_world->ID])));
+    }
+
     return $args;
 }
 add_filter('wp_sitemaps_posts_query_args', 'donut_design_seo_sitemap_post_args', 10, 2);

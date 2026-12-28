@@ -470,6 +470,7 @@ $services = new WP_Query(array_merge([
                                 if (has_post_thumbnail()) {
                                     the_post_thumbnail('large', [
                                         'loading' => 'lazy',
+                                        'alt' => esc_attr(get_the_title()),
                                     ]);
                                 }
                                 ?>

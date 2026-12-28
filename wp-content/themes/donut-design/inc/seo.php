@@ -10,6 +10,14 @@ function donut_design_has_seo_plugin() {
     return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION')
         || defined('AIOSEO_VERSION') || function_exists('aioseo') || function_exists('wpseo_init') || function_exists('rank_math');
 }
+
+/** Keep the theme's document title brand consistent with its public identity. */
+function donut_design_seo_document_title_parts($parts) {
+    if (donut_design_has_seo_plugin()) return $parts;
+    $parts['site'] = 'Donut Design';
+    return $parts;
+}
+add_filter('document_title_parts', 'donut_design_seo_document_title_parts', 20);
 remove_action('wp_head', 'donut_design_document_description', 2);
 
 function donut_design_seo_description() {

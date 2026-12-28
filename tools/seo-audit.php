@@ -45,6 +45,7 @@ function audit_length($value) {
     if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');
     return preg_match_all('/./us', $value, $matches);
 }
+function audit_issue(&$issues, $level, $code, $message, $url = '') {
     $issues[] = ['level'=>$level, 'code'=>$code, 'message'=>$message, 'url'=>$url];
 }
 function audit_xml_urls($xml) {

@@ -197,9 +197,23 @@ function donut_design_seo_schema_output() {
             $type = get_post_type($post);
             if (in_array($type, ['post','project','service'], true)) {
             $schema_type = $type === 'project' ? 'CreativeWork' : ($type === 'service' ? 'Service' : 'Article');
-            $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'headline'=>get_the_title($post),'url'=>$url,
-                'description'=>donut_design_seo_description(),'image'=>donut_design_seo_image(),
-                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization']];
+            $item = [
+                '@type' => $schema_type,
+                '@id' => $url . '#content',
+                'name' => get_the_title($post),
+                'url' => $url,
+                'description' => donut_design_seo_description(),
+                'image' => donut_design_seo_image(),
+            ];
+
+            // Only add CreativeWork/Article properties to types that support them.
+            if ($type !== 'service') {
+                $item['headline'] = get_the_title($post);
+                $item['mainEntityOfPage'] = ['@id' => $url . '#webpage'];
+                $item['inLanguage'] = $lang;
+                $item['publisher'] = ['@id' => $site . '#organization'];
+            }
+
             if ($type === 'post') {
                 $item['datePublished'] = get_the_date(DATE_W3C,$post);
                 $item['dateModified'] = get_the_modified_date(DATE_W3C,$post);

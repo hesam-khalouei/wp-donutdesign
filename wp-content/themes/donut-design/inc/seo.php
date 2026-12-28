@@ -160,7 +160,7 @@ function donut_design_seo_schema_output() {
             $schema_type = $type === 'project' ? 'CreativeWork' : ($type === 'service' ? 'Service' : 'Article');
             $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'headline'=>get_the_title($post),'url'=>$url,
                 'description'=>donut_design_seo_description(),'image'=>donut_design_seo_image(),
-                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization'],\n                'datePublished'=>get_the_date(DATE_W3C,$post),'dateModified'=>get_the_modified_date(DATE_W3C,$post)];
+                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization']];
             if ($type === 'post') {
                 $item['datePublished'] = get_the_date(DATE_W3C,$post);
                 $item['dateModified'] = get_the_modified_date(DATE_W3C,$post);

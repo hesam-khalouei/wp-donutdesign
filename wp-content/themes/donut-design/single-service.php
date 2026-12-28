@@ -49,22 +49,6 @@ while (have_posts()) :
         }
     }
 
-    $service_schema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Service',
-        '@id' => get_permalink($service_id) . '#service',
-        'name' => get_the_title(),
-        'url' => get_permalink($service_id),
-        'description' => wp_strip_all_tags($hero_intro ?: get_the_title()),
-        'provider' => [
-            '@type' => 'Organization',
-            'name' => 'Donut Design',
-            'url' => donut_design_home_url(),
-        ],
-    ];
-    if (has_post_thumbnail($service_id)) {
-        $service_schema['image'] = get_the_post_thumbnail_url($service_id, 'full');
-    }
 ?>
 <main id="main-content" class="inner-page single-service-page">
 
@@ -336,7 +320,7 @@ while (have_posts()) :
     <?php wp_reset_postdata(); endif; ?>
 
 </main>
-<script type="application/ld+json"><?php echo wp_json_encode($service_schema, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+
 <?php
 endwhile;
 get_footer();

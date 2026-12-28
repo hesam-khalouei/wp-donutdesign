@@ -112,12 +112,41 @@ function donut_design_home_url() {
 }
 
 function donut_design_page_url($slug) {
-    $page = get_page_by_path($slug, OBJECT, 'page');
-    if ($page && function_exists('pll_get_post')) {
-        $translated_id = pll_get_post($page->ID);
-        if ($translated_id) { return get_permalink($translated_id); }
+    $slug = sanitize_key($slug);
+    $language = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
+    $page = null;
+
+    // Prefer the theme's stable page key so translated pages do not depend on
+    // their visible title or on a language-specific URL slug.
+    $matches = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => 1,
+        'lang' => $language,
+        'meta_query' => [
+            ['key' => '_donut_seed_page_key', 'value' => $slug],
+            ['key' => '_donut_seed_language', 'value' => $language],
+        ],
+    ]);
+
+    if (!empty($matches)) {
+        $page = $matches[0];
+    } else {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if ($page && function_exists('pll_get_post')) {
+            $translated_id = pll_get_post($page->ID, $language);
+            if ($translated_id) {
+                $page = get_post($translated_id);
+            }
+        }
     }
-    return $page ? get_permalink($page->ID) : home_url('/' . trim($slug, '/') . '/');
+
+    if ($page instanceof WP_Post) {
+        $url = get_permalink($page);
+        if ($url) return $url;
+    }
+
+    return home_url('/' . trim($slug, '/') . '/');
 }
 
 function donut_design_document_description() {
@@ -238,6 +267,63 @@ function donut_design_create_starter_pages() {
     }
 }
 add_action('admin_init', 'donut_design_create_starter_pages');
+ 
+/**
+ * Repair only empty slugs on pages created/managed by the theme.
+ * Existing editorial slugs are intentionally left untouched.
+ */
+function donut_design_repair_seed_page_slugs() {
+    if (!current_user_can('manage_options') || get_option('donut_design_seed_page_slug_migration') === '1.0.0') {
+        return;
+    }
+
+    $localized_slugs = [
+        'en' => [
+            'home' => 'home',
+            'about' => 'about',
+            'contact' => 'contact',
+            'start-a-project' => 'start-a-project',
+            'insights' => 'insights',
+        ],
+        'fa' => [
+            'home' => 'خانه',
+            'about' => 'درباره-ما',
+            'contact' => 'تماس-با-ما',
+            'start-a-project' => 'شروع-پروژه',
+            'insights' => 'مجله',
+        ],
+    ];
+
+    $pages = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => -1,
+        'meta_key' => '_donut_seed_page_key',
+        'orderby' => 'ID',
+        'order' => 'ASC',
+    ]);
+
+    foreach ($pages as $page) {
+        if (!($page instanceof WP_Post) || trim((string) $page->post_name) !== '') {
+            continue;
+        }
+
+        $page_key = get_post_meta($page->ID, '_donut_seed_page_key', true);
+        $language = get_post_meta($page->ID, '_donut_seed_language', true);
+        $slug = $localized_slugs[$language][$page_key] ?? $page_key;
+
+        if ($slug !== '') {
+            wp_update_post([
+                'ID' => $page->ID,
+                'post_name' => sanitize_title($slug),
+            ]);
+        }
+    }
+
+    update_option('donut_design_seed_page_slug_migration', '1.0.0');
+}
+add_action('admin_init', 'donut_design_repair_seed_page_slugs', 20);
+
 
 
 require_once get_template_directory() . '/inc/seo.php';

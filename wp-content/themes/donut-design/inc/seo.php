@@ -130,8 +130,17 @@ function donut_design_seo_url() {
         $project_page = isset($_GET['project_page']) ? max(1, absint($_GET['project_page'])) : 1;
         return $project_page > 1 ? add_query_arg('project_page', $project_page, $archive_url) : $archive_url;
     }
-    if (is_post_type_archive('service')) return get_post_type_archive_link('service');
-    if (is_tax()) { $term_url = get_term_link(get_queried_object()); return is_wp_error($term_url) ? home_url('/') : $term_url; }
+    if (is_post_type_archive('service')) {
+        $archive_url = get_post_type_archive_link('service');
+        $paged = max(1, (int) get_query_var('paged'));
+        return $paged > 1 ? get_pagenum_link($paged) : $archive_url;
+    }
+    if (is_tax()) {
+        $term_url = get_term_link(get_queried_object());
+        if (is_wp_error($term_url)) return home_url('/');
+        $paged = max(1, (int) get_query_var('paged'));
+        return $paged > 1 ? get_pagenum_link($paged) : $term_url;
+    }
     if (is_search()) return get_search_link(get_search_query());
     if (is_archive() || is_home()) return get_pagenum_link(max(1, (int) get_query_var('paged')));
     if (is_page() && (int) get_query_var('page') > 1) return get_pagenum_link((int) get_query_var('page'));

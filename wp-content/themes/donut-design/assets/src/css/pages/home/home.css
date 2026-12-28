@@ -698,3 +698,8 @@
 .v3-hero-actions {
   pointer-events: auto;
 }
+
+
+/* Home hero — remove the decorative background treatment. */
+.v3-hero{background:transparent!important}
+.v3-hero .v3-veil{display:none!important}

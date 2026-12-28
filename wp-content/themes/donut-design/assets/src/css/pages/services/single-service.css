@@ -482,3 +482,140 @@ html[dir=rtl] .single-service-page .service-next-card .project-next-card__title{
   .single-service-page .service-process-number{font-size:1.2rem}
   .single-service-page .service-next-card{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Shared Single Page foundation — mirror the project page's exact layout/type rules. */
+.single-service-page .dd-container,
+.single-service-page .service-detail-hero__inner{
+  width:min(var(--container-wide),calc(100% - 2 * var(--spacing-page-x)));
+  max-width:var(--container-wide);
+  margin-inline:auto;
+}
+.single-service-page .dd-section,
+.single-service-page .service-next-section{
+  padding-block:var(--spacing-section-y);
+}
+.single-service-page .service-detail-hero{
+  padding-block:var(--dd-page-top-space) var(--spacing-section-y-compact);
+}
+.single-service-page .service-back-link{
+  margin-block-end:clamp(2rem,4vw,3rem);
+  font-size:var(--text-small);
+  font-weight:500;
+}
+.single-service-page .service-detail-title{
+  width:100%;
+  max-width:none;
+  font-family:var(--font-display);
+  font-size:var(--text-heading-1);
+  font-weight:600;
+  letter-spacing:var(--tracking-tight);
+  line-height:var(--text-heading-1--line-height);
+  text-wrap:balance;
+  overflow-wrap:normal;
+}
+html[dir=rtl] .single-service-page .service-detail-title{
+  font-family:var(--font-fa);
+  font-size:var(--text-heading-1);
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.4;
+}
+.single-service-page .service-detail-intro{
+  width:100%;
+  max-width:none;
+  margin-block-start:1.25rem;
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+.single-service-page .service-detail-categories{margin-block-start:1rem}
+.single-service-page .service-detail-categories span{
+  font-size:var(--text-caption);
+  font-weight:500;
+}
+.single-service-page .service-detail-hero__actions{
+  gap:1rem 1.5rem;
+  margin-block-start:2rem;
+}
+.single-service-page .service-detail-hero__visual{
+  margin-block-start:clamp(2.5rem,5vw,4rem);
+}
+.single-service-page .service-section-heading{
+  margin-block-end:clamp(2rem,4vw,3rem);
+}
+.single-service-page .service-section-heading h2,
+.single-service-page .service-overview__heading h2,
+.single-service-page .service-deliverables-layout h2,
+.single-service-page .service-audience-panel h2,
+.single-service-page .service-faq-heading h2,
+.single-service-page .service-next-section h2{
+  max-width:26ch;
+  font-size:var(--text-heading-2);
+  font-weight:600;
+  line-height:var(--text-heading-2--line-height);
+}
+html[dir=rtl] .single-service-page .service-section-heading h2,
+html[dir=rtl] .single-service-page .service-overview__heading h2,
+html[dir=rtl] .single-service-page .service-deliverables-layout h2,
+html[dir=rtl] .single-service-page .service-audience-panel h2,
+html[dir=rtl] .single-service-page .service-faq-heading h2,
+html[dir=rtl] .single-service-page .service-next-section h2{
+  font-family:var(--font-fa);
+  font-weight:800;
+  line-height:1.45;
+}
+.single-service-page .service-overview__layout,
+.single-service-page .service-deliverables-layout,
+.single-service-page .service-audience-panel,
+.single-service-page .service-faq-layout{
+  gap:clamp(2.5rem,6vw,5rem);
+}
+.single-service-page .service-info-panel h3,
+.single-service-page .service-process-list h3{
+  font-size:var(--text-heading-3);
+  font-weight:600;
+  line-height:var(--text-heading-3--line-height);
+}
+html[dir=rtl] .single-service-page .service-info-panel h3,
+html[dir=rtl] .single-service-page .service-process-list h3{
+  font-family:var(--font-fa);
+  font-weight:700;
+  line-height:1.5;
+}
+.single-service-page .service-check-list li,
+.single-service-page .service-audience-copy,
+.single-service-page .service-overview__body,
+.single-service-page .service-deliverables-note,
+.single-service-page .service-faq-list .dd-copy{
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+.single-service-page .service-detail-hero__visual-caption,
+.single-service-page .service-detail-categories span{
+  font-size:var(--text-caption);
+}
+.single-service-page .service-next-card .project-next-card__title{
+  font-size:var(--text-heading-2);
+  font-weight:600;
+  line-height:var(--text-heading-2--line-height);
+  letter-spacing:var(--tracking-tight);
+}
+html[dir=rtl] .single-service-page .service-next-card .project-next-card__title{
+  font-family:var(--font-fa);
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.45;
+}
+.single-service-page .service-next-card .project-next-card__excerpt{
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+@media(max-width:760px){
+  .single-service-page .service-detail-title,
+  html[dir=rtl] .single-service-page .service-detail-title{
+    font-size:clamp(2.35rem,8vw,3.8rem);
+    text-wrap:balance;
+  }
+  .single-service-page .service-detail-hero__visual{margin-block-start:2.5rem}
+  .single-service-page .service-next-card{grid-template-columns:minmax(0,1fr)}
+}

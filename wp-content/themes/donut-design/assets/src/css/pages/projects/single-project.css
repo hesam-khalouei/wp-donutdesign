@@ -428,3 +428,23 @@ html[dir=rtl] .project-fact strong{font-family:var(--font-fa);font-size:clamp(.9
     height:1px;
   }
 }
+
+
+/* Restore the original framed project facts panel and fact borders. */
+.project-cover-section>.project-facts{
+  border:1px solid color-mix(in srgb,var(--dd-accent) 16%,var(--dd-border))!important;
+  border-radius:clamp(1.35rem,2.4vw,2rem)!important;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--dd-accent) 7%,transparent),transparent 65%),color-mix(in srgb,var(--dd-surface) 94%,var(--dd-canvas))!important;
+  box-shadow:0 14px 40px color-mix(in srgb,var(--dd-text) 5%,transparent),inset 0 1px 0 color-mix(in srgb,white 38%,transparent)!important;
+  padding:clamp(1.35rem,2.4vw,1.9rem) clamp(1.25rem,3vw,2.5rem)!important;
+}
+.project-cover-section>.project-facts:before{display:block!important}
+.project-cover-section>.project-facts .project-fact{
+  border-inline-end:1px solid color-mix(in srgb,var(--dd-border) 82%,transparent)!important;
+}
+.project-cover-section>.project-facts .project-fact:last-of-type{border-inline-end:0!important}
+@media(max-width:480px){
+  .project-cover-section>.project-facts{padding:.65rem 1.1rem!important}
+  .project-cover-section>.project-facts .project-fact{border-inline-end:0!important;border-block-end:1px solid color-mix(in srgb,var(--dd-border) 82%,transparent)!important}
+  .project-cover-section>.project-facts .project-fact:last-of-type{border-block-end:0!important}
+}

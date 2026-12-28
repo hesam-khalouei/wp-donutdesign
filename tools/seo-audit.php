@@ -50,6 +50,9 @@ function audit_issue(&$issues, $level, $code, $message, $url = '') {
 }
 function audit_xml_urls($xml) {
     $urls = [];
+    // WordPress/LocalWP or output buffering may prepend whitespace or a UTF-8 BOM before the XML declaration.
+    $xml = preg_replace('/^\xEF\xBB\xBF/', '', (string) $xml);
+    $xml = ltrim($xml);
     $sx = @simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
     if (!$sx) return $urls;
     foreach ($sx->xpath('//*[local-name()="url" or local-name()="sitemap"]') as $node) {

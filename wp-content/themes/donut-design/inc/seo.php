@@ -100,6 +100,15 @@ function donut_design_seo_meta_output() {
     if ($description !== '') echo '<meta property="og:description" content="'.esc_attr($description).'">'."\n";
     echo '<meta property="og:url" content="'.esc_url($url).'">'."\n";
     echo '<meta property="og:image" content="'.esc_url($image).'">'."\n";
+    echo '<meta property="og:image:alt" content="'.esc_attr(is_singular() ? get_the_title(get_queried_object_id()) : 'Donut Design').'">'."\n";
+    if (function_exists('pll_languages_list')) {
+        $alternate_locales = pll_languages_list(['fields' => 'locale']);
+        if (is_array($alternate_locales)) {
+            foreach ($alternate_locales as $alternate_locale) {
+                if ($alternate_locale && $alternate_locale !== $locale) echo '<meta property="og:locale:alternate" content="'.esc_attr($alternate_locale).'">'."\n";
+            }
+        }
+    }
     echo '<meta name="twitter:card" content="summary_large_image">'."\n";
     echo '<meta name="twitter:title" content="'.esc_attr($title).'">'."\n";
     if ($description !== '') echo '<meta name="twitter:description" content="'.esc_attr($description).'">'."\n";

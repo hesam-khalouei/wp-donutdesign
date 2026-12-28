@@ -63,6 +63,14 @@ function donut_design_seo_url() {
     return home_url('/');
 }
 
+function donut_design_seo_canonical_output() {
+    if (donut_design_has_seo_plugin() || is_admin() || is_feed() || is_singular() || is_search() || is_404()) return;
+    $url = donut_design_seo_url();
+    if (is_wp_error($url) || !$url) return;
+    echo '<link rel="canonical" href="'.esc_url($url).'">'."\\n";
+}
+add_action('wp_head','donut_design_seo_canonical_output',2);
+
 function donut_design_seo_meta_output() {
     if (donut_design_has_seo_plugin() || is_admin() || is_feed()) return;
     $description = donut_design_seo_description();
@@ -104,6 +112,7 @@ function donut_design_seo_schema_output() {
         $post = get_queried_object();
         if ($post instanceof WP_Post) {
             $type = get_post_type($post);
+            if (in_array($type, ['post','project','service'], true)) {
             $schema_type = $type === 'project' ? 'CreativeWork' : ($type === 'service' ? 'Service' : 'Article');
             $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'url'=>$url,
                 'description'=>donut_design_seo_description(),'image'=>donut_design_seo_image(),
@@ -113,13 +122,16 @@ function donut_design_seo_schema_output() {
                 $item['dateModified'] = get_the_modified_date(DATE_W3C,$post);
                 $item['author'] = ['@type'=>'Person','name'=>get_the_author_meta('display_name',$post->post_author)];
             }
+            if ($type === 'service') {
+                $item['serviceType'] = get_the_title($post);
+                $item['provider'] = ['@id'=>$site.'#organization'];
+            }
             if ($type === 'project') {
-                $client = get_post_meta($post->ID,'_project_client',true);
                 $year = get_post_meta($post->ID,'_project_year',true);
-                if ($client !== '') $item['creator'] = ['@type'=>'Organization','name'=>$client];
                 if ($year !== '') $item['dateCreated'] = sanitize_text_field($year);
             }
             $graph[] = $item;
+            }
         }
     }
     echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>$graph],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>'."\n";

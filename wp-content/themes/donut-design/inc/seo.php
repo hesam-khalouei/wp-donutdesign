@@ -60,6 +60,20 @@ function donut_design_seo_description() {
     return '';
 }
 
+/**
+ * Keep metadata descriptions concise. Search engines may rewrite snippets from page content.
+ */
+function donut_design_seo_normalize_description($description) {
+    $description = trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags((string) $description)));
+    if (function_exists('mb_strlen') && mb_strlen($description, 'UTF-8') > 160) {
+        $description = mb_substr($description, 0, 157, 'UTF-8');
+        $last_space = mb_strrpos($description, ' ', 0, 'UTF-8');
+        if ($last_space !== false && $last_space > 110) $description = mb_substr($description, 0, $last_space, 'UTF-8');
+        return $description . '…';
+    }
+    return strlen($description) > 160 ? substr($description, 0, 157) . '…' : $description;
+}
+
 function donut_design_seo_image() {
     if (is_singular() && has_post_thumbnail()) {
         $url = get_the_post_thumbnail_url(get_queried_object_id(),'full');
@@ -95,7 +109,7 @@ add_action('wp_head','donut_design_seo_canonical_output',2);
 
 function donut_design_seo_meta_output() {
     if (donut_design_has_seo_plugin() || is_admin() || is_feed()) return;
-    $description = donut_design_seo_description();
+    $description = donut_design_seo_normalize_description(donut_design_seo_description());
     $url = donut_design_seo_url();
     $title = wp_get_document_title();
     $image = donut_design_seo_image();
@@ -144,9 +158,9 @@ function donut_design_seo_schema_output() {
             $type = get_post_type($post);
             if (in_array($type, ['post','project','service'], true)) {
             $schema_type = $type === 'project' ? 'CreativeWork' : ($type === 'service' ? 'Service' : 'Article');
-            $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'url'=>$url,
+            $item = ['@type'=>$schema_type,'@id'=>$url.'#content','name'=>get_the_title($post),'headline'=>get_the_title($post),'url'=>$url,
                 'description'=>donut_design_seo_description(),'image'=>donut_design_seo_image(),
-                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization']];
+                'mainEntityOfPage'=>['@id'=>$url.'#webpage'],'inLanguage'=>$lang,'publisher'=>['@id'=>$site.'#organization'],\n                'datePublished'=>get_the_date(DATE_W3C,$post),'dateModified'=>get_the_modified_date(DATE_W3C,$post)];
             if ($type === 'post') {
                 $item['datePublished'] = get_the_date(DATE_W3C,$post);
                 $item['dateModified'] = get_the_modified_date(DATE_W3C,$post);

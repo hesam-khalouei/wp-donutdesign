@@ -41,15 +41,20 @@ function audit_abs_url($base, $path) {
     $dir = isset($p['path']) ? preg_replace('~/[^/]*$~', '/', $p['path']) : '/';
     return $origin.$dir.$path;
 }
-function audit_length($value) {\n    if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');\n    return preg_match_all('/./us', $value, $matches);\n}\nfunction audit_issue(&$issues, $level, $code, $message, $url = '') {
+function audit_length($value) {
+    if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');
+    return preg_match_all('/./us', $value, $matches);
+}
     $issues[] = ['level'=>$level, 'code'=>$code, 'message'=>$message, 'url'=>$url];
 }
 function audit_xml_urls($xml) {
     $urls = [];
     $sx = @simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
     if (!$sx) return $urls;
-    foreach ($sx->url as $node) if (isset($node->loc)) $urls[] = trim((string)$node->loc);
-    foreach ($sx->sitemap as $node) if (isset($node->loc)) $urls[] = trim((string)$node->loc);
+    foreach ($sx->xpath('//*[local-name()="url" or local-name()="sitemap"]') as $node) {
+        $loc = $node->xpath('./*[local-name()="loc"]');
+        if ($loc) $urls[] = trim((string)$loc[0]);
+    }
     return $urls;
 }
 

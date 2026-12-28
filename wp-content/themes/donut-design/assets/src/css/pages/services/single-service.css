@@ -65,3 +65,66 @@ html[dir=rtl] .service-deliverables-list li:hover .service-deliverable-arrow{tra
 @media(max-width:760px){.service-detail-hero__content,.service-overview__layout,.service-deliverables-layout,.service-audience-panel,.service-faq-layout{grid-template-columns:1fr}.service-detail-hero__visual{max-width:560px;width:100%;margin-inline:auto}.service-detail-title{font-size:clamp(3rem,12vw,5rem)}html[dir=rtl] .service-detail-title{font-size:clamp(2.6rem,10vw,4.5rem)}.service-overview__heading h2,.service-deliverables-layout h2,.service-audience-panel h2{max-width:24ch}.service-final-cta__panel{grid-template-columns:1fr;align-items:start}.service-final-cta__panel .dd-button{justify-self:start}}
 @media(max-width:560px){.service-detail-hero{padding-block-end:3.5rem}.service-detail-hero__actions{align-items:flex-start;flex-direction:column}.service-value-grid{grid-template-columns:1fr}.service-process-list{grid-template-columns:1fr}.service-process-list li{min-height:auto;flex-direction:row;align-items:center}.service-process-list li::after{display:none!important}.service-related-section .dd-section-heading{align-items:flex-start;flex-direction:column}.service-final-cta__panel{padding:1.5rem;border-radius:var(--radius-card)}}
 @media(prefers-reduced-motion:reduce){.service-detail-hero__actions a,.service-deliverable-arrow{transition:none!important}}
+
+
+/* Service hero — editorial intro first, then a wide full-bleed-in-container visual. */
+.service-detail-hero__content{grid-template-columns:minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem)}
+.service-detail-hero__copy{max-width:900px}
+.service-detail-hero__visual{width:100%;min-width:0}
+.service-detail-hero__image,.service-detail-hero__art{width:100%;aspect-ratio:2.15;border-radius:var(--radius-panel)}
+.service-detail-hero__image img{display:block;width:100%;height:100%;object-fit:cover}
+.service-detail-hero__art{min-height:280px}
+.service-detail-hero__visual-caption{margin-block-start:.8rem}
+
+/* Value / scope adapts to the data: two columns only when both panels exist. */
+.service-value-grid--split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-value-grid--single{grid-template-columns:minmax(0,1fr)}
+.service-value-grid--single .service-info-panel{max-width:900px;width:100%;margin-inline:auto}
+.service-info-panel{height:100%}
+
+/* Process — a clear, connected journey with strong visual rhythm and highlighted stages. */
+.service-process-section{position:relative;overflow:hidden}
+.service-process-section .dd-container{position:relative}
+.service-process-list{position:relative;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.8vw,1.5rem);counter-reset:service-step}
+.service-process-list:before{position:absolute;inset-inline:8%;inset-block-start:2.35rem;height:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--dd-accent) 48%,var(--dd-border)),transparent);content:"";pointer-events:none}
+.service-process-list li{position:relative;isolation:isolate;min-height:15rem;gap:1.6rem;padding:1.5rem 1.35rem 1.75rem;border:1px solid color-mix(in srgb,var(--dd-accent) 18%,var(--dd-border));border-radius:var(--radius-panel);background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--dd-accent) 8%,transparent),transparent 58%),var(--dd-surface);box-shadow:var(--shadow-card);transition:transform .28s var(--ease-standard),border-color .28s,box-shadow .28s}
+.service-process-list li:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--dd-accent) 55%,var(--dd-border));box-shadow:0 18px 44px color-mix(in srgb,var(--dd-text) 9%,transparent)}
+.service-process-number{position:relative;z-index:1;width:3.1rem;height:3.1rem;border:5px solid var(--dd-surface);background:var(--dd-accent);color:#fff;font-size:.8rem;box-shadow:0 0 0 1px color-mix(in srgb,var(--dd-accent) 40%,var(--dd-border)),0 8px 22px color-mix(in srgb,var(--dd-accent) 20%,transparent)}
+.service-process-list h3{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.65}
+.service-process-list li:after{inset-block-start:2.35rem;inset-inline-end:calc(clamp(.75rem,1.8vw,1.5rem) * -1);width:clamp(.75rem,1.8vw,1.5rem);height:2px;background:color-mix(in srgb,var(--dd-accent) 42%,var(--dd-border))}
+.service-process-list li:last-child:after{display:none}
+.service-process-list li:nth-child(even){transform:translateY(1.2rem)}
+.service-process-list li:nth-child(even):hover{transform:translateY(.85rem)}
+.service-process-list li:nth-child(odd){background:radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--dd-accent) 8%,transparent),transparent 62%),var(--dd-surface)}
+.service-process-list li:nth-child(1) .service-process-number{background:var(--dd-text);color:var(--dd-canvas)}
+.service-process-list li:nth-child(4) .service-process-number{background:color-mix(in srgb,var(--dd-accent) 76%,#8d3518)}
+html[dir=rtl] .service-process-list:before{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--dd-accent) 48%,var(--dd-border)),transparent)}
+
+/* Related case studies use the same compact, rounded cards as the service/project cross-links on Single Project. */
+.service-related-project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.service-related-project-grid .project-related-card{padding:.75rem;border:1px solid var(--dd-border);border-radius:var(--radius-card);background:var(--dd-surface)}
+.service-related-project-grid .project-related-card__media{aspect-ratio:1.8;border-radius:calc(var(--radius-card) - .45rem)}
+.service-related-project-grid .project-related-card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.service-related-project-grid .project-related-card__title{padding:1rem .5rem .65rem;font-size:.98rem}
+.service-related-project-grid .project-related-card__arrow{inset-block-end:1.1rem;inset-inline-end:1.1rem}
+.service-related-project-grid .project-related-card:hover{transform:translateY(-4px);border-color:var(--dd-accent);box-shadow:var(--shadow-card)}
+@media(max-width:900px){
+ .service-process-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+ .service-process-list:before{display:none}
+ .service-process-list li:nth-child(even){transform:none}
+ .service-process-list li:nth-child(even):hover{transform:translateY(-6px)}
+ .service-process-list li:after{display:none}
+ .service-related-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .service-detail-hero__image,.service-detail-hero__art{aspect-ratio:1.35;border-radius:1.25rem}
+ .service-process-list{grid-template-columns:minmax(0,1fr)}
+ .service-process-list li{min-height:0;flex-direction:row;align-items:center;gap:1.2rem;padding:1.25rem}
+ .service-process-list h3{font-size:1rem}
+ .service-related-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+ .service-related-project-grid .project-related-card{padding:.55rem}
+ .service-related-project-grid .project-related-card__media{aspect-ratio:1.4}
+ .service-related-project-grid .project-related-card__title{padding:.75rem .35rem .65rem;font-size:.86rem}
+ .service-related-project-grid .project-related-card__arrow{inset-inline-end:.8rem;inset-block-end:.85rem}
+}
+@media(prefers-reduced-motion:reduce){.service-process-list li,.service-related-project-grid .project-related-card{transition:none!important}}

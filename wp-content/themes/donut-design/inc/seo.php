@@ -57,7 +57,7 @@ function donut_design_seo_url() {
     if (is_front_page()) return donut_design_home_url();
     if (is_post_type_archive('project')) return get_post_type_archive_link('project');
     if (is_post_type_archive('service')) return get_post_type_archive_link('service');
-    if (is_tax()) return get_term_link(get_queried_object());
+    if (is_tax()) { $term_url = get_term_link(get_queried_object()); return is_wp_error($term_url) ? home_url('/') : $term_url; }
     if (is_search()) return get_search_link(get_search_query());
     if (is_archive() || is_home()) return get_pagenum_link(max(1,(int)get_query_var('paged')));
     return home_url('/');
@@ -67,7 +67,7 @@ function donut_design_seo_canonical_output() {
     if (donut_design_has_seo_plugin() || is_admin() || is_feed() || is_singular() || is_search() || is_404()) return;
     $url = donut_design_seo_url();
     if (is_wp_error($url) || !$url) return;
-    echo '<link rel="canonical" href="'.esc_url($url).'">'."\\n";
+    echo '<link rel="canonical" href="'.esc_url($url).'">'."\n";
 }
 add_action('wp_head','donut_design_seo_canonical_output',2);
 

@@ -322,3 +322,163 @@ html[dir=rtl] .single-service-page .service-process-list:before{
   .single-service-page .service-process-list li:nth-child(even){grid-template-columns:2.4rem minmax(0,1fr)}
   .single-service-page .service-process-number{width:2.4rem;height:2.4rem}
 }
+
+
+/* Final consistency pass: shared 1280px page container and global type scale. */
+.single-service-page .dd-container{
+  width:min(80rem,calc(100% - 2 * var(--spacing-page-x)));
+  max-width:80rem;
+  margin-inline:auto;
+}
+.single-service-page .service-detail-title{
+  font-family:var(--font-display);
+  font-size:var(--text-heading-1);
+  font-weight:600;
+  letter-spacing:var(--tracking-tight);
+  line-height:var(--leading-heading);
+  text-wrap:nowrap;
+}
+html[dir=rtl] .single-service-page .service-detail-title{
+  font-family:var(--font-fa);
+  font-size:var(--text-heading-1);
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.4;
+}
+.single-service-page .service-detail-intro{
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+.single-service-page .service-info-panel h3,
+.single-service-page .service-process-list h3{
+  font-size:var(--text-heading-3);
+  font-weight:600;
+  line-height:var(--text-heading-3--line-height);
+}
+html[dir=rtl] .single-service-page .service-info-panel h3,
+html[dir=rtl] .single-service-page .service-process-list h3{
+  font-family:var(--font-fa);
+  font-weight:700;
+}
+.single-service-page .service-check-list li,
+.single-service-page .service-audience-copy,
+.single-service-page .service-overview__body,
+.single-service-page .service-deliverables-note,
+.single-service-page .service-faq-list .dd-copy{
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+.single-service-page .service-section-heading h2,
+.single-service-page .service-overview__heading h2,
+.single-service-page .service-deliverables-layout h2,
+.single-service-page .service-audience-panel h2,
+.single-service-page .service-faq-heading h2,
+.single-service-page .service-next-section h2{
+  font-size:var(--text-heading-2);
+  font-weight:600;
+  line-height:var(--text-heading-2--line-height);
+}
+html[dir=rtl] .single-service-page .service-section-heading h2,
+html[dir=rtl] .single-service-page .service-overview__heading h2,
+html[dir=rtl] .single-service-page .service-deliverables-layout h2,
+html[dir=rtl] .single-service-page .service-audience-panel h2,
+html[dir=rtl] .single-service-page .service-faq-heading h2,
+html[dir=rtl] .single-service-page .service-next-section h2{
+  font-family:var(--font-fa);
+  font-weight:800;
+  line-height:1.45;
+}
+.single-service-page .service-process-section .dd-section-heading{margin-block-end:clamp(2rem,4vw,3rem)}
+
+/* Collaboration process — quiet editorial rows, no cards, stagger or timeline. */
+.single-service-page .service-process-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border-block-start:1px solid var(--dd-border);
+}
+.single-service-page .service-process-list:before{display:none!important}
+.single-service-page .service-process-list li,
+.single-service-page .service-process-list li:nth-child(even){
+  display:grid;
+  grid-template-columns:clamp(3.25rem,6vw,5rem) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(1rem,3vw,2.5rem);
+  min-height:0;
+  padding:clamp(1.25rem,2.5vw,2rem) 0;
+  border:0;
+  border-block-end:1px solid var(--dd-border);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+}
+.single-service-page .service-process-list li:hover,
+.single-service-page .service-process-list li:nth-child(even):hover{transform:none;box-shadow:none}
+.single-service-page .service-process-number{
+  width:auto;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  color:var(--dd-accent)!important;
+  box-shadow:none;
+  font-size:clamp(1.25rem,2.2vw,1.8rem);
+  font-weight:600;
+  line-height:1;
+}
+.single-service-page .service-process-list h3{
+  width:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  font-size:var(--text-heading-3);
+  font-weight:600;
+  line-height:var(--text-heading-3--line-height);
+  text-align:start;
+}
+html[dir=rtl] .single-service-page .service-process-list h3{
+  font-family:var(--font-fa);
+  font-weight:700;
+}
+.single-service-page .service-process-list li:after,
+.single-service-page .service-process-list li:last-child:after{display:none!important}
+
+/* Next service intentionally reuses the Single Project next-item component. */
+.single-service-page .service-next-section{padding-block:var(--spacing-section-y)}
+.single-service-page .service-next-card .project-next-card__title{
+  font-size:var(--text-heading-2);
+  font-weight:600;
+  line-height:var(--text-heading-2--line-height);
+  letter-spacing:var(--tracking-tight);
+}
+html[dir=rtl] .single-service-page .service-next-card .project-next-card__title{
+  font-family:var(--font-fa);
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.45;
+}
+.single-service-page .service-next-card .project-next-card__excerpt{
+  font-size:var(--text-body);
+  line-height:var(--text-body--line-height);
+}
+@media(max-width:760px){
+  .single-service-page .service-detail-title,
+  html[dir=rtl] .single-service-page .service-detail-title{
+    text-wrap:balance;
+    font-size:clamp(2.5rem,8vw,3.8rem);
+  }
+  .single-service-page .service-process-list li,
+  .single-service-page .service-process-list li:nth-child(even){
+    grid-template-columns:2.75rem minmax(0,1fr);
+    gap:1rem;
+    padding-block:1.1rem;
+  }
+  .single-service-page .service-process-number{font-size:1.2rem}
+  .single-service-page .service-next-card{grid-template-columns:minmax(0,1fr)}
+}

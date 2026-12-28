@@ -703,3 +703,23 @@
 /* Home hero — remove the decorative background treatment. */
 .v3-hero{background:transparent!important}
 .v3-hero .v3-veil{display:none!important}
+
+
+/* Home hero — use the active global theme text colors after removing its backdrop. */
+html[data-theme="light"] .v3-hero,
+body[data-theme="light"] .v3-hero,
+.theme-light .v3-hero {
+  --dd-text: var(--theme-text, var(--color-text, #22221f));
+  --dd-text-muted: var(--theme-text-muted, var(--color-text-muted, #68665f));
+  --dd-text-subtle: var(--theme-text-subtle, var(--color-text-subtle, #89867f));
+  color: var(--dd-text);
+}
+html[data-theme="light"] .v3-hero-copy h1,
+html[data-theme="light"] .v3-hero-copy p,
+body[data-theme="light"] .v3-hero-copy h1,
+body[data-theme="light"] .v3-hero-copy p,
+.theme-light .v3-hero-copy h1,
+.theme-light .v3-hero-copy p {
+  color: var(--dd-text);
+  text-shadow: none;
+}

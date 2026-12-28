@@ -112,7 +112,11 @@ foreach ($sitemapUrls as $url) {
     $titleNodes = $xp->query('//title');
     $page['title'] = $titleNodes->length ? trim($titleNodes->item(0)->textContent) : '';
     $desc = $xp->query('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="description"]/@content');
-    $page['description'] = $desc->length ? trim($desc->item(0)->nodeValue) : '';
+    $page['description'] = '';
+    foreach ($desc as $descriptionNode) {
+        $candidate = trim($descriptionNode->nodeValue);
+        if ($candidate !== '') { $page['description'] = $candidate; break; }
+    }
     $canon = $xp->query('//link[contains(concat(" ", normalize-space(translate(@rel,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")), " "), " canonical ")]/@href');
     $page['canonical'] = $canon->length ? trim($canon->item(0)->nodeValue) : '';
     $robotsMeta = $xp->query('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="robots"]/@content');
@@ -120,7 +124,9 @@ foreach ($sitemapUrls as $url) {
     foreach ($xp->query('//h1') as $n) $page['h1'][] = trim(preg_replace('/\s+/u', ' ', $n->textContent));
     foreach ($xp->query('//link[@rel="alternate" and @hreflang]') as $n) $page['hreflang'][] = ['lang'=>$n->getAttribute('hreflang'), 'href'=>$n->getAttribute('href')];
     foreach ($xp->query('//meta[starts-with(translate(@property,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"og:") or starts-with(translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"twitter:")]') as $n) {
-        $key = $n->getAttribute('property') ?: $n->getAttribute('name'); $page['og'][$key] = $n->getAttribute('content');
+        $key = $n->getAttribute('property') ?: $n->getAttribute('name');
+        $content = trim($n->getAttribute('content'));
+        if ($content !== '' || !array_key_exists($key, $page['og'])) $page['og'][$key] = $content;
     }
     foreach ($xp->query('//script[@type="application/ld+json"]') as $n) {
         $data = json_decode(trim($n->textContent), true);

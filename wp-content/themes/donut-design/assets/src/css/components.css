@@ -239,6 +239,24 @@
   letter-spacing: -0.015em;
 }
 
+.dd-heading-4 {
+  @apply text-heading-4 font-display font-semibold tracking-tight;
+  color: var(--dd-text);
+  line-height: var(--text-heading-4--line-height, 1.35);
+}
+
+.dd-heading-5 {
+  @apply text-heading-5 font-display font-semibold tracking-tight;
+  color: var(--dd-text);
+  line-height: var(--text-heading-5--line-height, 1.4);
+}
+
+.dd-heading-6 {
+  @apply text-heading-6 font-display font-semibold tracking-tight;
+  color: var(--dd-text);
+  line-height: var(--text-heading-6--line-height, 1.45);
+}
+
 .dd-copy {
   @apply text-body leading-relaxed;
   color: var(--dd-text-muted);

@@ -26,6 +26,9 @@ function donut_design_seo_description() {
             'insights' => donut_design_text('یادداشت‌ها و دیدگاه‌های دونات درباره طراحی، هویت برند، محصول دیجیتال و فناوری.','Read Donut Design insights on design, brand identity, digital products and technology.')
         ];
         if (isset($map[$key])) return $map[$key];
+        $page = get_queried_object();
+        if ($page instanceof WP_Post && has_excerpt($page)) return get_the_excerpt($page);
+        return donut_design_text('دونات دیزاین؛ استودیوی طراحی و فناوری برای هویت برند، تجربه‌های دیجیتال و محصولات متمایز.','Donut Design is an independent design and technology studio for brand identity, digital experiences and products.');
     }
     if (is_post_type_archive('project')) return donut_design_text('نمونه‌کارهای دونات دیزاین در هویت برند، طراحی وب‌سایت، محصول دیجیتال و تجربه کاربری را ببینید.','Explore Donut Design case studies in brand identity, website design, digital products and user experience.');
     if (is_post_type_archive('service')) return donut_design_text('خدمات دونات دیزاین در استراتژی، هویت برند، طراحی محصول دیجیتال، وب‌سایت و توسعه را بررسی کنید.','Explore Donut Design services across strategy, brand identity, digital product design, websites and development.');
@@ -78,7 +81,6 @@ function donut_design_seo_meta_output() {
     $title = wp_get_document_title();
     $image = donut_design_seo_image();
     $locale = function_exists('pll_current_language') && pll_current_language('slug') === 'en' ? 'en_US' : 'fa_IR';
-    if (is_search() || is_404()) echo '<meta name="robots" content="noindex,follow">'."\n";
     if ($description !== '') echo '<meta name="description" content="'.esc_attr($description).'">'."\n";
     echo '<meta property="og:type" content="'.(is_singular('post')?'article':'website').'">'."\n";
     echo '<meta property="og:locale" content="'.esc_attr($locale).'">'."\n";

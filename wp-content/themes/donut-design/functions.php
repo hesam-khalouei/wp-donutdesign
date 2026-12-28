@@ -388,7 +388,9 @@ function donut_design_legacy_page_identity($page) {
 }
 
 function donut_design_repair_legacy_page_urls() {
-    if (!current_user_can('manage_options') || get_option('donut_design_legacy_page_url_migration') === '1.1.0') {
+    $migration_version = '1.2.0';
+
+    if (!current_user_can('manage_options') || get_option('donut_design_legacy_page_url_migration') === $migration_version) {
         return;
     }
 
@@ -413,7 +415,10 @@ function donut_design_repair_legacy_page_urls() {
         'numberposts' => -1,
         'orderby' => 'ID',
         'order' => 'ASC',
+        'suppress_filters' => false,
     ]);
+
+    $all_repaired = true;
 
     foreach ($pages as $page) {
         $identity = donut_design_legacy_page_identity($page);
@@ -423,26 +428,50 @@ function donut_design_repair_legacy_page_urls() {
 
         $key = $identity['key'];
         $language = $identity['language'];
-        $target_slug = sanitize_title($slugs[$language][$key]);
+        $target_slug = sanitize_title($slugs[$language][$key] ?? '');
+
+        if ($target_slug === '') {
+            $all_repaired = false;
+            continue;
+        }
 
         update_post_meta($page->ID, '_donut_seed_page_key', $key);
         update_post_meta($page->ID, '_donut_seed_language', $language);
 
-        if (function_exists('pll_get_post_language') && !pll_get_post_language($page->ID, 'slug') && function_exists('pll_set_post_language')) {
-            pll_set_post_language($page->ID, $language);
+        if (function_exists('pll_get_post_language') && function_exists('pll_set_post_language')) {
+            $current_language = pll_get_post_language($page->ID, 'slug');
+            if ($current_language !== $language) {
+                pll_set_post_language($page->ID, $language);
+            }
         }
 
-        if ($target_slug && $page->post_name !== $target_slug) {
-            $unique_slug = wp_unique_post_slug($target_slug, $page->ID, $page->post_status, 'page', 0);
-            wp_update_post([
+        // Do not mark the migration complete until WordPress has persisted
+        // a real page slug. The previous migration marked itself complete
+        // even when an update failed, preventing subsequent repair attempts.
+        if ($page->post_name !== $target_slug) {
+            $updated = wp_update_post([
                 'ID' => $page->ID,
-                'post_name' => $unique_slug,
-            ]);
+                'post_name' => $target_slug,
+            ], true);
+
+            if (is_wp_error($updated) || !$updated) {
+                $all_repaired = false;
+                continue;
+            }
+        }
+
+        clean_post_cache($page->ID);
+        $saved_page = get_post($page->ID);
+
+        if (!$saved_page || $saved_page->post_name === '') {
+            $all_repaired = false;
         }
     }
 
-    flush_rewrite_rules(false);
-    update_option('donut_design_legacy_page_url_migration', '1.1.0');
+    if ($all_repaired) {
+        flush_rewrite_rules(false);
+        update_option('donut_design_legacy_page_url_migration', $migration_version);
+    }
 }
 add_action('admin_init', 'donut_design_repair_legacy_page_urls', 30);
 

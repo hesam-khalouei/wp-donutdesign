@@ -41,12 +41,12 @@ function audit_abs_url($base, $path) {
     $dir = isset($p['path']) ? preg_replace('~/[^/]*$~', '/', $p['path']) : '/';
     return $origin.$dir.$path;
 }
-function audit_issue(&$issues, $level, $code, $message, $url = '') {
+function audit_length($value) {\n    if (function_exists('mb_strlen')) return mb_strlen($value, 'UTF-8');\n    return preg_match_all('/./us', $value, $matches);\n}\nfunction audit_issue(&$issues, $level, $code, $message, $url = '') {
     $issues[] = ['level'=>$level, 'code'=>$code, 'message'=>$message, 'url'=>$url];
 }
 function audit_xml_urls($xml) {
     $urls = [];
-    $sx = @simplexml_load_string($xml);
+    $sx = @simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
     if (!$sx) return $urls;
     foreach ($sx->url as $node) if (isset($node->loc)) $urls[] = trim((string)$node->loc);
     foreach ($sx->sitemap as $node) if (isset($node->loc)) $urls[] = trim((string)$node->loc);
@@ -135,9 +135,9 @@ foreach ($sitemapUrls as $url) {
         }
     }
     if (!$page['title']) audit_issue($issues, 'error', 'missing_title', 'Missing document title.', $url);
-    elseif (mb_strlen($page['title']) < 15 || mb_strlen($page['title']) > 65) audit_issue($issues, 'warning', 'title_length', 'Title length is '.mb_strlen($page['title']).' characters; review clarity and SERP display.', $url);
+    elseif (audit_length($page['title']) < 15 || mb_strlen($page['title']) > 65) audit_issue($issues, 'warning', 'title_length', 'Title length is '.mb_strlen($page['title']).' characters; review clarity and SERP display.', $url);
     if (!$page['description']) audit_issue($issues, 'error', 'missing_description', 'Missing meta description.', $url);
-    elseif (mb_strlen($page['description']) < 70 || mb_strlen($page['description']) > 170) audit_issue($issues, 'warning', 'description_length', 'Meta description length is '.mb_strlen($page['description']).' characters; review snippet quality.', $url);
+    elseif (audit_length($page['description']) < 70 || mb_strlen($page['description']) > 170) audit_issue($issues, 'warning', 'description_length', 'Meta description length is '.mb_strlen($page['description']).' characters; review snippet quality.', $url);
     if (!$page['canonical']) audit_issue($issues, 'error', 'missing_canonical', 'Missing canonical link.', $url);
     elseif (strpos($page['canonical'], $base) !== 0) audit_issue($issues, 'warning', 'canonical_external', 'Canonical points outside the audited site; verify it is intentional.', $url);
     if (count($page['h1']) !== 1) audit_issue($issues, 'warning', 'h1_count', 'Found '.count($page['h1']).' H1 elements; expected one clear primary heading.', $url);

@@ -48,6 +48,45 @@ function donut_design_seo_document_title_parts($parts) {
     return $parts;
 }
 add_filter('document_title_parts', 'donut_design_seo_document_title_parts', 20);
+
+/** Apply the same language-aware, non-duplicated titles when an SEO plugin owns <title>. */
+function donut_design_seo_plugin_title($title) {
+    $language = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
+    $is_english = $language === 'en';
+
+    if (is_front_page()) {
+        return $is_english
+            ? 'Design & Technology Studio | Donut Design'
+            : 'استودیوی طراحی و فناوری | دونات دیزاین';
+    }
+    if (is_singular('project')) {
+        return $is_english
+            ? get_the_title(get_queried_object_id()) . ' — Project Case Study | Donut Design'
+            : 'مطالعه موردی ' . get_the_title(get_queried_object_id()) . ' | دونات دیزاین';
+    }
+    if (is_tax('service_category') || is_tax('project_category')) {
+        $term = get_queried_object();
+        if ($term instanceof WP_Term) {
+            if (is_tax('service_category')) {
+                return $is_english
+                    ? $term->name . ' Services | Donut Design'
+                    : 'خدمات ' . $term->name . ' | دونات دیزاین';
+            }
+            return $is_english
+                ? $term->name . ' Projects | Donut Design'
+                : 'پروژه‌های ' . $term->name . ' | دونات دیزاین';
+        }
+    }
+    if (is_author()) {
+        return $is_english ? 'Author archive | Donut Design' : 'بایگانی نویسنده | دونات دیزاین';
+    }
+    return $title;
+}
+add_filter('wpseo_title', 'donut_design_seo_plugin_title', 20);
+add_filter('rank_math/frontend/title', 'donut_design_seo_plugin_title', 20);
+add_filter('seopress_titles_title', 'donut_design_seo_plugin_title', 20);
+add_filter('aioseo_title', 'donut_design_seo_plugin_title', 20);
+
 remove_action('wp_head', 'donut_design_document_description', 2);
 
 function donut_design_seo_description_base() {

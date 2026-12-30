@@ -731,3 +731,8 @@ body[data-theme="light"] .v3-hero,
 .theme-light .v3-hero {
   --dd-surface-raised: var(--surface-2, #efede7);
 }
+
+/* Hide the decorative veil in the homepage light theme only. */
+html[data-theme="light"] .v3-veil {
+  display: none !important;
+}

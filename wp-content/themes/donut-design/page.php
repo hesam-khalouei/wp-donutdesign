@@ -46,19 +46,19 @@ while (have_posts()) :
     the_post();
 ?>
 <main id="main-content" class="inner-page">
-    <header class="page-hero section-pad">
-        <div class="container">
-            <span class="eyebrow">DONUT DESIGN</span>
-            <h1><?php the_title(); ?></h1>
+    <header class="page-hero py-section-y">
+        <div class="dd-container">
+            <span class="dd-section-eyebrow">DONUT DESIGN</span>
+            <h1 class="dd-display max-w-[16ch]"><?php the_title(); ?></h1>
 
             <?php if (has_excerpt()) : ?>
-                <p><?php the_excerpt(); ?></p>
+                <p class="dd-copy mt-6 max-w-2xl"><?php the_excerpt(); ?></p>
             <?php endif; ?>
         </div>
     </header>
 
-    <section class="section-pad">
-        <div class="container article-body entry-content">
+    <section class="py-section-y">
+        <div class="dd-container article-body dd-prose">
             <?php the_content(); ?>
         </div>
     </section>

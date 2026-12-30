@@ -1,0 +1,204 @@
+/* Donut Design — About page composition and rounded sculptural artwork.
+   Shared typography, controls, cards and semantic colors remain in components.css. */
+
+.about-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+
+.about-hero__copy {
+  min-width: 0;
+}
+
+.about-hero__title {
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.about-hero__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 1493 / 975;
+  justify-self: center;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-hero__artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 22px 26px color-mix(in srgb, var(--dd-canvas) 30%, transparent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero__artwork {
+    animation: about-artwork-drift 10s ease-in-out infinite;
+  }
+}
+
+@keyframes about-artwork-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.about-studio-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.about-studio-panel__intro,
+.about-studio-panel__body {
+  min-width: 0;
+}
+
+.about-studio-panel__body {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+
+.about-studio-panel__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--dd-border);
+}
+
+.about-studio-panel__note-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 38%, var(--dd-border));
+  border-radius: 50%;
+  color: var(--dd-accent);
+  font: 400 1.5rem/1 var(--font-en);
+}
+
+.about-studio-panel__note .dd-copy {
+  margin: 0;
+}
+
+.about-specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-specialty-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+.about-specialty-card h3 {
+  max-width: 18ch;
+}
+
+.about-specialty-card__line {
+  width: 100%;
+  height: 1px;
+  margin-block-start: auto;
+  background: linear-gradient(90deg, var(--dd-accent), color-mix(in srgb, var(--dd-accent) 0%, transparent));
+  opacity: 0.65;
+}
+
+.about-principle-card {
+  min-width: 0;
+}
+
+.about-end-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-end-panel::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -8rem;
+  inset-inline-end: -8rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 20%, transparent);
+  border-radius: 50%;
+  content: '';
+  box-shadow:
+    0 0 0 2.5rem color-mix(in srgb, var(--dd-accent) 3%, transparent),
+    0 0 0 5rem color-mix(in srgb, var(--dd-accent) 2%, transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .about-hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .about-hero__copy {
+    max-width: 52rem;
+  }
+
+  .about-hero__art {
+    width: min(100%, 760px);
+  }
+
+  .about-studio-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .about-specialties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero__art {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .about-specialties-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-specialty-card {
+    gap: 1rem;
+  }
+
+  .about-end-panel::after {
+    inset-block-start: -5rem;
+    inset-inline-end: -9rem;
+    width: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__artwork { animation: none !important; }
+}
+
+
+/* About uses the shared site canvas and semantic theme tokens. */
+
+/* Hero starts closer to the floating header; spacing follows the Home rhythm. */
+.about-hero {
+  padding-block: var(--dd-page-top-space) clamp(3.5rem, 7vw, 6rem);
+}

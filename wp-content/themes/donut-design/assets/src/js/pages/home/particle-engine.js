@@ -581,8 +581,10 @@ export function initHomeParticleEngine(root, getIsDark) {
                HERO PHASES
             ================================================= */
 
+            // Begin with the galaxy spiral, then morph into the signature donut
+            // as the visitor scrolls through the hero section.
             const heroMorph = smooth(
-                clamp(heroProgress / .58, 0, 1)
+                clamp(heroProgress / 0.38, 0, 1)
             );
 
             /*
@@ -732,8 +734,13 @@ export function initHomeParticleEngine(root, getIsDark) {
 
             if (processPhase) {
 
+                // Keep the mobile composition exactly centered.
+                // On desktop, move the particle artwork away from
+                // the heading according to the page's text direction.
+                const isRTL = getComputedStyle(root).direction === 'rtl';
+
                 const targetX = W * (
-                    mobile ? .5 : .73
+                    mobile ? 0.5 : (isRTL ? 0.28 : 0.72)
                 );
 
                 const targetY = H * (

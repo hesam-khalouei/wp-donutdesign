@@ -12,6 +12,63 @@ function donut_design_setup() {
     register_nav_menus(['primary' => __('Primary Menu', 'donut-design'), 'footer' => __('Footer Menu', 'donut-design')]);
 }
 add_action('after_setup_theme', 'donut_design_setup');
+function donut_design_primary_nav_link_attributes($atts, $item, $args, $depth) {
+    if (($args->theme_location ?? '') !== 'primary') {
+        return $atts;
+    }
+
+    $classes = isset($atts['class'])
+        ? preg_split('/\\s+/', trim($atts['class']))
+        : [];
+
+    if (!in_array('dd-nav-link', $classes, true)) {
+        $classes[] = 'dd-nav-link';
+    }
+
+    $atts['class'] = implode(' ', array_filter($classes));
+    return $atts;
+}
+add_filter('nav_menu_link_attributes', 'donut_design_primary_nav_link_attributes', 10, 4);
+
+add_filter('wp_nav_menu_items', 'donut_design_add_contact_to_primary_menu', 999, 2);
+function donut_design_add_contact_to_primary_menu($items, $args) {
+    $location = is_object($args)
+        ? ($args->theme_location ?? '')
+        : (is_array($args) ? ($args['theme_location'] ?? '') : '');
+
+    $menu_class = is_object($args)
+        ? ($args->menu_class ?? '')
+        : (is_array($args) ? ($args['menu_class'] ?? '') : '');
+
+    if ($location !== 'primary' && strpos((string) $menu_class, 'nav-list') === false) {
+        return $items;
+    }
+
+    $contact_url = donut_design_page_url('contact');
+
+    // Avoid duplicates when Contact is already part of the assigned WP menu.
+    if (strpos((string) $items, esc_url($contact_url)) !== false) {
+        return $items;
+    }
+
+    $plain_items = html_entity_decode(wp_strip_all_tags((string) $items), ENT_QUOTES, get_bloginfo('charset'));
+    $plain_items = preg_replace('/\\s+/u', ' ', trim($plain_items));
+    if (preg_match('/(?:^|\\s)(Contact|تماس با ما|تماس)(?:\\s|$)/u', $plain_items)) {
+        return $items;
+    }
+
+    $current_class = is_page('contact') ? ' class="dd-nav-link current-menu-item"' : ' class="dd-nav-link"';
+    $contact_item = '<li class="menu-item menu-item-contact"><a' . $current_class . ' href="' . esc_url($contact_url) . '">' .
+        esc_html(donut_design_text('تماس با ما', 'Contact')) . '</a></li>';
+
+    // wp_nav_menu_items filters the UL contents: insert before its closing tag.
+    if (preg_match('/<\\/ul>\\s*$/i', trim((string) $items))) {
+        return preg_replace('/<\\/ul>\\s*$/i', $contact_item . '</ul>', (string) $items, 1);
+    }
+
+    return (string) $items . $contact_item;
+}
+
 
 function donut_design_text($fa, $en) {
     $lang = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
@@ -55,12 +112,41 @@ function donut_design_home_url() {
 }
 
 function donut_design_page_url($slug) {
-    $page = get_page_by_path($slug, OBJECT, 'page');
-    if ($page && function_exists('pll_get_post')) {
-        $translated_id = pll_get_post($page->ID);
-        if ($translated_id) { return get_permalink($translated_id); }
+    $slug = sanitize_key($slug);
+    $language = function_exists('pll_current_language') ? pll_current_language('slug') : 'fa';
+    $page = null;
+
+    // Prefer the theme's stable page key so translated pages do not depend on
+    // their visible title or on a language-specific URL slug.
+    $matches = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => 1,
+        'lang' => $language,
+        'meta_query' => [
+            ['key' => '_donut_seed_page_key', 'value' => $slug],
+            ['key' => '_donut_seed_language', 'value' => $language],
+        ],
+    ]);
+
+    if (!empty($matches)) {
+        $page = $matches[0];
+    } else {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if ($page && function_exists('pll_get_post')) {
+            $translated_id = pll_get_post($page->ID, $language);
+            if ($translated_id) {
+                $page = get_post($translated_id);
+            }
+        }
     }
-    return $page ? get_permalink($page->ID) : home_url('/' . trim($slug, '/') . '/');
+
+    if ($page instanceof WP_Post) {
+        $url = get_permalink($page);
+        if ($url) return $url;
+    }
+
+    return home_url('/' . trim($slug, '/') . '/');
 }
 
 function donut_design_document_description() {
@@ -181,6 +267,252 @@ function donut_design_create_starter_pages() {
     }
 }
 add_action('admin_init', 'donut_design_create_starter_pages');
+ 
+/**
+ * Repair only empty slugs on pages created/managed by the theme.
+ * Existing editorial slugs are intentionally left untouched.
+ */
+function donut_design_repair_seed_page_slugs() {
+    if (!current_user_can('manage_options') || get_option('donut_design_seed_page_slug_migration') === '1.0.0') {
+        return;
+    }
+
+    $localized_slugs = [
+        'en' => [
+            'home' => 'home',
+            'about' => 'about',
+            'contact' => 'contact',
+            'start-a-project' => 'start-a-project',
+            'insights' => 'insights',
+        ],
+        'fa' => [
+            'home' => 'خانه',
+            'about' => 'درباره-ما',
+            'contact' => 'تماس-با-ما',
+            'start-a-project' => 'شروع-پروژه',
+            'insights' => 'مجله',
+        ],
+    ];
+
+    $pages = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => -1,
+        'meta_key' => '_donut_seed_page_key',
+        'orderby' => 'ID',
+        'order' => 'ASC',
+    ]);
+
+    foreach ($pages as $page) {
+        if (!($page instanceof WP_Post) || trim((string) $page->post_name) !== '') {
+            continue;
+        }
+
+        $page_key = get_post_meta($page->ID, '_donut_seed_page_key', true);
+        $language = get_post_meta($page->ID, '_donut_seed_language', true);
+        $slug = $localized_slugs[$language][$page_key] ?? $page_key;
+
+        if ($slug !== '') {
+            wp_update_post([
+                'ID' => $page->ID,
+                'post_name' => sanitize_title($slug),
+            ]);
+        }
+    }
+
+    update_option('donut_design_seed_page_slug_migration', '1.0.0');
+}
+add_action('admin_init', 'donut_design_repair_seed_page_slugs', 20);
 
 
+
+
+
+/**
+ * Normalize legacy theme page URLs and menu entries.
+ * This migration is deliberately limited to the four theme-managed pages.
+ */
+function donut_design_legacy_page_identity($page) {
+    if (!($page instanceof WP_Post) || $page->post_type !== 'page') {
+        return null;
+    }
+
+    $key = get_post_meta($page->ID, '_donut_seed_page_key', true);
+    $language = get_post_meta($page->ID, '_donut_seed_language', true);
+
+    if (!$language && function_exists('pll_get_post_language')) {
+        $language = pll_get_post_language($page->ID, 'slug');
+    }
+
+    if (!$key) {
+        $title = strtolower(trim(wp_strip_all_tags(get_the_title($page))));
+        $title = preg_replace('/\s+/u', ' ', $title);
+        $known = [
+            'about' => ['key' => 'about', 'language' => 'en'],
+            'about us' => ['key' => 'about', 'language' => 'en'],
+            'درباره ما' => ['key' => 'about', 'language' => 'fa'],
+            'contact' => ['key' => 'contact', 'language' => 'en'],
+            'تماس با ما' => ['key' => 'contact', 'language' => 'fa'],
+            'تماس' => ['key' => 'contact', 'language' => 'fa'],
+            'insights' => ['key' => 'insights', 'language' => 'en'],
+            'مجله' => ['key' => 'insights', 'language' => 'fa'],
+            'مطالب' => ['key' => 'insights', 'language' => 'fa'],
+            'start a project' => ['key' => 'start-a-project', 'language' => 'en'],
+            'شروع پروژه' => ['key' => 'start-a-project', 'language' => 'fa'],
+            'شروع یک پروژه' => ['key' => 'start-a-project', 'language' => 'fa'],
+        ];
+
+        if (!isset($known[$title])) {
+            return null;
+        }
+
+        $key = $known[$title]['key'];
+        $language = $known[$title]['language'];
+    }
+
+    if (!in_array($key, ['about', 'contact', 'insights', 'start-a-project'], true)) {
+        return null;
+    }
+
+    if (!in_array($language, ['fa', 'en'], true)) {
+        $language = function_exists('pll_get_post_language')
+            ? pll_get_post_language($page->ID, 'slug')
+            : 'en';
+    }
+
+    if (!in_array($language, ['fa', 'en'], true)) {
+        return null;
+    }
+
+    return ['key' => $key, 'language' => $language];
+}
+
+function donut_design_repair_legacy_page_urls() {
+    $migration_version = '1.2.0';
+
+    if (!current_user_can('manage_options') || get_option('donut_design_legacy_page_url_migration') === $migration_version) {
+        return;
+    }
+
+    $slugs = [
+        'en' => [
+            'about' => 'about',
+            'contact' => 'contact',
+            'insights' => 'insights',
+            'start-a-project' => 'start-a-project',
+        ],
+        'fa' => [
+            'about' => 'درباره-ما',
+            'contact' => 'تماس-با-ما',
+            'insights' => 'مجله',
+            'start-a-project' => 'شروع-پروژه',
+        ],
+    ];
+
+    $pages = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => -1,
+        'orderby' => 'ID',
+        'order' => 'ASC',
+        'suppress_filters' => false,
+    ]);
+
+    $all_repaired = true;
+
+    foreach ($pages as $page) {
+        $identity = donut_design_legacy_page_identity($page);
+        if (!$identity) {
+            continue;
+        }
+
+        $key = $identity['key'];
+        $language = $identity['language'];
+        $target_slug = sanitize_title($slugs[$language][$key] ?? '');
+
+        if ($target_slug === '') {
+            $all_repaired = false;
+            continue;
+        }
+
+        update_post_meta($page->ID, '_donut_seed_page_key', $key);
+        update_post_meta($page->ID, '_donut_seed_language', $language);
+
+        if (function_exists('pll_get_post_language') && function_exists('pll_set_post_language')) {
+            $current_language = pll_get_post_language($page->ID, 'slug');
+            if ($current_language !== $language) {
+                pll_set_post_language($page->ID, $language);
+            }
+        }
+
+        // Do not mark the migration complete until WordPress has persisted
+        // a real page slug. The previous migration marked itself complete
+        // even when an update failed, preventing subsequent repair attempts.
+        if ($page->post_name !== $target_slug) {
+            $updated = wp_update_post([
+                'ID' => $page->ID,
+                'post_name' => $target_slug,
+            ], true);
+
+            if (is_wp_error($updated) || !$updated) {
+                $all_repaired = false;
+                continue;
+            }
+        }
+
+        clean_post_cache($page->ID);
+        $saved_page = get_post($page->ID);
+
+        if (!$saved_page || $saved_page->post_name === '') {
+            $all_repaired = false;
+        }
+    }
+
+    if ($all_repaired) {
+        flush_rewrite_rules(false);
+        update_option('donut_design_legacy_page_url_migration', $migration_version);
+    }
+}
+add_action('admin_init', 'donut_design_repair_legacy_page_urls', 30);
+
+/**
+ * Rewrite legacy custom-menu URLs containing ?page_id=... to the page permalink.
+ */
+function donut_design_normalize_legacy_menu_page_urls($items, $args) {
+    foreach ($items as $item) {
+        $page_id = 0;
+
+        if (($item->object ?? '') === 'page' && !empty($item->object_id)) {
+            $page_id = absint($item->object_id);
+        } elseif (!empty($item->url)) {
+            $query = [];
+            $url_parts = wp_parse_url(html_entity_decode($item->url));
+            if (!empty($url_parts['query'])) {
+                parse_str($url_parts['query'], $query);
+                $page_id = isset($query['page_id']) ? absint($query['page_id']) : 0;
+            }
+        }
+
+        if (!$page_id) {
+            continue;
+        }
+
+        $page = get_post($page_id);
+        if (!$page || $page->post_type !== 'page' || !donut_design_legacy_page_identity($page)) {
+            continue;
+        }
+
+        $permalink = get_permalink($page);
+        if ($permalink) {
+            $item->url = $permalink;
+        }
+    }
+
+    return $items;
+}
+add_filter('wp_nav_menu_objects', 'donut_design_normalize_legacy_menu_page_urls', 20, 2);
+
+
+require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/project-admin-columns.php';
+require_once get_template_directory() . '/inc/page-bulk-actions.php';

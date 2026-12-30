@@ -66,6 +66,13 @@ while (have_posts()) :
     }
     $related_articles = new WP_Query($related_args);
 
+    // If there are no posts in the same categories, keep the reading journey
+    // useful by falling back to the latest posts in the current language.
+    if (!$related_articles->have_posts() && !empty($article_categories)) {
+        unset($related_args['category__in']);
+        $related_articles = new WP_Query($related_args);
+    }
+
     $previous_article = get_previous_post();
     $next_article = get_next_post();
     ?>

@@ -255,12 +255,36 @@ function donut_design_seo_normalize_description($description) {
 }
 
 function donut_design_seo_image() {
-    if (is_singular() && has_post_thumbnail()) {
-        $url = get_the_post_thumbnail_url(get_queried_object_id(),'full');
-        if ($url) return $url;
+    if (is_singular()) {
+        $post_id = get_queried_object_id();
+
+        // Prefer an explicitly assigned featured image.
+        if (has_post_thumbnail($post_id)) {
+            $url = get_the_post_thumbnail_url($post_id, 'full');
+            if ($url) return $url;
+        }
+
+        // Project case studies use the first item in their ordered media gallery.
+        if (get_post_type($post_id) === 'project') {
+            $gallery_ids = get_post_meta($post_id, '_project_gallery', true);
+            if (is_array($gallery_ids)) {
+                foreach ($gallery_ids as $image_id) {
+                    $image_id = absint($image_id);
+                    if (!$image_id || get_post_type($image_id) !== 'attachment' || !wp_attachment_is_image($image_id)) {
+                        continue;
+                    }
+
+                    $url = wp_get_attachment_image_url($image_id, 'full');
+                    if ($url) return $url;
+                }
+            }
+        }
     }
+
+    // Fall back to the site logo only when the page has no suitable image.
     $logo_id = get_theme_mod('custom_logo');
-    if ($logo_id && ($url = wp_get_attachment_image_url($logo_id,'full'))) return $url;
+    if ($logo_id && ($url = wp_get_attachment_image_url($logo_id, 'full'))) return $url;
+
     return get_theme_file_uri('/assets/images/donut-design-logo.svg');
 }
 function donut_design_seo_url() {

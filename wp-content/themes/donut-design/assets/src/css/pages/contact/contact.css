@@ -243,3 +243,57 @@ html[dir="rtl"] .contact-email:hover span { transform: translate(-3px, -3px); }
   }
   .contact-details__art img { object-position: center 48%; }
 }
+
+
+/* Contact page layout must outrank legacy shared layout selectors loaded later. */
+.contact-page .contact-layout {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.contact-page .contact-layout > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-page .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .contact-page .contact-form-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-page .contact-layout {
+    gap: 2.75rem;
+  }
+
+  .contact-page .contact-form-wrap {
+    box-sizing: border-box;
+    padding: 1.25rem;
+  }
+
+  .contact-page .contact-form,
+  .contact-page .contact-form .dd-form-label,
+  .contact-page .contact-form .dd-field {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .contact-page .contact-form .dd-field {
+    box-sizing: border-box;
+  }
+
+  .contact-page .contact-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-page .contact-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}

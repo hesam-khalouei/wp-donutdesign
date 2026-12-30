@@ -244,14 +244,56 @@ function donut_design_seo_description() {
  * Keep metadata descriptions concise. Search engines may rewrite snippets from page content.
  */
 function donut_design_seo_normalize_description($description) {
-    $description = trim(preg_replace('/\\s+/u', ' ', wp_strip_all_tags((string) $description)));
-    if (function_exists('mb_strlen') && mb_strlen($description, 'UTF-8') > 160) {
+    $description = wp_strip_all_tags((string) $description);
+    $normalized = preg_replace('/\s+/u', ' ', $description);
+
+    if (!is_string($normalized)) return '';
+
+    $description = trim($normalized);
+
+    if ($description === '') return '';
+
+    $ellipsis = "\xE2\x80\xA6";
+
+    // Character-safe handling when mbstring is available.
+    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+        if (mb_strlen($description, 'UTF-8') <= 160) {
+            return $description;
+        }
+
         $description = mb_substr($description, 0, 157, 'UTF-8');
-        $last_space = mb_strrpos($description, ' ', 0, 'UTF-8');
-        if ($last_space !== false && $last_space > 110) $description = mb_substr($description, 0, $last_space, 'UTF-8');
-        return $description . '…';
+
+        if (function_exists('mb_strrpos')) {
+            $last_space = mb_strrpos($description, ' ', 0, 'UTF-8');
+
+            if ($last_space !== false && $last_space > 110) {
+                $description = mb_substr($description, 0, $last_space, 'UTF-8');
+            }
+        }
+
+        return rtrim($description) . $ellipsis;
     }
-    return strlen($description) > 160 ? substr($description, 0, 157) . '…' : $description;
+
+    // Unicode-safe fallback when mbstring is unavailable.
+    $characters = preg_split('//u', $description, -1, PREG_SPLIT_NO_EMPTY);
+
+    if (!is_array($characters)) return '';
+
+    if (count($characters) <= 160) return $description;
+
+    $characters = array_slice($characters, 0, 157);
+    $reversed = array_reverse($characters);
+    $last_space_from_end = array_search(' ', $reversed, true);
+
+    if ($last_space_from_end !== false) {
+        $space_position = count($characters) - 1 - $last_space_from_end;
+
+        if ($space_position > 110) {
+            $characters = array_slice($characters, 0, $space_position);
+        }
+    }
+
+    return rtrim(implode('', $characters)) . $ellipsis;
 }
 
 function donut_design_seo_image() {

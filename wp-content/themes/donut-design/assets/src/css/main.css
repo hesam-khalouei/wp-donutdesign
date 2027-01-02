@@ -246,6 +246,7 @@
 @import './components.css';
 @import './pages/contact/contact.css';
 @import './pages/insights/insights.css';
+@import './pages/insights/single-article.css';
 @import './pages/projects/projects.css';
 @import './pages/projects/single-project.css';
 @import './pages/services/single-service.css';
